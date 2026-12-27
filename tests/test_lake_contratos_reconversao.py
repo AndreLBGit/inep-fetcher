@@ -19,6 +19,7 @@ pytest.importorskip("quantilica.analytics.lake")
 pytest.importorskip("duckdb")
 xlsxwriter = pytest.importorskip("xlsxwriter")
 
+from inep_fetcher import lake  # noqa: E402
 from inep_fetcher.lake import contrato, converter  # noqa: E402
 
 QUALIDADE = "indicadores/qualidade-educacao-superior"
@@ -404,3 +405,538 @@ def test_idd_contrato_nao_muda_as_colunas_antigas() -> None:
         "nota_enem_ciencias_humanas",
         "nota_enem_linguagens_codigos",
     ]
+
+
+# ---------------------------------------------------------------------------
+# qualidade-educacao-superior
+# ---------------------------------------------------------------------------
+
+_CPC_2012 = [
+    "Ano",
+    "Código da área",
+    "Área de enquadramento",
+    "Código da IES",
+    "Nome da IES",
+    "Sigla da IES",
+    "Categoria administrativa",
+    "Organização acadêmica",
+    "Número de cursos da unidade",
+    "Código do município do curso",
+    "Município do curso",
+    "UF do curso",
+    "Número concluintes inscritos no Enade",
+    "Número concluintes participantes no Enade",
+    "Nota bruta de formação geral",
+    "Nota bruta de componente específico",
+    "Nota bruta geral",
+    "Nota padronizada de formação geral",
+    "Nota padronizada de componente específico",
+    "Nota de concluintes",
+    "Número de ingressantes inscritos no Enade",
+    "Número de ingressantes participantes no Enem",
+    "Nota dos ingressantes no Enem",
+    "Escolaridade dos pais (superior) dos ingressantes no Enem",
+    "Nota bruta do IDD",
+    "Nota padronizada do IDD",
+    "% de infraestrutura",
+    "Nota padronizada de infraestrutura",
+    "% organização didático pedagógica",
+    "Nota padronizada de organização didático pedagógica",
+    "% doutores",
+    "Nota padronizada de doutores",
+    "% de mestres",
+    "Nota padronizada de mestres",
+    "% de regime de trabalho (integral / parcial)",
+    "Nota padronizada de regime de trabalho (integral / parcial)",
+    "CPC (contínuo)",
+    "CPC (faixa)",
+]
+
+# colunas que a planilha de 2012 escreve como texto, com ponto decimal e ``.`` sem valor
+_TEXTO_DECIMAL = {
+    "Nota bruta de formação geral",
+    "Nota bruta de componente específico",
+    "Nota bruta geral",
+    "Nota padronizada de formação geral",
+    "Nota padronizada de componente específico",
+    "Nota de concluintes",
+    "Nota dos ingressantes no Enem",
+    "Escolaridade dos pais (superior) dos ingressantes no Enem",
+    "Nota bruta do IDD",
+    "Nota padronizada do IDD",
+    "% de infraestrutura",
+    "% organização didático pedagógica",
+    "CPC (contínuo)",
+}
+_TEXTO = {
+    "Área de enquadramento",
+    "Nome da IES",
+    "Sigla da IES",
+    "Categoria administrativa",
+    "Organização acadêmica",
+    "Município do curso",
+    "UF do curso",
+    "CPC (faixa)",
+}
+
+
+def _linha_cpc_2012(i: int) -> list:
+    linha: list = []
+    for nome in _CPC_2012:
+        if nome in _TEXTO_DECIMAL:
+            linha.append("." if i % 8 == 0 else f"{20 + i * 0.731:.9f}")
+        elif nome in _TEXTO:
+            linha.append("SC" if nome == "CPC (faixa)" else f"{nome} {i}")
+        elif nome.startswith("Nota padronizada") or nome.startswith("% "):
+            linha.append(round(10 + i * 1.5, 4))
+        else:
+            linha.append(100 + i)
+    return linha
+
+
+def test_cpc_2012_percentuais_em_texto_com_ponto_decimal(tmp_path: Path) -> None:
+    """Os percentuais vêm como texto com ponto decimal, e ``.`` é sem dado."""
+    raw = tmp_path / "raw" / QUALIDADE
+    _xlsx(
+        raw / f"{PREFIXO}cpc-2012-site-2014-03-14-2@20140403.xlsx",
+        {"cpc_2012": [_CPC_2012, *[_linha_cpc_2012(i) for i in range(LINHAS)]]},
+    )
+    tabela = _um(_converter(tmp_path, "qualidade-educacao-superior"))
+    sem_dado = len([i for i in range(LINHAS) if i % 8 == 0])
+    assert tabela.height == LINHAS
+    for coluna in (
+        "percentual_infraestrutura",
+        "percentual_organizacao_didatico_pedagogica",
+        "percentual_ingressantes_pais_ensino_superior",
+        "nota_bruta_idd",
+        "nota_bruta_geral",
+        "nota_enem_ingressantes",
+    ):
+        assert tabela[coluna].dtype == pl.Float64, coluna
+        assert tabela[coluna].null_count() == sem_dado, coluna
+    assert tabela["percentual_infraestrutura"][1] == pytest.approx(20.731)
+    # os percentuais de docentes já vêm como número
+    for coluna in (
+        "percentual_doutores",
+        "percentual_mestres",
+        "percentual_regime_trabalho_integral_parcial",
+    ):
+        assert tabela[coluna].dtype == pl.Float64, coluna
+        assert tabela[coluna].null_count() == 0, coluna
+
+
+def test_cpc_2013_percentuais_com_o_sinal_de_porcentagem(tmp_path: Path) -> None:
+    cabecalho = [
+        "Ano",
+        "Cód.Área",
+        "Cód.IES",
+        "Nome da IES",
+        "Cód. Município",
+        "Nr. Cursos da Unidade",
+        "Nota dos Ingressantes no Enem",
+        "% de Ingressantes cujos pais têm ensino superior",
+        "% de Mestres",
+        "Nota Padronizada de Mestres",
+        "% de Doutores",
+        "Nota Padronizada de Doutores",
+        "% regime de trabalho mínimo parcial",
+        "Nota padronizada de regime de trabalho",
+    ]
+    linhas = [
+        [
+            2013,
+            5,
+            i,
+            f"IES {i}",
+            5103403,
+            1,
+            61.9 + i,
+            50.8 + i,
+            94.6,
+            4.3,
+            80.3,
+            4.0,
+            100.0,
+            5.0,
+        ]
+        for i in range(LINHAS)
+    ]
+    _xlsx(
+        tmp_path
+        / "raw"
+        / QUALIDADE
+        / f"{PREFIXO}cpc2013-atualizado-em-27112017-2@20171204.xlsx",
+        {"cpc_2013": [cabecalho, *linhas]},
+    )
+    tabela = _um(_converter(tmp_path, "qualidade-educacao-superior"))
+    assert tabela["percentual_ingressantes_pais_ensino_superior"][0] == pytest.approx(
+        50.8
+    )
+    assert tabela["percentual_mestres"][0] == pytest.approx(94.6)
+    assert tabela["percentual_doutores"][0] == pytest.approx(80.3)
+    assert (
+        tabela["percentual_regime_trabalho_integral_parcial"].to_list()
+        == [100.0] * LINHAS
+    )
+    assert tabela["nota_padronizada_mestres"][0] == pytest.approx(4.3)
+
+
+_IGC_2012 = [
+    "Ano",
+    "Código da IES",
+    "Nome da IES",
+    "Sigla da IES",
+    "Município",
+    "UF",
+    "Categoria Administrativa",
+    "Organização Acadêmica",
+    "Número de Cursos avaliados no triênio",
+    "Número de Cursos com CPC no triênio",
+    "a (Proporção de Graduandos)",
+    "Conceito médio da Graduação",
+    "ß (Proporção de Mestrandos - Equivalente)",
+    "Conceito Médio do Mestrado",
+    "Conceito Médio do doutorado",
+    "IGC (Contínuo)",
+    "IGC (faixa)",
+]
+
+
+def _linha_igc_2012(i: int) -> list:
+    sem_dado = i % 10 == 0
+    igc = "2,13 (sub judice)" if i == 7 else "." if sem_dado else f"{2 + i / 50:.9f}"
+    return [
+        2012,
+        33 + i,
+        f"FACULDADE {i}",
+        f"FAC{i}",
+        "SOROCABA",
+        "SÃO PAULO",
+        "Pública",
+        "Faculdade",
+        3,
+        3,
+        "." if sem_dado else "1",
+        "." if sem_dado else f"{2.5 + i / 100:.9f}",
+        0.0,
+        0.0,
+        0.0,
+        igc,
+        "SC" if sem_dado else ("3 (sub judice)" if i == 7 else "3"),
+    ]
+
+
+def test_igc_2012_ponto_sem_dado_e_numero_com_anotacao_sub_judice(
+    tmp_path: Path,
+) -> None:
+    cursos = [
+        [
+            "Código da IES",
+            "Nome da IES",
+            "Ano",
+            "Código da Área",
+            "Área",
+            "Código do Município",
+            "Município",
+            "CPC",
+            "Matrícula",
+        ]
+    ]
+    cursos += [
+        [
+            33 + i,
+            f"FACULDADE {i}",
+            2012,
+            8,
+            "ADMINISTRAÇÃO",
+            3550308,
+            "SAO PAULO",
+            2 + i / 100,
+            100 + i if i % 4 else 76.5,
+        ]
+        for i in range(LINHAS)
+    ]
+    _xlsx(
+        tmp_path
+        / "raw"
+        / QUALIDADE
+        / f"{PREFIXO}tabela-igc-2012-30012014@20140226.xlsx",
+        {
+            "Faculdades": [_IGC_2012, *[_linha_igc_2012(i) for i in range(LINHAS)]],
+            "Cursos com CPC": cursos,
+        },
+    )
+    partes = _parquets(_converter(tmp_path, "qualidade-educacao-superior"))
+    faculdades = next(t for nome, t in partes.items() if nome.endswith("__faculdades"))
+    sem_dado = len([i for i in range(LINHAS) if i % 10 == 0])
+    # ``.`` vira nulo; ``2,13 (sub judice)`` guarda o número e a faixa guarda o texto
+    assert faculdades["igc_continuo"].null_count() == sem_dado
+    assert faculdades["igc_continuo"][7] == pytest.approx(2.13)
+    assert faculdades["igc_faixa"][7] == "3 (sub judice)"
+    assert faculdades["alfa_proporcao_graduandos"].null_count() == sem_dado
+    assert faculdades["conceito_medio_graduacao"].null_count() == sem_dado
+    assert faculdades["beta_proporcao_mestrandos_equivalente"].null_count() == 0
+    assert faculdades["numero_cursos_avaliados_trienio"].to_list() == [3] * LINHAS
+    assert faculdades["numero_cursos_cpc_trienio"].to_list() == [3] * LINHAS
+    # a aba de cursos: CPC e matrícula (que traz fração em parte dos cursos)
+    cursos_cpc = next(
+        t for nome, t in partes.items() if nome.endswith("__cursos_com_cpc")
+    )
+    assert cursos_cpc["cpc_continuo"].dtype == pl.Float64
+    assert cursos_cpc["numero_matriculas_igc"].dtype == pl.Float64
+    assert cursos_cpc["numero_matriculas_igc"][0] == 76.5
+    assert "numero_matriculas" not in cursos_cpc.columns
+
+
+def test_igc_2009_cabecalhos_com_letras_e_porcentagem(tmp_path: Path) -> None:
+    cabecalho = [
+        "Ano",
+        "Código da IES",
+        "IES",
+        "Sigla",
+        "UF (Sede)",
+        "Município (Sede)",
+        "Organização Acadêmica",
+        "Dependência Administrativa",
+        "Nº de cursos que fizeram Enade nos últimos três anos",
+        "Nº de cursos com CPC nos últimos três anos",
+        "G - Conceito médio da Graduação",
+        "M - Conceito médio do Mestrado",
+        "D - Conceito médio do Doutorado",
+        "Porcentagem de graduandos no total da IES "
+        "(em termos de graduando equivalente) - α",
+        "Porcentagem de mestrandos no total da Pós-Graduação da IES "
+        "(em termos de graduando equivalente) - β",
+        "IGC - Contínuo",
+        "IGC - Faixas",
+    ]
+    linhas = [
+        [
+            2009,
+            1 + i,
+            f"UNIVERSIDADE {i}",
+            f"U{i}",
+            "MT",
+            "Cuiabá",
+            "Universidade",
+            "Federal",
+            70,
+            58,
+            2.7,
+            3.5,
+            2.8,
+            0.9,
+            0.88,
+            288.6,
+            3,
+        ]
+        for i in range(LINHAS)
+    ]
+    _xlsx(
+        tmp_path / "raw" / QUALIDADE / f"{PREFIXO}igc-2009@20110125.xlsx",
+        {"Universidade": [cabecalho, *linhas]},
+    )
+    tabela = _um(_converter(tmp_path, "qualidade-educacao-superior"))
+    assert tabela["conceito_medio_graduacao"][0] == pytest.approx(2.7)
+    assert tabela["conceito_medio_mestrado"][0] == pytest.approx(3.5)
+    assert tabela["conceito_medio_doutorado"][0] == pytest.approx(2.8)
+    assert tabela["alfa_proporcao_graduandos"][0] == pytest.approx(0.9)
+    assert tabela["beta_proporcao_mestrandos_equivalente"][0] == pytest.approx(0.88)
+    assert tabela["nome_municipio_sede_ies"][0] == "Cuiabá"
+    assert tabela["igc_continuo"][0] == pytest.approx(288.6)
+
+
+_PROGRAMAS = [
+    "CO_IES",
+    "CO_PROGRAMA",
+    "Nota Mestrado",
+    "Matriculados Mestrado",
+    "Nota Doutorado",
+    "Matriculados Doutorado",
+]
+
+
+def test_igc_abas_de_programas_da_capes_nao_misturam_com_as_notas_do_cpc(
+    tmp_path: Path,
+) -> None:
+    """``Nota Mestrado`` é a nota Capes no IGC e a nota padronizada no CPC."""
+    programas = [
+        [
+            i + 1,
+            f"3100101715{i % 10}P1",
+            3 + i % 5,
+            20 + i,
+            4 + i % 3 if i % 2 else None,
+            10 + i if i % 2 else None,
+        ]
+        for i in range(LINHAS)
+    ]
+    cursos = [
+        [
+            "Ano da Edição",
+            "Código da IES",
+            "Código do Curso",
+            "CPC (Contínuo)",
+            "Nº de Matrículas",
+        ]
+    ]
+    cursos += [
+        [2018 + i % 2, 1 + i, 100 + i, 2.5 + i / 100, 300 + i] for i in range(LINHAS)
+    ]
+    _xlsx(
+        tmp_path / "raw" / QUALIDADE / f"{PREFIXO}igc-2019@20210422.xlsx",
+        {"CPC_2017_2018_2019": cursos, "Programas_Capes": [_PROGRAMAS, *programas]},
+    )
+    cabecalho_cpc = [
+        "Ano Enade",
+        "Código IES",
+        "IES",
+        "Sigla IES",
+        "Código Área",
+        "Sigla UF",
+        "Número Cursos Unidade",
+        "Proporção Docentes Mestres",
+        "Nota Mestrado",
+        "Proporção Docentes Doutores",
+        "Nota Doutorado",
+        "CPC Contínuo",
+        "CPC Faixa",
+    ]
+    linhas_cpc = [
+        [
+            2011,
+            1 + i,
+            f"IES {i}",
+            f"I{i}",
+            5,
+            "MT",
+            1,
+            0.7,
+            4.09 + i / 100,
+            0.3,
+            2.14,
+            3.2,
+            "4",
+        ]
+        for i in range(LINHAS)
+    ]
+    _xlsx(
+        tmp_path
+        / "raw"
+        / QUALIDADE
+        / f"{PREFIXO}tabela-enade-cpc-2011-retificado-08-02-13-2@20130221.xlsx",
+        {"Sheet1": [cabecalho_cpc, *linhas_cpc]},
+    )
+    partes = _parquets(_converter(tmp_path, "qualidade-educacao-superior"))
+    capes = next(t for nome, t in partes.items() if nome.endswith("__programas_capes"))
+    assert capes["codigo_programa_capes"][0] == "31001017150P1"
+    assert capes["nota_capes_mestrado"].dtype == pl.Int32
+    assert capes["nota_capes_mestrado"][:3].to_list() == [3, 4, 5]
+    assert capes["numero_matriculados_mestrado"][0] == 20
+    assert capes["nota_capes_doutorado"].null_count() == LINHAS // 2
+    assert capes["numero_matriculados_doutorado"].null_count() == LINHAS // 2
+    assert "nota_padronizada_mestres" not in capes.columns
+    assert "nota_padronizada_doutores" not in capes.columns
+    # a mesma palavra no CPC de 2011 segue sendo a nota padronizada (de 0 a 5)
+    cpc = next(t for nome, t in partes.items() if "tabela-enade-cpc-2011" in nome)
+    assert cpc["nota_padronizada_mestres"][0] == pytest.approx(4.09)
+    assert cpc["nota_padronizada_doutores"][0] == pytest.approx(2.14)
+    assert "nota_capes_mestrado" not in cpc.columns
+    # as abas de cursos com CPC: ano da edição do CPC, código do curso e matrículas
+    cursos_cpc = next(
+        t for nome, t in partes.items() if nome.endswith("__cpc_2017_2018_2019")
+    )
+    assert cursos_cpc["ano_edicao"][:2].to_list() == [2018, 2019]
+    assert cursos_cpc["codigo_curso"][0] == "100"
+    assert cursos_cpc["numero_matriculas_igc"][0] == 300
+
+
+def test_cabecalhos_ambiguos_por_aba_so_valem_para_aba_de_capes() -> None:
+    quase = pl.DataFrame({"Nota Mestrado": [1], "NOTA_DOUTORADO": [2], "Outra": [3]})
+    renomeado = lake._cabecalhos_da_aba(
+        quase, "qualidade-educacao-superior", "Programas_CAPES"
+    )
+    assert renomeado.columns == ["Nota Capes Mestrado", "Nota Capes Doutorado", "Outra"]
+    assert (
+        lake._cabecalhos_da_aba(quase, "qualidade-educacao-superior", "Sheet1").columns
+        == quase.columns
+    )
+    assert (
+        lake._cabecalhos_da_aba(quase, "idd", "Programas_Capes").columns
+        == quase.columns
+    )
+
+
+def test_enade_2016_aba_tecnica_de_cabecalhos_curtos(tmp_path: Path) -> None:
+    legivel = [
+        "Ano",
+        "Código da IES",
+        "Código do Curso",
+        "Concluintes Inscritos",
+        "Concluintes Participantes",
+        "Nota Bruta - FG",
+        "Nota Padronizada - FG",
+        "Nota Bruta - CE",
+        "Nota Padronizada - CE",
+        "Conceito Enade (Contínuo)",
+        "Conceito Enade (Faixa)",
+    ]
+    tecnica = [
+        "co_grupo",
+        "co_ies",
+        "co_curso",
+        "nt_fg",
+        "nt_ce",
+        "nt_ger",
+        "n_con_p",
+        "n_con_i",
+        "n_nt_fg",
+        "n_nt_ce",
+        "nc",
+        "fx_nc",
+    ]
+    base = [(100 + i, 7 + i, 30 + i, 28 + i, 39.3 + i, 59.6 + i) for i in range(LINHAS)]
+    _xlsx(
+        tmp_path
+        / "raw"
+        / QUALIDADE
+        / f"{PREFIXO}resultado-enade2016-portal-06-09-2017-2@20171010.xlsx",
+        {
+            "Enade": [
+                legivel,
+                *[
+                    [2016, ies, curso, ins, par, fg, 2.2 + i / 100, ce, 3.4, 3.1, "4"]
+                    for i, (ies, curso, ins, par, fg, ce) in enumerate(base)
+                ],
+            ],
+            "Sheet1": [
+                tecnica,
+                *[
+                    [
+                        8,
+                        ies,
+                        curso,
+                        fg,
+                        ce,
+                        0.25 * fg + 0.75 * ce,
+                        par,
+                        ins,
+                        2.2 + i / 100,
+                        3.4,
+                        3.1,
+                        "4",
+                    ]
+                    for i, (ies, curso, ins, par, fg, ce) in enumerate(base)
+                ],
+            ],
+        },
+    )
+    partes = _parquets(_converter(tmp_path, "qualidade-educacao-superior"))
+    tecnica_pq = next(t for nome, t in partes.items() if nome.endswith("__sheet1"))
+    assert tecnica_pq["codigo_curso"][0] == "7"
+    assert tecnica_pq["numero_concluintes_inscritos"][0] == 30
+    assert tecnica_pq["numero_concluintes_participantes"][0] == 28
+    assert tecnica_pq["nota_bruta_formacao_geral"][0] == pytest.approx(39.3)
+    assert tecnica_pq["nota_padronizada_formacao_geral"][0] == pytest.approx(2.2)
+    assert tecnica_pq["conceito_enade_continuo"][0] == pytest.approx(3.1)
+    assert tecnica_pq["conceito_enade_faixa"][0] == "4"

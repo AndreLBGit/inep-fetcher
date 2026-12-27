@@ -15,7 +15,7 @@ descricao = "Código da área de enquadramento (grupo de cursos) do Enade, como 
 
 [[coluna]]
 nome = "codigo_ies"
-nome_na_fonte = ["co_ies", "CÓD. IES", "codigo_da_ies", "codigo_ies"]
+nome_na_fonte = ["co_ies", "CÓD. IES", "codigo_da_ies", "codigo_ies", "Códigos da IES"]
 tipo = "string"
 chave_cruzamento = true
 descricao = "Código da instituição de educação superior no cadastro do Inep (e-MEC), sem zeros à esquerda."
@@ -29,13 +29,13 @@ descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso; 
 
 [[coluna]]
 nome = "ano_enade"
-nome_na_fonte = ["ano_enade"]
+nome_na_fonte = ["ano_enade", "Ano do Enade"]
 tipo = "int32"
 descricao = "Ano do Enade a que o resultado se refere, nas tabelas de 2004 a 2011."
 
 [[coluna]]
 nome = "nome_area_enquadramento"
-nome_na_fonte = ["area", "area_enquadramento", "Descrição da Área", "area_de_enquadramento", "Área de Avaliação"]
+nome_na_fonte = ["area", "area_enquadramento", "Descrição da Área", "area_de_enquadramento", "Área de Avaliação", "Nome do Grupo"]
 tipo = "string"
 descricao = "Nome da área de enquadramento (área de avaliação) do curso no Enade, como a planilha publica (por exemplo, ADMINISTRAÇÃO, DIREITO, MEDICINA)."
 
@@ -116,7 +116,7 @@ descricao = "Média geral (formação geral e componente específico) dos conclu
 
 [[coluna]]
 nome = "conceito_enade_faixa"
-nome_na_fonte = ["conceito_enade", "conceito_enade_faixa"]
+nome_na_fonte = ["conceito_enade", "conceito_enade_faixa", "fx_nc"]
 tipo = "string"
 descricao = "Conceito Enade em faixa, de 1 a 5, ou SC (sem conceito)."
 
@@ -128,7 +128,7 @@ descricao = "Conceito do IDD (Indicador de Diferença entre os Desempenhos Obser
 
 [[coluna]]
 nome = "nome_subarea"
-nome_na_fonte = ["sub_area"]
+nome_na_fonte = ["sub_area", "Nome da Sub-Área"]
 tipo = "string"
 descricao = "Nome da subárea do curso (por exemplo, bacharelado em sistemas de informação), nas tabelas de 2005 a 2009."
 
@@ -202,7 +202,7 @@ descricao = "Número de estudantes ingressantes que participaram do Enade no cur
 
 [[coluna]]
 nome = "numero_concluintes_participantes"
-nome_na_fonte = ["participantes_concluintes", "numero_de_participantes_concluintes", "numero_de_concluintes_participantes", "numero_concluintes_participantes_no_enade", "Concluintes Participantes", "Nº  de Concluintes Participantes"]
+nome_na_fonte = ["participantes_concluintes", "numero_de_participantes_concluintes", "numero_de_concluintes_participantes", "numero_concluintes_participantes_no_enade", "Concluintes Participantes", "Nº  de Concluintes Participantes", "n_con_p"]
 tipo = "int32"
 separador_decimal = ","
 unidade = "estudantes"
@@ -299,7 +299,7 @@ descricao = "Termo de insumos do CPC de 2007, como a fonte publica."
 
 [[coluna]]
 nome = "conceito_enade_continuo"
-nome_na_fonte = ["nota_enade", "nota_enade_concluintes", "nota_enade_concluintes_conceito_enade_continuo", "Conceito Enade (Contínuo)", "nota_de_concluintes", "Nota Contínua do Enade"]
+nome_na_fonte = ["nota_enade", "nota_enade_concluintes", "nota_enade_concluintes_conceito_enade_continuo", "Conceito Enade (Contínuo)", "nota_de_concluintes", "Nota Contínua do Enade", "nc"]
 tipo = "float64"
 separador_decimal = "ambos"
 sentinelas = [".", "-"]
@@ -317,12 +317,12 @@ descricao = "Nota padronizada do IDD, de 0 a 5; as marcas . e - da fonte viram n
 
 [[coluna]]
 nome = "cpc_continuo"
-nome_na_fonte = ["cpc_continuo"]
+nome_na_fonte = ["cpc_continuo", "CPC"]
 tipo = "float64"
 separador_decimal = "ambos"
-sentinelas = [".", "-"]
+sentinelas = [".", "-", "Sub judice"]
 unidade = "pontos (0 a 5)"
-descricao = "Conceito Preliminar de Curso (CPC) contínuo, de 0 a 5; as marcas . e - da fonte, que coincidem com a faixa SC, viram nulo."
+descricao = "Conceito Preliminar de Curso (CPC) contínuo, de 0 a 5; as marcas . e - da fonte, que coincidem com a faixa SC, e o texto «Sub judice» (um curso na aba de cursos com CPC do IGC de 2015) viram nulo. Também vem das abas de cursos com CPC das tabelas do IGC (cabeçalhos CPC e cpc)."
 
 [[coluna]]
 nome = "organizacao_academica"
@@ -381,7 +381,7 @@ descricao = "Nota dos ingressantes no Enade usada no CPC, de 0 a 5, nas tabelas 
 
 [[coluna]]
 nome = "ano_indicador"
-nome_na_fonte = ["Ano", "nu_ano"]
+nome_na_fonte = ["Ano", "nu_ano", "Ano IGC"]
 tipo = "int32"
 chave_cruzamento = true
 descricao = "Ano de referência escrito na planilha do indicador; em geral é o ano da edição (partição `ano` do lake), mas em alguns arquivos difere dela."
@@ -401,7 +401,7 @@ descricao = "Número de cursos da instituição que fizeram o Enade nos últimos
 
 [[coluna]]
 nome = "numero_cursos_cpc_trienio"
-nome_na_fonte = ["Nº de cursos com CPC nos últimos três anos", "Nr. de Cursos com CPC no Triênio", "n_cursos_cpc", "Nº de Cursos com CPC no Triênio"]
+nome_na_fonte = ["Nº de cursos com CPC nos últimos três anos", "Nr. de Cursos com CPC no Triênio", "n_cursos_cpc", "Nº de Cursos com CPC no Triênio", "Número de Cursos com CPC no triênio", "Número_Cursos_CPC_três_anos"]
 tipo = "int32"
 unidade = "cursos"
 descricao = "Número de cursos da instituição com CPC no triênio, usado no IGC."
@@ -410,9 +410,11 @@ descricao = "Número de cursos da instituição com CPC no triênio, usado no IG
 nome = "igc_continuo"
 nome_na_fonte = ["IGC - Contínuo", "igc"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
+sentinelas = [".", "SC (sub judice)", "sub judice"]
+remover_sufixo = ["(sub judice)"]
 unidade = "pontos"
-descricao = "Índice Geral de Cursos (IGC) contínuo da instituição. A escala muda: na tabela de 2008 vai de 0 a 500 aproximadamente, e nas demais de 0 a 5."
+descricao = "Índice Geral de Cursos (IGC) contínuo da instituição. A escala muda: nas tabelas de 2008 e 2009 vai de 0 a 500 aproximadamente, e nas demais de 0 a 5. A marca . da fonte e os textos «SC (sub judice)» e «sub judice» (sem número) viram nulo; em «2,13 (sub judice)» (tabela de 2012) a fonte escreve o número com a anotação, e a coluna guarda só o número, sem a anotação: a faixa, em igc_faixa, conserva o texto original."
 
 [[coluna]]
 nome = "igc_faixa"
@@ -483,7 +485,7 @@ descricao = "Número de cursos da unidade (instituição, área e município) em
 
 [[coluna]]
 nome = "numero_concluintes_inscritos"
-nome_na_fonte = ["numero_de_concluintes_inscritos", "numero_concluintes_inscritos", "numero_concluintes_inscritos_no_enade", "Conluintes Inscritos", "concluintes_inscritos", "Nº de Concluintes Inscritos"]
+nome_na_fonte = ["numero_de_concluintes_inscritos", "numero_concluintes_inscritos", "numero_concluintes_inscritos_no_enade", "Conluintes Inscritos", "concluintes_inscritos", "Nº de Concluintes Inscritos", "n_con_i"]
 tipo = "int32"
 separador_decimal = ","
 sentinelas = ["Resultado desconsiderado devido à Política de Transferência Assistida (Portaria MEC nº 24/2016)"]
@@ -514,7 +516,7 @@ descricao = "Número de ingressantes participantes do Enem considerados no cálc
 nome = "nota_enem_ingressantes"
 nome_na_fonte = ["nota_enem_ingressantes", "nota_dos_ingressantes_no_enem"]
 tipo = "float64"
-separador_decimal = ","
+separador_decimal = "ambos"
 sentinelas = ["."]
 unidade = "pontos (0 a 100)"
 descricao = "Nota média dos ingressantes no Enem, de 0 a 100, usada no IDD e no CPC; a marca . da fonte vira nulo."
@@ -535,7 +537,7 @@ descricao = "Número de estudantes participantes do Enade no curso (Enade de 201
 
 [[coluna]]
 nome = "nota_bruta_formacao_geral"
-nome_na_fonte = ["Nota Bruta do Curso - Formação Geral", "nota_bruta_de_formacao_geral", "Nota Bruta - FG"]
+nome_na_fonte = ["Nota Bruta do Curso - Formação Geral", "nota_bruta_de_formacao_geral", "Nota Bruta - FG", "nt_fg"]
 tipo = "float64"
 separador_decimal = "ambos"
 sentinelas = ["."]
@@ -544,7 +546,7 @@ descricao = "Nota bruta de formação geral do curso no Enade, de 0 a 100; a mar
 
 [[coluna]]
 nome = "nota_padronizada_formacao_geral"
-nome_na_fonte = ["Nota padronizada do curso - Formação Geral", "nota_padronizada_de_formacao_geral", "Nota Padronizada - FG"]
+nome_na_fonte = ["Nota padronizada do curso - Formação Geral", "nota_padronizada_de_formacao_geral", "Nota Padronizada - FG", "n_nt_fg"]
 tipo = "float64"
 separador_decimal = "ambos"
 sentinelas = [".", "-", "#N/D"]
@@ -553,7 +555,7 @@ descricao = "Nota padronizada de formação geral do curso no Enade, de 0 a 5; a
 
 [[coluna]]
 nome = "nota_bruta_componente_especifico"
-nome_na_fonte = ["Nota Bruta do Curso - Componente Específico", "nota_bruta_de_componente_especifico", "Nota Bruta - CE"]
+nome_na_fonte = ["Nota Bruta do Curso - Componente Específico", "nota_bruta_de_componente_especifico", "Nota Bruta - CE", "nt_ce"]
 tipo = "float64"
 separador_decimal = "ambos"
 sentinelas = ["."]
@@ -562,7 +564,7 @@ descricao = "Nota bruta do componente específico do curso no Enade, de 0 a 100;
 
 [[coluna]]
 nome = "nota_padronizada_componente_especifico"
-nome_na_fonte = ["Nota padronizada do curso - Componente Específico", "nota_padronizada_de_componente_especifico", "Nota Padronizada - CE"]
+nome_na_fonte = ["Nota padronizada do curso - Componente Específico", "nota_padronizada_de_componente_especifico", "Nota Padronizada - CE", "n_nt_ce"]
 tipo = "float64"
 separador_decimal = "ambos"
 sentinelas = [".", "-", "#N/D"]
@@ -571,72 +573,72 @@ descricao = "Nota padronizada do componente específico do curso no Enade, de 0 
 
 [[coluna]]
 nome = "nota_bruta_geral"
-nome_na_fonte = ["nota_bruta_geral", "Nota Bruta (Média da Nota Geral)"]
+nome_na_fonte = ["nota_bruta_geral", "Nota Bruta (Média da Nota Geral)", "nt_ger"]
 tipo = "float64"
-separador_decimal = ","
+separador_decimal = "ambos"
 sentinelas = ["."]
 unidade = "pontos (0 a 100)"
 descricao = "Nota bruta geral do curso no Enade (formação geral e componente específico), de 0 a 100; a marca . da fonte vira nulo."
 
 [[coluna]]
 nome = "percentual_ingressantes_pais_ensino_superior"
-nome_na_fonte = ["escolaridade_dos_pais_superior_dos_ingressantes_no_enem", "de_ingressantes_cujos_pais_tem_ensino_superior"]
+nome_na_fonte = ["escolaridade_dos_pais_superior_dos_ingressantes_no_enem", "de_ingressantes_cujos_pais_tem_ensino_superior", "% de Ingressantes cujos pais têm ensino superior"]
 tipo = "float64"
-separador_decimal = ","
+separador_decimal = "ambos"
 sentinelas = ["."]
 unidade = "%"
-descricao = "Percentual de ingressantes cujos pais têm ensino superior, de 0 a 100; a marca . da fonte vira nulo."
+descricao = "Percentual de ingressantes cujos pais têm ensino superior, de 0 a 100, nas tabelas do CPC de 2012 e 2013; a marca . da fonte vira nulo."
 
 [[coluna]]
 nome = "nota_bruta_idd"
 nome_na_fonte = ["nota_bruta_do_idd", "nota_bruta_idd"]
 tipo = "float64"
-separador_decimal = ","
+separador_decimal = "ambos"
 sentinelas = ["."]
 unidade = "pontos"
 descricao = "Nota bruta do IDD: diferença entre o desempenho observado e o esperado do curso; vai de valores negativos a positivos. A marca . da fonte vira nulo."
 
 [[coluna]]
 nome = "percentual_infraestrutura"
-nome_na_fonte = ["de_infraestrutura"]
+nome_na_fonte = ["de_infraestrutura", "% de infraestrutura"]
 tipo = "float64"
-separador_decimal = ","
+separador_decimal = "ambos"
 sentinelas = ["."]
 unidade = "%"
 descricao = "Percentual de infraestrutura do curso, de 0 a 100, na tabela de 2012 (cabeçalho original com o sinal de porcentagem); a marca . da fonte vira nulo."
 
 [[coluna]]
 nome = "percentual_organizacao_didatico_pedagogica"
-nome_na_fonte = ["organizacao_didatico_pedagogica"]
+nome_na_fonte = ["organizacao_didatico_pedagogica", "% organização didático pedagógica"]
 tipo = "float64"
-separador_decimal = ","
+separador_decimal = "ambos"
 sentinelas = ["."]
 unidade = "%"
 descricao = "Percentual de organização didático-pedagógica do curso, de 0 a 100, na tabela de 2012; a marca . da fonte vira nulo."
 
 [[coluna]]
 nome = "percentual_doutores"
-nome_na_fonte = ["doutores", "de_doutores"]
+nome_na_fonte = ["doutores", "de_doutores", "% doutores", "% de Doutores"]
 tipo = "float64"
 separador_decimal = ","
 unidade = "%"
-descricao = "Percentual de docentes doutores do curso, de 0 a 100, na tabela de 2012."
+descricao = "Percentual de docentes doutores do curso, de 0 a 100, nas tabelas do CPC de 2012 e 2013."
 
 [[coluna]]
 nome = "percentual_mestres"
-nome_na_fonte = ["de_mestres"]
+nome_na_fonte = ["de_mestres", "% de mestres"]
 tipo = "float64"
 separador_decimal = ","
 unidade = "%"
-descricao = "Percentual de docentes mestres do curso, de 0 a 100, na tabela de 2012."
+descricao = "Percentual de docentes mestres do curso, de 0 a 100, nas tabelas do CPC de 2012 e 2013."
 
 [[coluna]]
 nome = "percentual_regime_trabalho_integral_parcial"
-nome_na_fonte = ["de_regime_de_trabalho_integral_parcial", "regime_de_trabalho_minimo_parcial"]
+nome_na_fonte = ["de_regime_de_trabalho_integral_parcial", "regime_de_trabalho_minimo_parcial", "% de regime de trabalho (integral / parcial)", "% regime de trabalho mínimo parcial"]
 tipo = "float64"
 separador_decimal = ","
 unidade = "%"
-descricao = "Percentual de docentes em regime de trabalho integral ou parcial (mínimo parcial), de 0 a 100, nas tabelas de 2012."
+descricao = "Percentual de docentes em regime de trabalho integral ou parcial (mínimo parcial), de 0 a 100, nas tabelas do CPC de 2012 e 2013."
 
 [[coluna]]
 nome = "nome_regiao"
@@ -652,38 +654,40 @@ descricao = "Código de identificação dos cursos da unidade de cálculo do ind
 
 [[coluna]]
 nome = "numero_cursos_avaliados_trienio"
-nome_na_fonte = ["Nr. de Cursos Avaliados no Triênio"]
+nome_na_fonte = ["Nr. de Cursos Avaliados no Triênio", "Número de Cursos avaliados no triênio", "Número_Cursos_três_anos"]
 tipo = "int32"
 unidade = "cursos"
 descricao = "Número de cursos da instituição avaliados no triênio, usado no IGC."
 
 [[coluna]]
 nome = "alfa_proporcao_graduandos"
-nome_na_fonte = ["alfa(Proporção de Graduandos)", "alfa", "Alfa (Proporção de Graduação)"]
+nome_na_fonte = ["alfa(Proporção de Graduandos)", "alfa", "Alfa (Proporção de Graduação)", "Porcentagem de graduandos no total da IES (em termos de graduando equivalente) - α", "% de graduandos no total da IES (em termos de graduando equivalente) - α", "Proporção_graduandos_equivalente", "a (Proporção de Graduandos)"]
 tipo = "float64"
 separador_decimal = "."
+sentinelas = ["."]
 unidade = "proporção (0 a 1)"
-descricao = "Proporção de graduandos da instituição (alfa) usada no IGC, de 0 a 1."
+descricao = "Proporção de graduandos da instituição (alfa) usada no IGC, de 0 a 1. Nas tabelas de 2009 a 2011 o cabeçalho diz «Porcentagem de graduandos no total da IES (em termos de graduando equivalente)», mas os valores vão de 0 a 1. A marca . da fonte (tabela de 2012) vira nulo."
 
 [[coluna]]
 nome = "conceito_medio_graduacao"
-nome_na_fonte = ["Conceito médio da Graduação", "G_ies", "Conceito Médio de Graduação"]
+nome_na_fonte = ["Conceito médio da Graduação", "G_ies", "Conceito Médio de Graduação", "G - Conceito médio da Graduação"]
 tipo = "float64"
 separador_decimal = "."
+sentinelas = ["."]
 unidade = "pontos (0 a 5)"
-descricao = "Conceito médio da graduação da instituição, de 0 a 5, usado no IGC."
+descricao = "Conceito médio da graduação da instituição, de 0 a 5, usado no IGC. A marca . da fonte (tabela de 2012) vira nulo."
 
 [[coluna]]
 nome = "beta_proporcao_mestrandos_equivalente"
-nome_na_fonte = ["beta(Proporção de Mestrandos - Equivalente)", "beta", "Beta (Proporção de Mestrado - Equivalente)"]
+nome_na_fonte = ["beta(Proporção de Mestrandos - Equivalente)", "beta", "Beta (Proporção de Mestrado - Equivalente)", "Porcentagem de mestrandos no total da Pós-Graduação da IES (em termos de graduando equivalente) - β", "% de mestrandos no total da Pós-Graduação da IES (em termos de graduando equivalente) - β", "Proporção_mestrandos_equivalente", "ß (Proporção de Mestrandos - Equivalente)"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "proporção (0 a 1)"
-descricao = "Proporção de mestrandos equivalentes da instituição (beta) usada no IGC, de 0 a 1."
+descricao = "Proporção de mestrandos equivalentes da instituição (beta) usada no IGC, de 0 a 1. O significado muda na fonte: nas tabelas de 2009 a 2013, que trazem só alfa e beta, é a proporção de mestrandos no total da pós-graduação da IES (cabeçalho das tabelas de 2009 e 2010: «Porcentagem de mestrandos no total da Pós-Graduação da IES (em termos de graduando equivalente)»; é 1 em instituição sem doutorado); a partir da tabela de 2014, que passa a trazer também gama, alfa + beta + gama soma 1 em toda linha, e beta é a proporção de mestrandos no total da IES. A coluna guarda o que a fonte publica em cada tabela; não compare entre as duas fases sem esse cuidado."
 
 [[coluna]]
 nome = "conceito_medio_mestrado"
-nome_na_fonte = ["Conceito Médio do Mestrado", "M", "Conceito Médio de Mestrado"]
+nome_na_fonte = ["Conceito Médio do Mestrado", "M", "Conceito Médio de Mestrado", "M - Conceito médio do Mestrado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "pontos (0 a 5)"
@@ -691,7 +695,7 @@ descricao = "Conceito médio do mestrado da instituição, de 0 a 5, usado no IG
 
 [[coluna]]
 nome = "conceito_medio_doutorado"
-nome_na_fonte = ["Conceito Médio do doutorado", "D"]
+nome_na_fonte = ["Conceito Médio do doutorado", "D", "D - Conceito médio do Doutorado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "pontos (0 a 5)"
@@ -716,7 +720,7 @@ descricao = "Proporção de doutorandos equivalentes da instituição (gama) usa
 
 [[coluna]]
 nome = "codigo_curso"
-nome_na_fonte = ["codigo_do_curso"]
+nome_na_fonte = ["codigo_do_curso", "Cód. Curso", "co_curso"]
 tipo = "string"
 chave_cruzamento = true
 descricao = "Código do curso no cadastro do Inep (e-MEC), sem zeros à esquerda."
@@ -772,9 +776,9 @@ descricao = "Nota padronizada de oportunidades de ampliação da formação do C
 
 [[coluna]]
 nome = "ano_edicao"
-nome_na_fonte = ["Edição"]
+nome_na_fonte = ["Edição", "Ano da Edição"]
 tipo = "int32"
-descricao = "Ano da edição do indicador (coluna Edição das planilhas de 2017)."
+descricao = "Ano da edição do indicador (coluna Edição das planilhas de 2017). Nas abas de cursos com CPC das tabelas do IGC de 2018 a 2023 (cabeçalho Ano da Edição) é o ano do CPC de cada curso listado, que pode ser anterior ao da tabela (2018 numa tabela de 2019)."
 
 [[coluna]]
 nome = "proporcao_concluintes_participantes_enem"
@@ -863,3 +867,57 @@ tipo = "int32"
 separador_decimal = ","
 unidade = "matrículas"
 descricao = "Número de matrículas do curso na tabela do CPC de 2014; o CSV escreve milhares com ponto (1.259) e a planilha traz o inteiro."
+
+[[coluna]]
+nome = "nome_municipio_sede_ies"
+nome_na_fonte = ["Município (Sede)", "Município_Sede"]
+tipo = "string"
+descricao = "Nome do município da sede da IES, nas tabelas do IGC de 2009 a 2011 (cabeçalhos `Município (Sede)` e `Município_Sede`)."
+
+[[coluna]]
+nome = "ano_ultimo_enade_avaliado"
+nome_na_fonte = ["Último ano avaliado no Enade"]
+tipo = "int32"
+descricao = "Último ano avaliado no Enade, informado por IES na tabela do IGC de 2011 (`Último ano avaliado no Enade`); a fonte não define a coluna além do cabeçalho."
+
+[[coluna]]
+nome = "codigo_programa_capes"
+nome_na_fonte = ["CO_PROGRAMA"]
+tipo = "string"
+descricao = "Código do programa de pós-graduação (13 caracteres, como `31001017155P1`), nas abas de programas Capes das tabelas do IGC de 2016 a 2023."
+
+[[coluna]]
+nome = "nota_capes_mestrado"
+nome_na_fonte = ["Nota Capes Mestrado", "nt_mest_capes"]
+tipo = "int32"
+unidade = "nota (1 a 7)"
+descricao = "Nota Capes do mestrado do programa de pós-graduação, de 1 a 7 (nulo se o programa não tem mestrado), nas abas de programas Capes das tabelas do IGC de 2016 a 2023. A fonte não traz dicionário dessa aba: o significado vem do cabeçalho e da escala dos valores."
+
+[[coluna]]
+nome = "numero_matriculados_mestrado"
+nome_na_fonte = ["Matriculados Mestrado", "matriculados_mest"]
+tipo = "int32"
+unidade = "matrículas"
+descricao = "Número de matriculados no mestrado do programa de pós-graduação, nas abas de programas Capes das tabelas do IGC de 2016 a 2023. A fonte não traz dicionário dessa aba."
+
+[[coluna]]
+nome = "nota_capes_doutorado"
+nome_na_fonte = ["Nota Capes Doutorado", "nt_dout_capes"]
+tipo = "int32"
+unidade = "nota (1 a 7)"
+descricao = "Nota Capes do doutorado do programa de pós-graduação, de 1 a 7 (nulo se o programa não tem doutorado), nas abas de programas Capes das tabelas do IGC de 2016 a 2023. A fonte não traz dicionário dessa aba: o significado vem do cabeçalho e da escala dos valores."
+
+[[coluna]]
+nome = "numero_matriculados_doutorado"
+nome_na_fonte = ["Matriculados Doutorado", "matriculados_dout"]
+tipo = "int32"
+unidade = "matrículas"
+descricao = "Número de matriculados no doutorado do programa de pós-graduação, nas abas de programas Capes das tabelas do IGC de 2016 a 2023. A fonte não traz dicionário dessa aba."
+
+[[coluna]]
+nome = "numero_matriculas_igc"
+nome_na_fonte = ["Matrícula", "Matrículas", "Nº de Matrículas", "n_mat"]
+tipo = "float64"
+separador_decimal = "ambos"
+unidade = "matrículas"
+descricao = "Número de matrículas do curso nas abas de cursos com CPC das tabelas do IGC (2009 a 2023). Em parte dos cursos de 2009 a 2011 a fonte publica valor fracionário (por exemplo 76,5), e por isso a coluna é decimal, separada de numero_matriculas (inteiro, da tabela do CPC de 2014); a fonte não define as frações."

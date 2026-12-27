@@ -1428,6 +1428,35 @@ def _partition_values(path: Path, dataset_id: str) -> dict[str, Any] | None:
     return None if year is None else {"ano": year}
 
 
+# Cabeçalhos que dois tipos de aba do mesmo dataset escrevem igual com outro
+# significado: nas tabelas do IGC, as abas de programas da Capes trazem ``Nota
+# Mestrado`` e ``Nota Doutorado`` (a nota Capes do programa, de 1 a 7), e a tabela do
+# CPC de 2011 traz os mesmos dois cabeçalhos para as notas padronizadas dos docentes
+# mestres e doutores do curso. O contrato casa o cabeçalho, não a aba; por isso o
+# cabeçalho da aba de programas é desfeito aqui, antes do casamento. Por dataset:
+# padrão do nome da aba e, por nome normalizado de coluna, o cabeçalho que a substitui.
+_CABECALHOS_POR_ABA: dict[str, tuple[re.Pattern[str], dict[str, str]]] = {
+    "qualidade-educacao-superior": (
+        re.compile(r"capes", re.IGNORECASE),
+        {
+            "nota_mestrado": "Nota Capes Mestrado",
+            "nota_doutorado": "Nota Capes Doutorado",
+        },
+    ),
+}
+
+
+def _cabecalhos_da_aba(df: pl.DataFrame, dataset_id: str, sheet: str) -> pl.DataFrame:
+    """Renomeia os cabeçalhos ambíguos da aba (:data:`_CABECALHOS_POR_ABA`)."""
+    regra = _CABECALHOS_POR_ABA.get(dataset_id)
+    if regra is None or not regra[0].search(sheet):
+        return df
+    novos = {
+        c: regra[1][_column_name(c)] for c in df.columns if _column_name(c) in regra[1]
+    }
+    return df.rename(novos) if novos else df
+
+
 def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:
     """Abas de dado de uma planilha: ``(membro do Parquet, posição da aba)``.
 
@@ -1482,11 +1511,16 @@ def _write_workbook(
         ]
     solo = outputs is None and len(sheets) == 1
     keys: list[str] = []
+    names = dict(data_sheets(workbook)) if dataset_id in _CABECALHOS_POR_ABA else {}
     for label, index in sheets:
         keys.append(file_key(origin) if solo else _member_key(origin, label))
         kwargs = {"sheet_id": index + 1} if index else {}
         written = writer.write_polars(
-            read_planilha(workbook, dataset_id, **kwargs),
+            _cabecalhos_da_aba(
+                read_planilha(workbook, dataset_id, **kwargs),
+                dataset_id,
+                names.get(index, ""),
+            ),
             origin,
             partitions=part_vals,
             file_key_name=None if solo else _member_key(origin, label),
