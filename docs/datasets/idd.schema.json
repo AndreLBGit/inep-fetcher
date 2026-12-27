@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "idd",
-  "gerado_em": "2026-12-17T20:24:46+00:00",
+  "gerado_em": "2026-12-27T09:10:20+00:00",
   "particoes": [
     "ano"
   ],
@@ -11,7 +11,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -19,7 +19,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -27,7 +27,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -35,7 +35,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -43,15 +43,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "codigo_modalidade_ensino",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -59,7 +51,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -67,23 +59,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "inscricao_regular",
-      "tipos": [
-        "bool"
-      ],
-      "periodo_inicio": "2021",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "codigo_origem_inscricao",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -91,7 +67,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -99,7 +75,7 @@
       "tipos": [
         "string"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -107,7 +83,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -115,7 +91,7 @@
       "tipos": [
         "int32"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -123,7 +99,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -131,7 +107,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -139,7 +115,7 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
     },
     {
@@ -147,9 +123,57 @@
       "tipos": [
         "double"
       ],
-      "periodo_inicio": "2021",
+      "periodo_inicio": "2014",
       "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_uf_curso",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "codigo_regiao_curso",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2014",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "codigo_modalidade_ensino",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "inscricao_regular",
+      "tipos": [
+        "bool"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "codigo_origem_inscricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "numero_linha_fonte",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2019",
+      "periodo_fim": "2019"
     }
   ],
-  "arquivos": 3
+  "arquivos": 9
 }
