@@ -224,6 +224,8 @@ def test_idd_2014_cabecalhos_minusculos_e_colunas_do_curso(tmp_path: Path) -> No
     assert tabela["ano_enem"].to_list() == [2010, 2010]
     assert tabela["nota_bruta_geral"].to_list() == pytest.approx([52.2, 47.0])
     assert tabela["nota_enem_ciencias_natureza"].to_list() == [480.5, None]
+    assert tabela["nota_enem_ciencias_humanas"].to_list() == [510.1, None]
+    assert tabela["nota_enem_linguagens_codigos"].to_list() == [None, 450.2]
     assert tabela["nota_enem_matematica"].to_list() == [None, 498.7]
 
 
@@ -280,7 +282,9 @@ def test_idd_2016_virgula_decimal_e_cabecalhos_do_curso(tmp_path: Path) -> None:
     assert tabela["codigo_municipio_ibge"].to_list() == ["5103403", "5300108"]
     assert tabela["ano_inicio_graduacao"].to_list() == [2012, 2013]
     assert tabela["nota_bruta_geral"].to_list() == [64.5, 50.0]
+    assert tabela["nota_enem_ciencias_natureza"].to_list() == [586.1, 500.0]
     assert tabela["nota_enem_ciencias_humanas"].to_list() == [628.8, 510.4]
+    assert tabela["nota_enem_linguagens_codigos"].to_list() == [569.2, 520.0]
     assert tabela["nota_enem_matematica"].to_list() == [635.1, 530.0]
 
 
@@ -372,12 +376,23 @@ def test_idd_2017_e_2019_notas_do_enem_com_outro_prefixo(
         tmp_path, ano, f"idd/DADOS/microdados_idd_{ano}.txt", _csv(cabecalho, linhas)
     )
     tabela = _um(_converter(tmp_path, "idd"))
+    # as quatro notas, com valores distintos: uma troca de colunas não passa
     assert tabela["nota_enem_ciencias_natureza"].to_list() == [512.3, 400.0]
+    assert tabela["nota_enem_ciencias_humanas"].to_list() == [498.0, 410.0]
+    assert tabela["nota_enem_linguagens_codigos"].to_list() == [530.5, 420.0]
     assert tabela["nota_enem_matematica"].to_list() == [601.2, 430.0]
     if ano == 2019:
         assert tabela["numero_linha_fonte"].to_list() == [1, 2]
     else:
         assert "numero_linha_fonte" not in tabela.columns
+
+
+def test_idd_descricoes_dizem_o_que_foi_verificado() -> None:
+    campos = {f.name: f for f in contrato("idd").fields}
+    linha = campos["numero_linha_fonte"].description or ""
+    assert "provavelmente" in linha and "sequencial de 1 a N" in linha
+    categoria = campos["codigo_categoria_administrativa"].description or ""
+    assert "115 = Pessoa Jurídica de Direito Público - Estadual" in categoria
 
 
 def test_idd_contrato_nao_muda_as_colunas_antigas() -> None:
