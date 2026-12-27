@@ -5,7 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.16.1] - 2026-12-27
 
 ### Corrigido
 
@@ -20,6 +20,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - As descrições de `beta_proporcao_mestrandos_equivalente` e de `igc_continuo` registram o que os valores mostram: o beta das tabelas do IGC de 2009 a 2013 é a proporção de mestrandos na pós-graduação da IES (vale 1 sem doutorado) e, de 2014 em diante, com `gama`, alfa + beta + gama soma 1; o IGC contínuo vai de cerca de 40 a 490 nas tabelas de 2008 e 2009. As duas colunas seguem juntas (o contrato casa o cabeçalho), e a descrição avisa para não comparar as duas fases.
 - Páginas e esquemas de `idd`, `qualidade-educacao-superior` e `taxas-nao-resposta` conferidos contra a conversão inteira; o `idd` passa a cobrir 2014 a 2023.
+- `qualidade-educacao-superior`: o contrato mudou (colunas e sinônimos a mais), então os arquivos soltos do dataset são reconvertidos na primeira rodada depois desta versão, porque o pulo dos arquivos soltos confere o SHA-256 do contrato (como na 0.16.0); os Parquets que já eram gerados saem com o mesmo esquema e os mesmos dados. `idd` e `taxas-nao-resposta` vêm de arquivos compactados, cujo pulo confere a `contract_version`, inalterada: o que já está no lake não é reconvertido, e as edições que faltavam entram na próxima rodada.
 
 ## [0.16.0] - 2026-12-25
 
