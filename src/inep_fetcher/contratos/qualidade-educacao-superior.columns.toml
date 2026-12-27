@@ -31,7 +31,7 @@ descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso; 
 nome = "ano_enade"
 nome_na_fonte = ["ano_enade", "Ano do Enade"]
 tipo = "int32"
-descricao = "Ano do Enade a que o resultado se refere, nas tabelas de 2004 a 2011."
+descricao = "Ano do Enade a que o resultado se refere: coluna Ano Enade das tabelas de 2004 a 2011 e, nas abas de cursos com CPC das tabelas do IGC de 2008 (Ano do Enade, de 2006 a 2008) e de 2009 (Ano Enade, de 2007 a 2009), o ano do Enade de cada curso listado."
 
 [[coluna]]
 nome = "nome_area_enquadramento"
@@ -384,7 +384,7 @@ nome = "ano_indicador"
 nome_na_fonte = ["Ano", "nu_ano", "Ano IGC"]
 tipo = "int32"
 chave_cruzamento = true
-descricao = "Ano de referência escrito na planilha do indicador; em geral é o ano da edição (partição `ano` do lake), mas em alguns arquivos difere dela."
+descricao = "Ano da tabela, como a planilha escreve (cabeçalhos Ano, nu_ano e Ano IGC): em toda aba convertida é o ano da edição, igual à partição `ano` do lake. Nas abas de cursos (ou unidades) com CPC das tabelas do IGC, em que Ano é o ano do CPC de cada curso, o conversor leva o cabeçalho para `ano_edicao`, e não para esta coluna."
 
 [[coluna]]
 nome = "sigla_uf_ies"
@@ -683,7 +683,7 @@ nome_na_fonte = ["beta(Proporção de Mestrandos - Equivalente)", "beta", "Beta 
 tipo = "float64"
 separador_decimal = "."
 unidade = "proporção (0 a 1)"
-descricao = "Proporção de mestrandos equivalentes da instituição (beta) usada no IGC, de 0 a 1. O significado muda na fonte: nas tabelas de 2009 a 2013, que trazem só alfa e beta, é a proporção de mestrandos no total da pós-graduação da IES (cabeçalho das tabelas de 2009 e 2010: «Porcentagem de mestrandos no total da Pós-Graduação da IES (em termos de graduando equivalente)»; é 1 em instituição sem doutorado); a partir da tabela de 2014, que passa a trazer também gama, alfa + beta + gama soma 1 em toda linha, e beta é a proporção de mestrandos no total da IES. A coluna guarda o que a fonte publica em cada tabela; não compare entre as duas fases sem esse cuidado."
+descricao = "Proporção de mestrandos equivalentes da instituição (beta) usada no IGC, de 0 a 1. O significado muda na fonte. Nas tabelas de 2009 a 2013, que trazem só alfa e beta, é a proporção de mestrandos no total da pós-graduação da IES (cabeçalho das tabelas de 2009 e 2010: «Porcentagem de mestrandos no total da Pós-Graduação da IES (em termos de graduando equivalente)»), e só tem sentido onde há pós-graduação: a IES sem mestrado vem com beta nulo em 2009 e 2010 e com 0 em 2011 a 2013. A partir da tabela de 2014, que passa a trazer também gama, alfa + beta + gama soma 1 nas linhas em que os três vêm preenchidos (até o arredondamento: 110 linhas de 2021 somam 0,998), com a exceção de 20 linhas de 2019 que trazem os três em 0 e IGC nulo; beta é a proporção de mestrandos no total da IES. A coluna guarda o que a fonte publica em cada tabela; não compare entre as duas fases sem esse cuidado."
 
 [[coluna]]
 nome = "conceito_medio_mestrado"
@@ -778,7 +778,7 @@ descricao = "Nota padronizada de oportunidades de ampliação da formação do C
 nome = "ano_edicao"
 nome_na_fonte = ["Edição", "Ano da Edição"]
 tipo = "int32"
-descricao = "Ano da edição do indicador (coluna Edição das planilhas de 2017). Nas abas de cursos com CPC das tabelas do IGC de 2018 a 2023 (cabeçalho Ano da Edição) é o ano do CPC de cada curso listado, que pode ser anterior ao da tabela (2018 numa tabela de 2019)."
+descricao = "Ano da edição do CPC. Nas planilhas de 2017 (coluna Edição) é o ano da tabela. Nas abas de cursos (ou unidades) com CPC das tabelas do IGC é o ano do CPC de cada curso listado, que pode ser anterior ao da tabela (a de 2010 traz 2008, 2009 e 2010): cabeçalho Ano ou nu_ano nas tabelas de 2010 a 2016 e Ano da Edição nas de 2018 a 2023."
 
 [[coluna]]
 nome = "proporcao_concluintes_participantes_enem"

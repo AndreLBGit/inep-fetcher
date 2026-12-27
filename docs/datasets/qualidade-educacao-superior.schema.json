@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "qualidade-educacao-superior",
-  "gerado_em": "2026-12-27T09:10:41+00:00",
+  "gerado_em": "2026-12-27T09:38:23+00:00",
   "particoes": [
     "ano"
   ],
@@ -607,6 +607,14 @@
       "periodo_fim": "2013"
     },
     {
+      "nome": "ano_edicao",
+      "tipos": [
+        "int32"
+      ],
+      "periodo_inicio": "2010",
+      "periodo_fim": "2023"
+    },
+    {
       "nome": "codigo_area_agrupamento",
       "tipos": [
         "string"
@@ -900,14 +908,6 @@
         "int32"
       ],
       "periodo_inicio": "2016",
-      "periodo_fim": "2023"
-    },
-    {
-      "nome": "ano_edicao",
-      "tipos": [
-        "int32"
-      ],
-      "periodo_inicio": "2017",
       "periodo_fim": "2023"
     },
     {

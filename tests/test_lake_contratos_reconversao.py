@@ -395,6 +395,16 @@ def test_idd_descricoes_dizem_o_que_foi_verificado() -> None:
     assert "115 = Pessoa Jurídica de Direito Público - Estadual" in categoria
 
 
+def test_qualidade_descricoes_dos_anos_e_do_beta() -> None:
+    campos = {f.name: f for f in contrato("qualidade-educacao-superior").fields}
+    assert "igual à partição" in (campos["ano_indicador"].description or "")
+    assert "ano do CPC de cada curso" in (campos["ano_edicao"].description or "")
+    assert "IGC de 2008" in (campos["ano_enade"].description or "")
+    beta = campos["beta_proporcao_mestrandos_equivalente"].description or ""
+    assert "vale 1 em instituição sem doutorado" not in beta
+    assert "beta nulo em 2009 e 2010" in beta and "20 linhas de 2019" in beta
+
+
 def test_idd_contrato_nao_muda_as_colunas_antigas() -> None:
     """Só acréscimo: ``contract_version`` e as 18 colunas anteriores seguem."""
     c = contrato("idd")
@@ -879,6 +889,134 @@ def test_cabecalhos_ambiguos_por_aba_so_valem_para_aba_de_capes() -> None:
     assert (
         lake._cabecalhos_da_aba(quase, "idd", "Programas_Capes").columns
         == quase.columns
+    )
+
+
+def _aba_cursos_cpc(cabecalho_ano: str, anos: list[int]) -> list[list]:
+    """Aba de cursos com CPC das tabelas do IGC: o ano é o do CPC de cada curso."""
+    cabecalho = [
+        "Código da IES",
+        "Nome da IES",
+        cabecalho_ano,
+        "Código da Área",
+        "Área",
+        "Código do Município",
+        "Município",
+        "CPC",
+        "Matrícula",
+    ]
+    corpo = [
+        [
+            33 + i,
+            f"FACULDADE {i}",
+            anos[i % len(anos)],
+            8,
+            "ADMINISTRAÇÃO",
+            3550308,
+            "SAO PAULO",
+            2 + i / 100,
+            100 + i,
+        ]
+        for i in range(LINHAS)
+    ]
+    return [cabecalho, *corpo]
+
+
+@pytest.mark.parametrize(
+    ("arquivo", "ano", "aba", "cabecalho_ano", "anos_cpc"),
+    [
+        ("igc-2010-16-10-2012", 2010, "Cursos com CPC", "Ano", [2008, 2009, 2010]),
+        ("igc-2013-09022015", 2013, "Cursos com CPC", "Ano", [2011, 2012, 2013]),
+        (
+            "igc-2015-portal-04-12-2017",
+            2015,
+            "Unidades com CPC 2013 e 2014",
+            "Ano",
+            [2013, 2014],
+        ),
+        (
+            "resultado-igc-2016-11042018",
+            2016,
+            "Cursos com CPC 2014_2015_2016",
+            "nu_ano",
+            [2014, 2015, 2016],
+        ),
+    ],
+)
+def test_igc_aba_de_cursos_com_cpc_guarda_o_ano_do_cpc_em_ano_edicao(
+    tmp_path: Path, arquivo, ano, aba, cabecalho_ano, anos_cpc
+) -> None:
+    """``Ano`` dessas abas é o ano do CPC de cada curso, o mesmo de ``Ano da Edição``.
+
+    ``ano_indicador`` fica só com o ano da tabela (aba de instituições), que é a
+    partição ``ano``; quem filtra ou cruza por ela não pega o CPC de outro ano.
+    """
+    instituicoes = [
+        ["Ano", "Código da IES", "Nome da IES", "Sigla da IES", "IGC (Contínuo)"],
+        *[[ano, 1 + i, f"IES {i}", f"I{i}", 2.5 + i / 100] for i in range(LINHAS)],
+    ]
+    _xlsx(
+        tmp_path / "raw" / QUALIDADE / f"{PREFIXO}{arquivo}@20150210.xlsx",
+        {
+            "Universidades e Ifet": instituicoes,
+            aba: _aba_cursos_cpc(cabecalho_ano, anos_cpc),
+        },
+    )
+    partes = _parquets(_converter(tmp_path, "qualidade-educacao-superior"))
+    cursos = next(t for nome, t in partes.items() if "cpc" in nome.rsplit("__", 1)[1])
+    assert sorted(cursos["ano_edicao"].unique().to_list()) == anos_cpc
+    assert "ano_indicador" not in cursos.columns
+    iguais = next(
+        t for nome, t in partes.items() if nome.endswith("__universidades_e_ifet")
+    )
+    assert iguais["ano_indicador"].unique().to_list() == [ano]
+    assert "ano_edicao" not in iguais.columns
+
+
+def test_tabela_do_cpc_mantem_o_ano_em_ano_indicador(tmp_path: Path) -> None:
+    """A aba do CPC (não a de cursos do IGC) traz o ano da tabela em ``Ano``."""
+    cpc = [
+        ["Ano", "Código da IES", "Nome da IES", "CPC (Contínuo)", "CPC (Faixa)"],
+        *[[2018, 1 + i, f"IES {i}", 2.5 + i / 100, "3"] for i in range(LINHAS)],
+    ]
+    _xlsx(
+        tmp_path
+        / "raw"
+        / QUALIDADE
+        / f"{PREFIXO}portal-cpc-edicao2018-2@20210430.xlsx",
+        {"CPC": cpc},
+    )
+    tabela = _um(_converter(tmp_path, "qualidade-educacao-superior"))
+    assert tabela["ano_indicador"].unique().to_list() == [2018]
+    assert "ano_edicao" not in tabela.columns
+
+
+def test_cabecalho_de_ano_so_muda_nas_abas_de_cursos_com_cpc() -> None:
+    dataset = "qualidade-educacao-superior"
+    for ano in ("Ano", "nu_ano"):
+        df = pl.DataFrame({ano: [2011], "Outra": [3]})
+        for aba in (
+            "Cursos com CPC",
+            "Unidades com CPC 2013 e 2014",
+            "cursos com cpc 2015",
+            "Cursos com CPC 2014_2015_2016",
+        ):
+            mudou = lake._cabecalhos_da_aba(df, dataset, aba)
+            assert mudou.columns == ["Ano da Edição", "Outra"], aba
+        for aba in (
+            "Universidades",
+            "CPC",
+            "cpc_2013",
+            "Programas Capes 2016",
+            "Sheet1",
+        ):
+            assert lake._cabecalhos_da_aba(df, dataset, aba).columns == df.columns, aba
+    # as abas de 2008 e 2009 não têm ``Ano``: ``Ano IGC`` e ``Ano Enade`` ficam
+    antigas = pl.DataFrame({"Ano IGC": [2009], "Ano Enade": [2008], "CPC": [2.0]})
+    antigas_aba = "Cursos com CPC (2007-2008-2009)"
+    assert (
+        lake._cabecalhos_da_aba(antigas, dataset, antigas_aba).columns
+        == antigas.columns
     )
 
 

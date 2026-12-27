@@ -1428,33 +1428,47 @@ def _partition_values(path: Path, dataset_id: str) -> dict[str, Any] | None:
     return None if year is None else {"ano": year}
 
 
-# Cabeçalhos que dois tipos de aba do mesmo dataset escrevem igual com outro
-# significado: nas tabelas do IGC, as abas de programas da Capes trazem ``Nota
-# Mestrado`` e ``Nota Doutorado`` (a nota Capes do programa, de 1 a 7), e a tabela do
-# CPC de 2011 traz os mesmos dois cabeçalhos para as notas padronizadas dos docentes
-# mestres e doutores do curso. O contrato casa o cabeçalho, não a aba; por isso o
-# cabeçalho da aba de programas é desfeito aqui, antes do casamento. Por dataset:
-# padrão do nome da aba e, por nome normalizado de coluna, o cabeçalho que a substitui.
-_CABECALHOS_POR_ABA: dict[str, tuple[re.Pattern[str], dict[str, str]]] = {
+# Cabeçalhos que abas de tipos diferentes do mesmo dataset escrevem igual com outro
+# significado. O contrato casa o cabeçalho, não a aba; por isso o cabeçalho da aba é
+# trocado aqui, antes do casamento. Por dataset, uma lista de regras: o padrão do
+# nome da aba e, por nome normalizado de coluna, o cabeçalho que a substitui.
+#
+# ``qualidade-educacao-superior``, nas tabelas do IGC:
+# - as abas de programas da Capes trazem ``Nota Mestrado`` e ``Nota Doutorado`` (a
+#   nota Capes do programa, de 1 a 7), e a tabela do CPC de 2011 traz os mesmos dois
+#   cabeçalhos para as notas padronizadas dos docentes mestres e doutores do curso;
+# - nas abas de cursos (ou unidades) com CPC, ``Ano`` (``nu_ano`` em 2016) é o ano do
+#   CPC de cada curso (a tabela de 2010 traz 2008, 2009 e 2010), o mesmo conceito de
+#   ``Ano da Edição`` das tabelas de 2018 a 2023; nas demais abas ``Ano`` é o ano da
+#   tabela, e ``ano_indicador`` fica só com ele.
+_CABECALHOS_POR_ABA: dict[str, tuple[tuple[re.Pattern[str], dict[str, str]], ...]] = {
     "qualidade-educacao-superior": (
-        re.compile(r"capes", re.IGNORECASE),
-        {
-            "nota_mestrado": "Nota Capes Mestrado",
-            "nota_doutorado": "Nota Capes Doutorado",
-        },
+        (
+            re.compile(r"capes", re.IGNORECASE),
+            {
+                "nota_mestrado": "Nota Capes Mestrado",
+                "nota_doutorado": "Nota Capes Doutorado",
+            },
+        ),
+        (
+            re.compile(r"^\s*(cursos|unidades) com cpc", re.IGNORECASE),
+            {"ano": "Ano da Edição", "nu_ano": "Ano da Edição"},
+        ),
     ),
 }
 
 
 def _cabecalhos_da_aba(df: pl.DataFrame, dataset_id: str, sheet: str) -> pl.DataFrame:
     """Renomeia os cabeçalhos ambíguos da aba (:data:`_CABECALHOS_POR_ABA`)."""
-    regra = _CABECALHOS_POR_ABA.get(dataset_id)
-    if regra is None or not regra[0].search(sheet):
-        return df
-    novos = {
-        c: regra[1][_column_name(c)] for c in df.columns if _column_name(c) in regra[1]
-    }
-    return df.rename(novos) if novos else df
+    for padrao, trocas in _CABECALHOS_POR_ABA.get(dataset_id, ()):
+        if not padrao.search(sheet):
+            continue
+        novos = {
+            c: trocas[_column_name(c)] for c in df.columns if _column_name(c) in trocas
+        }
+        if novos:
+            df = df.rename(novos)
+    return df
 
 
 def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:

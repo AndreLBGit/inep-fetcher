@@ -172,7 +172,7 @@ regras principais:
   percentuais são `double`.
 - **Uma coluna por conceito.** Quando a fonte muda o nome de uma coluna entre as edições,
   todos os nomes vão no `nome_na_fonte` da mesma coluna.
-- **O mesmo cabeçalho com dois significados.** O contrato casa o cabeçalho, não a aba. Onde um dataset escreve o mesmo cabeçalho com sentido diferente em abas diferentes (as notas `Nota Mestrado` e `Nota Doutorado` do CPC e as notas Capes das abas de programas das tabelas do IGC, em `qualidade-educacao-superior`), o conversor renomeia o cabeçalho da aba antes do casamento.
+- **O mesmo cabeçalho com dois significados.** O contrato casa o cabeçalho, não a aba. Onde um dataset escreve o mesmo cabeçalho com sentido diferente em abas diferentes (as notas `Nota Mestrado` e `Nota Doutorado` do CPC e as notas Capes das abas de programas das tabelas do IGC, e o `Ano` das abas de cursos com CPC, que é o ano do CPC e não o da tabela, em `qualidade-educacao-superior`), o conversor renomeia o cabeçalho da aba antes do casamento.
 - **A fonte é conferida.** Uma coluna que o contrato não declara, ou um valor que não
   converte além da tolerância do contrato, derruba a conversão do arquivo, com a coluna e
   alguns valores de exemplo na mensagem.
