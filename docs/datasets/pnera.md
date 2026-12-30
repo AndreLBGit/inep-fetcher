@@ -1092,10 +1092,12 @@ duckdb.sql("""
 Ligação das famílias ao assentamento, pelo código SIPRA (`codigo_sipra_assentamento`), e idade do líder:
 
 ```python
+import duckdb
+
 duckdb.sql("""
     SELECT l.codigo_uf, count(*) AS familias, round(avg(try_cast(l.v5 AS DOUBLE)), 1) AS idade_media_do_lider
     FROM read_parquet('lake/inep/pnera/ano=2004/*pnera_familias.parquet') f
-    JOIN read_parquet('lake/inep/pnera/ano=2004/*pnera_lider.parquet') l ON f.v2 = l.v2
+    JOIN read_parquet('lake/inep/pnera/ano=2004/*pnera_lider.parquet') l ON f.codigo_sipra_assentamento = l.codigo_sipra_assentamento
     GROUP BY ALL
     ORDER BY l.codigo_uf
 """).show()
