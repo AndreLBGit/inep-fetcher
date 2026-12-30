@@ -21,9 +21,19 @@ sys.modules[_spec.name] = g
 _spec.loader.exec_module(g)
 
 
-def _pergunta(epoca: str, variaveis: dict[int, object]) -> object:
+def _pergunta(epoca: str, variaveis: dict[int, object], so_estas: bool = True):
     cabecalhos = {ano: "Q1" for ano in variaveis}
-    return g.PerguntaDaEpoca(epoca, 1, None, cabecalhos, variaveis)
+    anos = sorted(variaveis)
+    return g.PerguntaDaEpoca(
+        False,
+        epoca,
+        1,
+        None,
+        "",
+        cabecalhos,
+        variaveis,
+        anos if so_estas else anos + [0],
+    )
 
 
 def _var(enunciado: str, *codigos: tuple[str, str]) -> object:
@@ -66,7 +76,7 @@ def test_codigo_que_muda_entre_edicoes_da_epoca_traz_uma_variante_por_edicao() -
     )
     assert g.descricao(p) == (
         "Renda. Códigos: A = Até R$300,00 (2005 e 2006) / Até R$ 380,00 (2007). "
-        "Edições 2005 a 2008."
+        "Edições 2005 a 2007."
     )
 
 
@@ -98,18 +108,21 @@ def test_reescrever_troca_as_colunas_geradas_e_e_idempotente() -> None:
         'tipo = "string"\ndescricao = "Sexo."\n'
     )
     p = _pergunta("1998", {1998: _var("Sexo", ("A", "Feminino"))})
-    p.numero = 1  # type: ignore[attr-defined]
     um = g.reescrever_contrato(contrato, [p])
-    assert "contract_version = 5" in um
+    assert "contract_version = 6" in um
     assert "ate_2010" not in um
     assert 'nome = "resposta_questao_1998_001"' in um
     assert 'nome_na_fonte = ["Q1 (época 1998)"]' in um
-    assert 'nome = "resposta_questao_001"' in um and 'nome = "sexo"' in um
+    # a de 2011 em diante também é gerada: troca por colunas de época
+    assert 'nome = "resposta_questao_001"' not in um and 'nome = "sexo"' in um
     assert g.reescrever_contrato(um, [p]) == um
 
 
+FONTE_2000 = g.Fonte(False, 2000, "", 0)
+
+
 def _linhas(*linhas: tuple[str, ...]):
-    return lambda z, ano: [tuple(c) for c in linhas]
+    return lambda z, fonte: [tuple(c) for c in linhas]
 
 
 def test_nome_repetido_numa_linha_de_alternativa_continua_a_pergunta(
@@ -127,7 +140,7 @@ def test_nome_repetido_numa_linha_de_alternativa_continua_a_pergunta(
             ("Q20", "Posição do pai", "A", "Gerente", "1", "Alfa"),
         ),
     )
-    dicionario = g._dicionario(None, 2000)
+    dicionario = g._dicionario(None, FONTE_2000)
     assert [c for c, _ in dicionario["Q19"].codigos] == ["A", "D", "E", "F"]
     assert [c for c, _ in dicionario["Q20"].codigos] == ["A"]
 
@@ -145,7 +158,7 @@ def test_nome_repetido_fora_do_lugar_derruba_o_gerador(
         ),
     )
     with pytest.raises(SystemExit, match="repete Q19 fora do lugar"):
-        g._dicionario(None, 2000)
+        g._dicionario(None, FONTE_2000)
 
 
 def test_contrato_gravado_nao_perde_codigo_do_dicionario() -> None:
@@ -160,26 +173,75 @@ def test_contrato_gravado_nao_perde_codigo_do_dicionario() -> None:
         assert "G = " in d[nome] and "H = " in d[nome] and "…" not in d[nome]
 
 
-def test_periodo_da_epoca_vai_na_descricao() -> None:
+def test_pergunta_que_so_algumas_edicoes_da_epoca_trazem_diz_quais() -> None:
     p = _pergunta(
-        "2005", {2005: _var("Casa", ("A", "Não")), 2006: _var("Casa", ("A", "Não"))}
+        "2017",
+        {
+            2017: _var("Escola", ("A", "Pública")),
+            2018: _var("Escola", ("A", "Pública")),
+        },
+        so_estas=False,
     )
-    assert g.descricao(p).endswith("Edições 2005 a 2008.")
-    p = _pergunta("2009", {2009: _var("Casa", ("A", "Não"))})
-    assert g.descricao(p).endswith("Edição 2009.")
+    assert g.descricao(p).endswith("Só as edições de 2017 e 2018 a trazem.")
+
+
+def test_questionario_de_habitos_tem_prefixo_proprio() -> None:
+    p = _pergunta("2022", {2022: _var("Hábito", ("A", "Sim"))})
+    p.habitos = True
+    assert p.coluna == "resposta_habitos_estudo_2022_001"
+    assert p.fonte == "Q1 (hábitos de estudo 2022)"
+
+
+def test_chave_de_pergunta_ignora_zeros_e_caixa() -> None:
+    assert g._chave("Q025A") == g._chave("q25a") == (25, None, "A")
+    assert g._chave("Q6_1") == (6, 1, "")
+
+
+def test_epocas_da_tabela_batem_com_as_do_dicionario(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def edicao(ano: int, enunciado: str) -> object:
+        return g.Edicao(
+            g.Fonte(False, ano, "", 0),
+            ["Q1"],
+            {(1, None, ""): g.Variavel("Q1", enunciado, ())},
+        )
+
+    edicoes = [edicao(2011, "Sexo"), edicao(2012, "Sexo"), edicao(2013, "Cor")]
+    assert g.epocas_calculadas(edicoes)[(False, 2011)] == frozenset({2011, 2012})
+    assert g.epocas_calculadas(edicoes)[(False, 2013)] == frozenset({2013})
+    monkeypatch.setattr(
+        g, "EPOCAS", {2011: "2011_2012", 2012: "2011_2012", 2013: "2013"}
+    )
+    monkeypatch.setattr(g, "EPOCAS_HABITOS", {})
+    g.conferir_epocas(edicoes)
+    monkeypatch.setattr(g, "EPOCAS", {2011: "2011", 2012: "2012", 2013: "2013"})
+    with pytest.raises(SystemExit, match="a tabela de épocas diverge"):
+        g.conferir_epocas(edicoes)
+
+
+def test_epoca_aberta_diz_desde_quando() -> None:
+    p = _pergunta(
+        "2024", {2024: _var("Quarto", ("A", "Não")), 2025: _var("Quarto", ("A", "Não"))}
+    )
+    assert g.descricao(p).endswith("Edições desde 2024.")
+    p = _pergunta(
+        "2013", {2013: _var("Casa", ("A", "Não")), 2014: _var("Casa", ("A", "Não"))}
+    )
+    assert g.descricao(p).endswith("Edições 2013 e 2014.")
 
 
 def test_codigo_que_desloca_entre_as_edicoes_abre_a_descricao_com_o_alerta() -> None:
     p = _pergunta(
-        "2005",
+        "2015",
         {
-            2005: _var("Idade em que começou", ("B", "15 anos"), ("C", "16 anos")),
-            2006: _var("Idade em que começou", ("B", "14 anos"), ("C", "15 anos")),
+            2015: _var("Idade em que começou", ("B", "15 anos"), ("C", "16 anos")),
+            2016: _var("Idade em que começou", ("B", "14 anos"), ("C", "15 anos")),
         },
     )
     assert g.codigos_que_deslocam(p) == ["B", "C"]
     assert g.descricao(p).startswith(
-        "Atenção: o sentido dos códigos B, C difere entre as edições (2005 e 2006); "
+        "Atenção: o sentido dos códigos B, C difere entre as edições (2015 e 2016); "
         "leia o de cada edição. Idade em que começou."
     )
 

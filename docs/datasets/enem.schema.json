@@ -1,7 +1,7 @@
 {
   "fonte": "inep",
   "dataset": "enem",
-  "gerado_em": "2026-12-30T13:25:04+00:00",
+  "gerado_em": "2026-12-30T16:23:01+00:00",
   "particoes": [
     "ano"
   ],
@@ -15199,604 +15199,1100 @@
       "periodo_fim": "2016"
     },
     {
-      "nome": "resposta_questao_001",
+      "nome": "resposta_questao_2011_001",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_002",
+      "nome": "resposta_questao_2011_002",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_003",
+      "nome": "resposta_questao_2011_003",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_004",
+      "nome": "resposta_questao_2011_004",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_005",
+      "nome": "resposta_questao_2011_005",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_006",
+      "nome": "resposta_questao_2011_006",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_007",
+      "nome": "resposta_questao_2011_007",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_008",
+      "nome": "resposta_questao_2011_008",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_009",
+      "nome": "resposta_questao_2011_009",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_010",
+      "nome": "resposta_questao_2011_010",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_011",
+      "nome": "resposta_questao_2011_011",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_012",
+      "nome": "resposta_questao_2011_012",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_013",
+      "nome": "resposta_questao_2011_013",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_014",
+      "nome": "resposta_questao_2011_014",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_015",
+      "nome": "resposta_questao_2011_015",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_016",
+      "nome": "resposta_questao_2011_016",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_017",
+      "nome": "resposta_questao_2011_017",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_018",
+      "nome": "resposta_questao_2011_018",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_019",
+      "nome": "resposta_questao_2011_019",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_020",
+      "nome": "resposta_questao_2011_020",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_021",
+      "nome": "resposta_questao_2011_021",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_022",
+      "nome": "resposta_questao_2011_022",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_023",
+      "nome": "resposta_questao_2011_023",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2025"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_024",
+      "nome": "resposta_questao_2011_024",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2023"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_025",
+      "nome": "resposta_questao_2011_025",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2023"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_026",
+      "nome": "resposta_questao_2011_026",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2018"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_027",
+      "nome": "resposta_questao_2011_027",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2022"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_028",
+      "nome": "resposta_questao_2011_028",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_029",
+      "nome": "resposta_questao_2011_029",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2022"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_030",
+      "nome": "resposta_questao_2011_030",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_031",
+      "nome": "resposta_questao_2011_031",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2022"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_032",
+      "nome": "resposta_questao_2011_032",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_033",
+      "nome": "resposta_questao_2011_033",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_034",
+      "nome": "resposta_questao_2011_034",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2022"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_035",
+      "nome": "resposta_questao_2011_035",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_036",
+      "nome": "resposta_questao_2011_036",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_037",
+      "nome": "resposta_questao_2011_037",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_038",
+      "nome": "resposta_questao_2011_038",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_039",
+      "nome": "resposta_questao_2011_039",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_040",
+      "nome": "resposta_questao_2011_040",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_041",
+      "nome": "resposta_questao_2011_041",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_042",
+      "nome": "resposta_questao_2011_042",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_043",
+      "nome": "resposta_questao_2011_043",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_044",
+      "nome": "resposta_questao_2011_044",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_045",
+      "nome": "resposta_questao_2011_045",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_046",
+      "nome": "resposta_questao_2011_046",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_047",
+      "nome": "resposta_questao_2011_047",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_048",
+      "nome": "resposta_questao_2011_048",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_049",
+      "nome": "resposta_questao_2011_049",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_050",
+      "nome": "resposta_questao_2011_050",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2016"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_051",
+      "nome": "resposta_questao_2011_051",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_052",
+      "nome": "resposta_questao_2011_052",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_053",
+      "nome": "resposta_questao_2011_053",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_054",
+      "nome": "resposta_questao_2011_054",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_055",
+      "nome": "resposta_questao_2011_055",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_056",
+      "nome": "resposta_questao_2011_056",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_057",
+      "nome": "resposta_questao_2011_057",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_058",
+      "nome": "resposta_questao_2011_058",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_059",
+      "nome": "resposta_questao_2011_059",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_060",
+      "nome": "resposta_questao_2011_060",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_061",
+      "nome": "resposta_questao_2011_061",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_062",
+      "nome": "resposta_questao_2011_062",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_063",
+      "nome": "resposta_questao_2011_063",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_064",
+      "nome": "resposta_questao_2011_064",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_065",
+      "nome": "resposta_questao_2011_065",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_066",
+      "nome": "resposta_questao_2011_066",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_067",
+      "nome": "resposta_questao_2011_067",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_068",
+      "nome": "resposta_questao_2011_068",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_069",
+      "nome": "resposta_questao_2011_069",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_070",
+      "nome": "resposta_questao_2011_070",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_071",
+      "nome": "resposta_questao_2011_071",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_072",
+      "nome": "resposta_questao_2011_072",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_073",
+      "nome": "resposta_questao_2011_073",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_074",
+      "nome": "resposta_questao_2011_074",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
     },
     {
-      "nome": "resposta_questao_075",
+      "nome": "resposta_questao_2011_075",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2011",
-      "periodo_fim": "2014"
+      "periodo_fim": "2011"
+    },
+    {
+      "nome": "resposta_questao_2012_001",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_002",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_003",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_004",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_005",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_006",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_007",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_008",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_009",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_010",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_011",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_012",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_013",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_014",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_015",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_016",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_017",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_018",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_019",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_020",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_021",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_022",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_023",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_024",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_025",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_026",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_027",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_028",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_029",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_030",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_031",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_032",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_033",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_034",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_035",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_036",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_037",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_038",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_039",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_040",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_041",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_042",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_043",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_044",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_045",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_046",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_047",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_048",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_049",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_050",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_051",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_052",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_053",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_054",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_055",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_056",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_057",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_058",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_059",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_060",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_061",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "resposta_questao_2012_062",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
     },
     {
       "nome": "item_e_adaptado",
@@ -15823,7 +16319,607 @@
       "periodo_fim": "2013"
     },
     {
-      "nome": "resposta_questao_076",
+      "nome": "resposta_questao_2013_001",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_002",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_003",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_004",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_005",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_006",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_007",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_008",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_009",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_010",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_011",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_012",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_013",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_014",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_015",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_016",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_017",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_018",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_019",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_020",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_021",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_022",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_023",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_024",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_025",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_026",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_027",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_028",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_029",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_030",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_031",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_032",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_033",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_034",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_035",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_036",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_037",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_038",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_039",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_040",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_041",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_042",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_043",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_044",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_045",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_046",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_047",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_048",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_049",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_050",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_051",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_052",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_053",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_054",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_055",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_056",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_057",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_058",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_059",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_060",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_061",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_062",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_063",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_064",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_065",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_066",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_067",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_068",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_069",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_070",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_071",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_072",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_073",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_074",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_075",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2013",
+      "periodo_fim": "2014"
+    },
+    {
+      "nome": "resposta_questao_2013_076",
       "tipos": [
         "string"
       ],
@@ -15839,6 +16935,622 @@
       "periodo_fim": "2025"
     },
     {
+      "nome": "resposta_questao_2015_001",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_002",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_003",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_004",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_005",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_006",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_007",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_008",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_009",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_010",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_011",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_012",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_013",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_014",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_015",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_016",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_017",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_018",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_019",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_020",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_021",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_022",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_023",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_024",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_025",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_026",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_027",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_028",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_029",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_030",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_031",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_032",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_033",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_034",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_035",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_036",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_037",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_038",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_039",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_040",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_041",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_042",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_043",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_044",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_045",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_046",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_047",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_048",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_049",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2015_050",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2015",
+      "periodo_fim": "2016"
+    },
+    {
+      "nome": "resposta_questao_2017_001",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_002",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_003",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_004",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_005",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_006",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_007",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_008",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_009",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_010",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_011",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_012",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_013",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_014",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_015",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_016",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_017",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_018",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_019",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_020",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_021",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_022",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_023",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_024",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_025",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "resposta_questao_2017_026",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2018"
+    },
+    {
+      "nome": "resposta_questao_2017_027",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2017",
+      "periodo_fim": "2018"
+    },
+    {
       "nome": "codigo_tipo_versao_digital",
       "tipos": [
         "string"
@@ -15847,7 +17559,7 @@
       "periodo_fim": "2020"
     },
     {
-      "nome": "resposta_questao_025a",
+      "nome": "resposta_habitos_estudo_2022_001",
       "tipos": [
         "string"
       ],
@@ -15855,7 +17567,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_025b",
+      "nome": "resposta_habitos_estudo_2022_002",
       "tipos": [
         "string"
       ],
@@ -15863,7 +17575,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_025c",
+      "nome": "resposta_habitos_estudo_2022_003",
       "tipos": [
         "string"
       ],
@@ -15871,7 +17583,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_025d",
+      "nome": "resposta_habitos_estudo_2022_004",
       "tipos": [
         "string"
       ],
@@ -15879,7 +17591,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_025e",
+      "nome": "resposta_habitos_estudo_2022_005",
       "tipos": [
         "string"
       ],
@@ -15887,7 +17599,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_025f",
+      "nome": "resposta_habitos_estudo_2022_006",
       "tipos": [
         "string"
       ],
@@ -15895,7 +17607,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026a",
+      "nome": "resposta_habitos_estudo_2022_007",
       "tipos": [
         "string"
       ],
@@ -15903,7 +17615,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026b",
+      "nome": "resposta_habitos_estudo_2022_008",
       "tipos": [
         "string"
       ],
@@ -15911,7 +17623,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026c",
+      "nome": "resposta_habitos_estudo_2022_009",
       "tipos": [
         "string"
       ],
@@ -15919,7 +17631,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026d",
+      "nome": "resposta_habitos_estudo_2022_010",
       "tipos": [
         "string"
       ],
@@ -15927,7 +17639,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026e",
+      "nome": "resposta_habitos_estudo_2022_011",
       "tipos": [
         "string"
       ],
@@ -15935,7 +17647,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026f",
+      "nome": "resposta_habitos_estudo_2022_012",
       "tipos": [
         "string"
       ],
@@ -15943,7 +17655,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026g",
+      "nome": "resposta_habitos_estudo_2022_013",
       "tipos": [
         "string"
       ],
@@ -15951,7 +17663,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_026h",
+      "nome": "resposta_habitos_estudo_2022_014",
       "tipos": [
         "string"
       ],
@@ -15959,7 +17671,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028a",
+      "nome": "resposta_habitos_estudo_2022_015",
       "tipos": [
         "string"
       ],
@@ -15967,7 +17679,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028b",
+      "nome": "resposta_habitos_estudo_2022_016",
       "tipos": [
         "string"
       ],
@@ -15975,7 +17687,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028c",
+      "nome": "resposta_habitos_estudo_2022_017",
       "tipos": [
         "string"
       ],
@@ -15983,7 +17695,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028d",
+      "nome": "resposta_habitos_estudo_2022_018",
       "tipos": [
         "string"
       ],
@@ -15991,7 +17703,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028e",
+      "nome": "resposta_habitos_estudo_2022_019",
       "tipos": [
         "string"
       ],
@@ -15999,7 +17711,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028f",
+      "nome": "resposta_habitos_estudo_2022_020",
       "tipos": [
         "string"
       ],
@@ -16007,7 +17719,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028g",
+      "nome": "resposta_habitos_estudo_2022_021",
       "tipos": [
         "string"
       ],
@@ -16015,7 +17727,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028h",
+      "nome": "resposta_habitos_estudo_2022_022",
       "tipos": [
         "string"
       ],
@@ -16023,7 +17735,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028i",
+      "nome": "resposta_habitos_estudo_2022_023",
       "tipos": [
         "string"
       ],
@@ -16031,7 +17743,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028j",
+      "nome": "resposta_habitos_estudo_2022_024",
       "tipos": [
         "string"
       ],
@@ -16039,7 +17751,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028k",
+      "nome": "resposta_habitos_estudo_2022_025a",
       "tipos": [
         "string"
       ],
@@ -16047,7 +17759,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028l",
+      "nome": "resposta_habitos_estudo_2022_025b",
       "tipos": [
         "string"
       ],
@@ -16055,7 +17767,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028m",
+      "nome": "resposta_habitos_estudo_2022_025c",
       "tipos": [
         "string"
       ],
@@ -16063,7 +17775,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028n",
+      "nome": "resposta_habitos_estudo_2022_025d",
       "tipos": [
         "string"
       ],
@@ -16071,7 +17783,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028o",
+      "nome": "resposta_habitos_estudo_2022_025e",
       "tipos": [
         "string"
       ],
@@ -16079,7 +17791,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028p",
+      "nome": "resposta_habitos_estudo_2022_025f",
       "tipos": [
         "string"
       ],
@@ -16087,7 +17799,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028q",
+      "nome": "resposta_habitos_estudo_2022_026a",
       "tipos": [
         "string"
       ],
@@ -16095,7 +17807,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_028r",
+      "nome": "resposta_habitos_estudo_2022_026b",
       "tipos": [
         "string"
       ],
@@ -16103,7 +17815,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030a",
+      "nome": "resposta_habitos_estudo_2022_026c",
       "tipos": [
         "string"
       ],
@@ -16111,7 +17823,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030b",
+      "nome": "resposta_habitos_estudo_2022_026d",
       "tipos": [
         "string"
       ],
@@ -16119,7 +17831,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030c",
+      "nome": "resposta_habitos_estudo_2022_026e",
       "tipos": [
         "string"
       ],
@@ -16127,7 +17839,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030d",
+      "nome": "resposta_habitos_estudo_2022_026f",
       "tipos": [
         "string"
       ],
@@ -16135,7 +17847,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030e",
+      "nome": "resposta_habitos_estudo_2022_026g",
       "tipos": [
         "string"
       ],
@@ -16143,7 +17855,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030f",
+      "nome": "resposta_habitos_estudo_2022_026h",
       "tipos": [
         "string"
       ],
@@ -16151,7 +17863,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_030g",
+      "nome": "resposta_habitos_estudo_2022_027",
       "tipos": [
         "string"
       ],
@@ -16159,7 +17871,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032a",
+      "nome": "resposta_habitos_estudo_2022_028a",
       "tipos": [
         "string"
       ],
@@ -16167,7 +17879,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032b",
+      "nome": "resposta_habitos_estudo_2022_028b",
       "tipos": [
         "string"
       ],
@@ -16175,7 +17887,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032c",
+      "nome": "resposta_habitos_estudo_2022_028c",
       "tipos": [
         "string"
       ],
@@ -16183,7 +17895,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032d",
+      "nome": "resposta_habitos_estudo_2022_028d",
       "tipos": [
         "string"
       ],
@@ -16191,7 +17903,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032e",
+      "nome": "resposta_habitos_estudo_2022_028e",
       "tipos": [
         "string"
       ],
@@ -16199,7 +17911,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032f",
+      "nome": "resposta_habitos_estudo_2022_028f",
       "tipos": [
         "string"
       ],
@@ -16207,7 +17919,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_032g",
+      "nome": "resposta_habitos_estudo_2022_028g",
       "tipos": [
         "string"
       ],
@@ -16215,7 +17927,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033a",
+      "nome": "resposta_habitos_estudo_2022_028h",
       "tipos": [
         "string"
       ],
@@ -16223,7 +17935,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033b",
+      "nome": "resposta_habitos_estudo_2022_028i",
       "tipos": [
         "string"
       ],
@@ -16231,7 +17943,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033c",
+      "nome": "resposta_habitos_estudo_2022_028j",
       "tipos": [
         "string"
       ],
@@ -16239,7 +17951,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033d",
+      "nome": "resposta_habitos_estudo_2022_028k",
       "tipos": [
         "string"
       ],
@@ -16247,7 +17959,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033e",
+      "nome": "resposta_habitos_estudo_2022_028l",
       "tipos": [
         "string"
       ],
@@ -16255,7 +17967,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033f",
+      "nome": "resposta_habitos_estudo_2022_028m",
       "tipos": [
         "string"
       ],
@@ -16263,7 +17975,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033g",
+      "nome": "resposta_habitos_estudo_2022_028n",
       "tipos": [
         "string"
       ],
@@ -16271,7 +17983,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033h",
+      "nome": "resposta_habitos_estudo_2022_028o",
       "tipos": [
         "string"
       ],
@@ -16279,7 +17991,7 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033i",
+      "nome": "resposta_habitos_estudo_2022_028p",
       "tipos": [
         "string"
       ],
@@ -16287,7 +17999,231 @@
       "periodo_fim": "2022"
     },
     {
-      "nome": "resposta_questao_033j",
+      "nome": "resposta_habitos_estudo_2022_028q",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_028r",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_029",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_030g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_031",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_032g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033a",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033b",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033c",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033d",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033e",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033f",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033g",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033h",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033i",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_033j",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2022",
+      "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_habitos_estudo_2022_034",
       "tipos": [
         "string"
       ],
@@ -16301,6 +18237,190 @@
       ],
       "periodo_inicio": "2022",
       "periodo_fim": "2022"
+    },
+    {
+      "nome": "resposta_questao_2024_001",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_002",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_003",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_004",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_005",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_006",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_007",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_008",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_009",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_010",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_011",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_012",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_013",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_014",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_015",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_016",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_017",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_018",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_019",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_020",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_021",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_022",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
+    },
+    {
+      "nome": "resposta_questao_2024_023",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2024",
+      "periodo_fim": "2025"
     },
     {
       "nome": "codigo_escola",

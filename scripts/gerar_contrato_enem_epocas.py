@@ -1,22 +1,29 @@
-"""Gera no contrato do Enem as perguntas do questionário de 1998 a 2010, por época.
+"""Gera no contrato do Enem as perguntas dos questionários, por época.
 
 Ferramenta de manutenção (não faz parte do pacote). Lê, em cada ZIP anual do bruto, o
-cabeçalho do CSV de microdados e o dicionário de variáveis (``.xlsx``), agrupa as
-edições em épocas (``inep_fetcher.enem_epocas.EPOCAS``) e escreve, em
+cabeçalho do CSV com as perguntas (microdados ou participantes; e o de hábitos de
+estudo de 2022) e o dicionário de variáveis (``.xlsx``), agrupa as edições em épocas
+(``inep_fetcher.enem_epocas``) e escreve, em
 ``src/inep_fetcher/contratos/enem.columns.toml``, uma coluna
-``resposta_questao_<época>_<NNN>[_<SS>]`` por pergunta de cada época, com a descrição
-tirada do dicionário da própria época. Troca as colunas antigas
-(``resposta_questao_ate_2010_*``, ``resposta_questao_2001_*``, ``_2002_*``,
-``_2001_2002_*`` e ``_2010_NN``) pelas novas e sobe a ``contract_version``.
+``resposta_questao_<época>_<NNN>[_<SS>][<letra>]`` por pergunta de cada época
+(``resposta_habitos_estudo_<época>_<NNN>[<letra>]`` no questionário de hábitos de
+estudo), com a descrição tirada do dicionário da própria época. Troca as colunas de
+perguntas que já estavam no contrato e sobe a ``contract_version``.
 
-Cada pergunta leva o enunciado e os códigos de resposta do dicionário. Numa época de
-mais de uma edição (2005 a 2008) o enunciado e os códigos são os da última edição, e
-os códigos que mudam de uma edição para outra (valores em reais, anos) aparecem uma
-vez por edição. Pergunta sem entrada no dicionário diz que não há.
+Cada pergunta leva o enunciado e os códigos de resposta do dicionário, todos, sem corte.
+Numa época de mais de uma edição o enunciado e os códigos são os da última edição, e os
+códigos que mudam de uma edição para outra (valores em reais, anos) aparecem uma vez
+por edição. Pergunta que só algumas edições da época trazem diz quais. Pergunta sem
+entrada no dicionário diz que não há.
 
-Com ``--comparar`` imprime, por par de edições vizinhas, quantas perguntas de mesmo
-cabeçalho têm o mesmo enunciado: a evidência de que as épocas separam questionários
-diferentes. Com ``--mapa-renomeacao`` grava o mapa das colunas antigas para as novas.
+Uma época é o conjunto de edições em que toda pergunta comum tem o mesmo enunciado. O
+script calcula as épocas pelos dicionários e **falha** se a tabela
+``inep_fetcher.enem_epocas.EPOCAS`` divergir. Nenhuma linha do dicionário com nome de
+pergunta é descartada em silêncio.
+
+Com ``--comparar`` imprime, por par de edições vizinhas, quantas perguntas comuns têm o
+mesmo enunciado: a evidência de que as épocas separam questionários diferentes. Com
+``--mapa-renomeacao`` grava o mapa das colunas antigas para as novas.
 
 Uso (``fastexcel`` vem do extra ``analysis`` do pacote)::
 
@@ -39,20 +46,31 @@ from pathlib import Path
 
 import fastexcel
 
-from inep_fetcher.enem_epocas import EPOCAS, nome_da_coluna, nome_na_fonte
+from inep_fetcher.enem_epocas import (
+    EPOCAS,
+    EPOCAS_HABITOS,
+    epoca_aberta,
+    nome_da_coluna,
+    nome_na_fonte,
+)
 
 CONTRATO = (
     Path(__file__).resolve().parents[1] / "src/inep_fetcher/contratos/enem.columns.toml"
 )
-VERSAO_DO_CONTRATO = 5
+VERSAO_DO_CONTRATO = 6
 
 #: Colunas do contrato que este script gera: as perguntas por época
-#: (``resposta_questao_<época>_...``, época de quatro dígitos) e as antigas de até 2010
-#: (``resposta_questao_ate_2010_*``, ``_2001_*``, ``_2002_*``, ``_2001_2002_*``,
-#: ``_2010_NN``). Rodar de novo troca todas pelas de agora. O questionário de 2011 em
-#: diante (``resposta_questao_001``) não tem ano no nome e fica como está.
-_GERADA = re.compile(r'^nome = "resposta_questao_(?:ate_2010|\d{4})_\d+(?:_\d+)*"$')
-_PERGUNTA = re.compile(r"^Q(\d+)(?:_(\d+))?$", re.IGNORECASE)
+#: (``resposta_questao_<época>_...``, época de quatro dígitos, e
+#: ``resposta_habitos_estudo_...``) e as que vieram antes delas
+#: (``resposta_questao_ate_2010_*`` e ``resposta_questao_NNN`` de 2011 em diante).
+#: Rodar de novo troca todas pelas de agora.
+_GERADA = re.compile(
+    r'^nome = "resposta_(?:questao|habitos_estudo)_'
+    r'(?:ate_2010_\d+(?:_\d+)*|\d{4}(?:_\d{4})?_\d{3}(?:_\d{2})?[a-z]?|\d{3}[a-z]?)"$'
+)
+#: Pergunta, em qualquer época: ``Q19``, ``Q6_1``, ``Q025A``.
+_PERGUNTA = re.compile(r"^Q(\d+)(?:_(\d+))?([A-Za-z]?)$", re.IGNORECASE)
+_E_PERGUNTA = _PERGUNTA
 
 #: O dicionário lista a mesma variável duas vezes: (edição, nome, ocorrência) -> nome
 #: certo. Em 2001, ``Q16_9`` aparece com Freezer e com Telefone fixo; o arquivo tem
@@ -80,13 +98,48 @@ class Variavel:
     codigos: tuple[tuple[str, str], ...]
 
 
+@dataclass(frozen=True)
+class Fonte:
+    """Um arquivo de perguntas de uma edição e a aba do dicionário que o descreve."""
+
+    habitos: bool
+    ano: int
+    csv: str  # padrão do nome do CSV no ZIP
+    aba: int | str
+    pular: int = 0  # colunas à esquerda do nome da variável na aba
+
+
 @dataclass
 class Edicao:
-    """O que a edição traz: o cabeçalho das perguntas e o dicionário."""
+    """O que a fonte traz: o cabeçalho das perguntas e o dicionário."""
 
-    ano: int
+    fonte: Fonte
     cabecalhos: list[str]
-    dicionario: dict[str, Variavel]
+    dicionario: dict[tuple[int, int | None, str], Variavel]
+
+
+def fontes() -> list[Fonte]:
+    """Os arquivos de perguntas de cada edição: socioeconômico e hábitos de estudo."""
+    lista = []
+    for ano in sorted(EPOCAS):
+        csv = (
+            rf"dados/participantes_{ano}\.csv$"
+            if ano >= 2024
+            else rf"dados/microdados_enem_{ano}\.csv$"
+        )
+        lista.append(Fonte(False, ano, csv, 0))
+    lista += [
+        Fonte(True, ano, r"dados/quest_hab_estudo\.csv$", "QUEST_HAB_ESTUDO", 1)
+        for ano in EPOCAS_HABITOS
+    ]
+    return lista
+
+
+def _chave(nome: str) -> tuple[int, int | None, str]:
+    """``Q025A`` e ``Q25A`` são a mesma pergunta: (25, None, "A")."""
+    m = _PERGUNTA.match(nome)
+    assert m is not None, nome
+    return int(m.group(1)), int(m.group(2)) if m.group(2) else None, m.group(3).upper()
 
 
 # --- leitura do bruto -----------------------------------------------------------------
@@ -121,31 +174,36 @@ def _membro(z: zipfile.ZipFile, ano: int, padrao: str) -> str:
     return achados[0]
 
 
-def _cabecalho(z: zipfile.ZipFile, ano: int) -> list[str]:
-    nome = _membro(z, ano, rf"dados/microdados_enem_{ano}\.csv$")
+def _cabecalho(z: zipfile.ZipFile, fonte: Fonte) -> list[str]:
+    nome = _membro(z, fonte.ano, fonte.csv)
     with z.open(nome) as fh:
         linha = fh.readline().decode("latin-1").strip()
     return linha.split(";")
 
 
-def _linhas_do_dicionario(z: zipfile.ZipFile, ano: int) -> list[tuple[str, ...]]:
-    nome = _membro(z, ano, r"dicion.rio_microdados_enem_\d{4}\.xlsx$")
+def _linhas_do_dicionario(z: zipfile.ZipFile, fonte: Fonte) -> list[tuple[str, ...]]:
+    nome = _membro(z, fonte.ano, r"dicion.rio_microdados_enem_\d{4}\.xlsx$")
     livro = fastexcel.read_excel(z.read(nome))
     # a primeira aba é a do arquivo de microdados; as outras são a tabela de itens da
-    # prova (2009 e 2010) e a lista de variáveis renomeadas (1999 e 2004)
-    folha = livro.load_sheet(0, header_row=None, dtypes="string")
-    return [tuple(c or "" for c in linha) for linha in folha.to_polars().rows()]
+    # prova, a lista de variáveis renomeadas (1999 e 2004), o resultado (2024 e 2025) e
+    # o questionário de hábitos de estudo (2022)
+    folha = livro.load_sheet(fonte.aba, header_row=None, dtypes="string")
+    return [
+        tuple(c or "" for c in linha[fonte.pular :])
+        for linha in folha.to_polars().rows()
+    ]
 
 
-def _dicionario(z: zipfile.ZipFile, ano: int) -> dict[str, Variavel]:
+def _dicionario(z: zipfile.ZipFile, fonte: Fonte) -> dict[str, Variavel]:
     """Variáveis do dicionário, por nome (maiúsculas e minúsculas como na fonte).
 
     Nenhuma linha com nome de pergunta é descartada: ou abre uma variável, ou continua
     a anterior (a fonte repete o nome da pergunta na linha de um código que passou da
     quebra, ``Q19`` com a alternativa ``E`` em 2000), ou é um erro.
     """
+    ano = fonte.ano
     cabecalho: list[tuple[str, str, list[tuple[str, str]]]] = []
-    for linha in _linhas_do_dicionario(z, ano):
+    for linha in _linhas_do_dicionario(z, fonte):
         nome, enunciado, cat, texto_cat, tamanho, tipo = (*linha, "", "", "", "", "")[
             :6
         ]
@@ -156,13 +214,14 @@ def _dicionario(z: zipfile.ZipFile, ano: int) -> dict[str, Variavel]:
             cats = [(_codigo(cat), _limpar(texto_cat))] if cat.strip() else []
             cabecalho.append((nome, enunciado, cats))
         elif eh_nome and (cat.strip() or texto_cat.strip()):
-            if not cabecalho or cabecalho[-1][0] != nome:
+            if cabecalho and cabecalho[-1][0] == nome:
+                cabecalho[-1][2].append((_codigo(cat), _limpar(texto_cat)))
+            elif _E_PERGUNTA.match(nome):
                 raise SystemExit(
                     f"Enem {ano}: o dicionário repete {nome} fora do lugar, com "
                     f"alternativa {cat!r} e sem enunciado"
                 )
-            cabecalho[-1][2].append((_codigo(cat), _limpar(texto_cat)))
-        elif _PERGUNTA.match(nome):
+        elif _E_PERGUNTA.match(nome):
             raise SystemExit(f"Enem {ano}: linha de {nome} que o leitor não entende")
         elif cabecalho and not nome and (cat.strip() or texto_cat.strip()):
             cabecalho[-1][2].append((_codigo(cat), _limpar(texto_cat)))
@@ -190,11 +249,20 @@ def _sem_repeticao(
     return variaveis
 
 
-def ler_edicoes(bruto: Path) -> dict[int, Edicao]:
-    edicoes = {}
-    for ano in sorted(EPOCAS):
-        with _zip_da_edicao(bruto, ano) as z:
-            edicoes[ano] = Edicao(ano, _cabecalho(z, ano), _dicionario(z, ano))
+def ler_edicoes(bruto: Path) -> list[Edicao]:
+    edicoes = []
+    for fonte in fontes():
+        with _zip_da_edicao(bruto, fonte.ano) as z:
+            por_nome = _dicionario(z, fonte)
+            dicionario: dict[tuple[int, int | None, str], Variavel] = {}
+            for nome, variavel in por_nome.items():
+                if _PERGUNTA.match(nome):
+                    if _chave(nome) in dicionario:
+                        raise SystemExit(
+                            f"Enem {fonte.ano}: {nome} repete outra pergunta"
+                        )
+                    dicionario[_chave(nome)] = variavel
+            edicoes.append(Edicao(fonte, _cabecalho(z, fonte), dicionario))
     return edicoes
 
 
@@ -203,50 +271,120 @@ def ler_edicoes(bruto: Path) -> dict[int, Edicao]:
 
 @dataclass
 class PerguntaDaEpoca:
-    """Uma pergunta (``Q<N>`` ou ``Q<N>_<M>``) de uma época e o que cada edição diz."""
+    """Uma pergunta (``Q<N>``, ``Q<N>_<M>`` ou ``Q<N><letra>``) de uma época."""
 
+    habitos: bool
     epoca: str
     numero: int
     item: int | None
+    letra: str
     cabecalhos: dict[int, str]  # edição -> cabeçalho na fonte
     variaveis: dict[int, Variavel | None]  # edição -> dicionário (None: sem entrada)
+    edicoes_da_epoca: list[int]
 
     @property
     def coluna(self) -> str:
-        return nome_da_coluna(self.epoca, self.numero, self.item)
+        return nome_da_coluna(
+            self.epoca, self.numero, self.item, self.letra, self.habitos
+        )
 
     @property
     def fonte(self) -> str:
-        return nome_na_fonte(next(iter(self.cabecalhos.values())), self.epoca)
+        return nome_na_fonte(
+            next(iter(self.cabecalhos.values())), self.epoca, self.habitos
+        )
 
 
-def perguntas_por_epoca(edicoes: dict[int, Edicao]) -> list[PerguntaDaEpoca]:
-    achadas: dict[tuple[str, int, int | None], PerguntaDaEpoca] = {}
-    for ano, edicao in edicoes.items():
-        epoca = EPOCAS[ano]
+def _epoca(fonte: Fonte) -> str:
+    return (EPOCAS_HABITOS if fonte.habitos else EPOCAS)[fonte.ano]
+
+
+def perguntas_por_epoca(edicoes: list[Edicao]) -> list[PerguntaDaEpoca]:
+    achadas: dict[tuple[bool, str, tuple[int, int | None, str]], PerguntaDaEpoca]
+    achadas = {}
+    for edicao in edicoes:
+        fonte = edicao.fonte
+        epoca = _epoca(fonte)
+        anos = [
+            e.fonte.ano
+            for e in edicoes
+            if e.fonte.habitos == fonte.habitos and _epoca(e.fonte) == epoca
+        ]
         for cabecalho in edicao.cabecalhos:
-            m = _PERGUNTA.match(cabecalho)
-            if m is None:
+            if _PERGUNTA.match(cabecalho) is None:
                 continue
-            item = int(m.group(2)) if m.group(2) else None
-            chave = (epoca, int(m.group(1)), item)
+            chave = _chave(cabecalho)
             p = achadas.setdefault(
-                chave, PerguntaDaEpoca(epoca, chave[1], item, {}, {})
+                (fonte.habitos, epoca, chave),
+                PerguntaDaEpoca(
+                    fonte.habitos, epoca, chave[0], chave[1], chave[2], {}, {}, anos
+                ),
             )
-            p.cabecalhos[ano] = cabecalho
-            p.variaveis[ano] = edicao.dicionario.get(cabecalho)
-    for epoca in set(EPOCAS.values()):
-        anos = [a for a, e in EPOCAS.items() if e == epoca]
-        for p in achadas.values():
-            if p.epoca == epoca and sorted(p.cabecalhos) != anos:
-                raise SystemExit(
-                    f"{p.coluna}: a pergunta não está em todas as edições da época "
-                    f"({sorted(p.cabecalhos)} de {anos}); a época não é uma só"
-                )
+            p.cabecalhos[fonte.ano] = cabecalho
+            p.variaveis[fonte.ano] = edicao.dicionario.get(chave)
     return sorted(
         achadas.values(),
-        key=lambda p: (p.epoca, p.numero, -1 if p.item is None else p.item),
+        key=lambda p: (
+            p.habitos,
+            p.epoca,
+            p.numero,
+            -1 if p.item is None else p.item,
+            p.letra,
+        ),
     )
+
+
+def epocas_calculadas(edicoes: list[Edicao]) -> dict[tuple[bool, int], frozenset[int]]:
+    """Épocas pelos dicionários: a edição entra na época se toda pergunta que tem em
+    comum com as da época tem o mesmo enunciado. Devolve ``(hábitos, ano) -> anos``.
+    """
+    resultado: dict[tuple[bool, int], frozenset[int]] = {}
+    for habitos in (False, True):
+        grupo: list[Edicao] = []
+        grupos: list[list[Edicao]] = []
+        for edicao in sorted(
+            (e for e in edicoes if e.fonte.habitos == habitos),
+            key=lambda e: e.fonte.ano,
+        ):
+            if grupo and any(_difere(a, edicao) for a in grupo):
+                grupos.append(grupo)
+                grupo = []
+            grupo.append(edicao)
+        if grupo:
+            grupos.append(grupo)
+        for g in grupos:
+            anos = frozenset(e.fonte.ano for e in g)
+            for e in g:
+                resultado[(habitos, e.fonte.ano)] = anos
+    return resultado
+
+
+def _difere(a: Edicao, b: Edicao) -> bool:
+    """Alguma pergunta comum tem enunciado diferente nas duas edições."""
+    for chave in set(a.dicionario) & set(b.dicionario):
+        textos = {
+            a.fonte.ano: a.dicionario[chave].enunciado,
+            b.fonte.ano: b.dicionario[chave].enunciado,
+        }
+        if len(_variantes(textos)) != 1:
+            return True
+    return False
+
+
+def conferir_epocas(edicoes: list[Edicao]) -> None:
+    """Falha se ``EPOCAS`` não for a que os dicionários dão."""
+    tabela: dict[tuple[bool, int], frozenset[int]] = {}
+    for habitos, mapa in ((False, EPOCAS), (True, EPOCAS_HABITOS)):
+        for ano, epoca in mapa.items():
+            tabela[(habitos, ano)] = frozenset(a for a, e in mapa.items() if e == epoca)
+    calculada = epocas_calculadas(edicoes)
+    if calculada != tabela:
+        diferentes = sorted(k for k in tabela if calculada.get(k) != tabela[k])
+        raise SystemExit(
+            "a tabela de épocas diverge dos dicionários em "
+            f"{diferentes}: tabela {[sorted(tabela[k]) for k in diferentes]}, "
+            f"dicionários {[sorted(calculada[k]) for k in diferentes]}"
+        )
 
 
 # --- descrição ------------------------------------------------------------------------
@@ -337,6 +475,11 @@ def _codigos(p: PerguntaDaEpoca) -> list[str]:
 _MONETARIO = re.compile(r"R\$\s*[\d.,]+")
 _ANO = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
 
+
+def _sem_valores_da_edicao(texto: str) -> str:
+    return _ANO.sub("", _MONETARIO.sub("", texto))
+
+
 #: Códigos que a detecção acusa e que foram conferidos: o texto muda de edição para
 #: edição sem mudar o sentido. (coluna, código) -> o que muda. O que a detecção acusa e
 #: não está aqui leva o alerta na descrição.
@@ -346,11 +489,16 @@ REVISTOS: dict[tuple[str, str], str] = {
         "resposta_questao_2005_074",
         "I",
     ): "faixa de anos de conclusão, que varia com a edição",
+    ("resposta_questao_2013_003", "C"): "faixa em reais escrita de outro jeito em 2014",
+    ("resposta_questao_2015_005", "1"): "o texto de 2016 ganha uma explicação",
+    ("resposta_questao_2015_006", "Q"): "valor em reais, com e sem ``R$``",
+    ("resposta_questao_2017_006", "Q"): "valor em reais; ``Mais de`` e ``Acima de``",
+    ("resposta_questao_2024_018", "C"): "``duas`` e ``dois`` (concordância)",
+    **{
+        ("resposta_questao_2024_005", str(n)): "o texto de 2025 ganha ``pessoas``"
+        for n in range(2, 21)
+    },
 }
-
-
-def _sem_valores_da_edicao(texto: str) -> str:
-    return _ANO.sub("", _MONETARIO.sub("", texto))
 
 
 def codigos_que_deslocam(p: PerguntaDaEpoca) -> list[str]:
@@ -376,8 +524,10 @@ def codigos_que_deslocam(p: PerguntaDaEpoca) -> list[str]:
 
 
 def _periodo(p: PerguntaDaEpoca) -> str:
-    """``Edições 2005 a 2008.``"""
-    anos = sorted(a for a, e in EPOCAS.items() if e == p.epoca)
+    """``Edições 2005 a 2008.``; a época aberta diz ``Edições desde 2024.``"""
+    anos = sorted(p.edicoes_da_epoca)
+    if not p.habitos and p.epoca == epoca_aberta():
+        return f"Edições desde {anos[0]}."
     if len(anos) == 1:
         return f"Edição {anos[0]}."
     return f"Edições {_rotulo_das_edicoes(anos)}."
@@ -400,6 +550,10 @@ def descricao(p: PerguntaDaEpoca) -> str:
         for ano, cab in sorted(p.cabecalhos.items())
         if (ano, cab) in NOTAS
     ]
+    if sorted(p.cabecalhos) != sorted(p.edicoes_da_epoca):
+        notas.append(
+            f"Só as edições de {_rotulo_das_edicoes(list(p.cabecalhos))} a trazem."
+        )
     deslocam = codigos_que_deslocam(p)
     alerta = ""
     if deslocam:
@@ -455,15 +609,14 @@ def reescrever_contrato(texto: str, perguntas: list[PerguntaDaEpoca]) -> str:
 # --- mapa de renomeação ---------------------------------------------------------------
 
 
-def _colunas_antigas(
-    cabecalho: str, ano: int, compartilhadas: set[tuple[int, int]]
+def _coluna_antiga(
+    cabecalho: str, ano: int, habitos: bool, compartilhadas: set[tuple[int, int]]
 ) -> str:
     """Nome que a coluna do cabeçalho tinha no lake antes das épocas."""
-    m = _PERGUNTA.match(cabecalho)
-    assert m is not None
-    numero = int(m.group(1))
-    if m.group(2) is not None:
-        item = int(m.group(2))
+    numero, item, letra = _chave(cabecalho)
+    if ano >= 2011:
+        return f"resposta_questao_{numero:03d}{letra.lower()}"
+    if item is not None:
         # só 2001 e 2002 trazem ``Q<N>_<M>``; o cabeçalho que está nos dois arquivos
         # era uma coluna só (``2001_2002``), o que está num só tinha o ano no nome
         epoca = "2001_2002" if (numero, item) in compartilhadas else str(ano)
@@ -483,16 +636,22 @@ def _subperguntas(edicao: Edicao) -> set[tuple[int, int]]:
 
 
 def mapa_de_renomeacao(
-    edicoes: dict[int, Edicao], perguntas: list[PerguntaDaEpoca]
+    edicoes: list[Edicao], perguntas: list[PerguntaDaEpoca]
 ) -> dict[str, list[dict[str, object]]]:
     """Coluna antiga -> colunas novas (uma por época em que ela existia)."""
-    compartilhadas = _subperguntas(edicoes[2001]) & _subperguntas(edicoes[2002])
+    por_ano = {e.fonte.ano: e for e in edicoes if not e.fonte.habitos}
+    compartilhadas = _subperguntas(por_ano[2001]) & _subperguntas(por_ano[2002])
     mapa: dict[str, list[dict[str, object]]] = defaultdict(list)
     for p in perguntas:
         for ano, cabecalho in p.cabecalhos.items():
-            antiga = _colunas_antigas(cabecalho, ano, compartilhadas)
+            antiga = _coluna_antiga(cabecalho, ano, p.habitos, compartilhadas)
             mapa[antiga].append(
-                {"edicao": ano, "cabecalho": cabecalho, "para": p.coluna}
+                {
+                    "edicao": ano,
+                    "questionario": "habitos" if p.habitos else "socioeconomico",
+                    "cabecalho": cabecalho,
+                    "para": p.coluna,
+                }
             )
     return dict(mapa)
 
@@ -500,22 +659,27 @@ def mapa_de_renomeacao(
 # --- comparação entre edições ---------------------------------------------------------
 
 
-def comparar(edicoes: dict[int, Edicao]) -> None:
-    """Perguntas de mesmo cabeçalho com o mesmo enunciado, em edições vizinhas."""
-    print("edição A, edição B, cabeçalhos comuns, enunciado igual (a menos de grafia)")
-    anos = sorted(edicoes)
-    for a, b in zip(anos, anos[1:], strict=False):
-        comuns = [
-            c
-            for c in edicoes[a].cabecalhos
-            if _PERGUNTA.match(c) and c in edicoes[b].cabecalhos
-        ]
-        iguais = 0
-        for c in comuns:
-            va, vb = edicoes[a].dicionario.get(c), edicoes[b].dicionario.get(c)
-            if va and vb and len(_variantes({a: va.enunciado, b: vb.enunciado})) == 1:
-                iguais += 1
-        print(f"{a}, {b}, {len(comuns)}, {iguais}")
+def comparar(edicoes: list[Edicao]) -> None:
+    """Perguntas comuns com o mesmo enunciado, em edições vizinhas."""
+    print("edição A, edição B, perguntas comuns, enunciado igual (a menos de grafia)")
+    socio = sorted(
+        (e for e in edicoes if not e.fonte.habitos), key=lambda e: e.fonte.ano
+    )
+    for a, b in zip(socio, socio[1:], strict=False):
+        comuns = sorted(set(a.dicionario) & set(b.dicionario))
+        iguais = sum(
+            len(
+                _variantes(
+                    {
+                        a.fonte.ano: a.dicionario[c].enunciado,
+                        b.fonte.ano: b.dicionario[c].enunciado,
+                    }
+                )
+            )
+            == 1
+            for c in comuns
+        )
+        print(f"{a.fonte.ano}, {b.fonte.ano}, {len(comuns)}, {iguais}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -526,6 +690,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sem-gravar", action="store_true", help="não altera o contrato")
     args = ap.parse_args(argv)
     edicoes = ler_edicoes(args.bruto)
+    conferir_epocas(edicoes)
     perguntas = perguntas_por_epoca(edicoes)
     alertas = [(p.coluna, codigos_que_deslocam(p)) for p in perguntas]
     alertas = [(c, k) for c, k in alertas if k]

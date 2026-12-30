@@ -28,6 +28,7 @@ import codecs
 import csv
 import datetime as dt
 import hashlib
+import json
 import logging
 import os
 import re
@@ -75,7 +76,12 @@ except ImportError as exc:
 from inep_fetcher import __version__
 from inep_fetcher._archive import extract_archive, scratch_dir
 from inep_fetcher.csv_clean import clean_csv, detect_separator
-from inep_fetcher.enem_epocas import EdicaoDesconhecida, traduzir_cabecalho
+from inep_fetcher.enem_epocas import (
+    EdicaoDesconhecida,
+    PerguntaProvisoria,
+    perguntas_provisorias,
+    traduzir_cabecalho,
+)
 from inep_fetcher.planilha import data_sheets, read_planilha
 from inep_fetcher.sas_layout import (
     LAYOUT_FIXES,
@@ -1032,6 +1038,27 @@ def _without_bom(src: Path, work: Path) -> Path:
     return out
 
 
+def _contrato_com_provisorias(
+    dataset_id: str, provisorias: list[PerguntaProvisoria]
+) -> DataContract:
+    """O contrato empacotado com as perguntas provisórias de uma edição nova.
+
+    As colunas são geradas na hora, só para este arquivo: o contrato empacotado só
+    declara o que o dicionário já confirmou, e ``colunas_extras`` vale para o dataset
+    inteiro (afrouxá-lo deixaria passar qualquer coluna não declarada).
+    """
+    texto = _contract_resource(dataset_id).read_text(encoding="utf-8").rstrip("\n")
+    blocos = "".join(
+        "\n\n[[coluna]]\n"
+        f"nome = {json.dumps(p.coluna)}\n"
+        f"nome_na_fonte = [{json.dumps(p.nome_na_fonte, ensure_ascii=False)}]\n"
+        'tipo = "string"\n'
+        f"descricao = {json.dumps(p.descricao, ensure_ascii=False)}"
+        for p in provisorias
+    )
+    return DataContract.from_toml(texto + blocos + "\n")
+
+
 def _cabecalho_do_enem(
     dataset_id: str,
     part_vals: dict[str, Any],
@@ -1039,14 +1066,17 @@ def _cabecalho_do_enem(
     separator: str,
     encoding: str,
     skip: int,
+    arquivo: str,
 ) -> dict[str, Any]:
     """Opções de leitura que trocam o cabeçalho das perguntas do Enem pela época.
 
-    No Enem de 1998 a 2010 o mesmo ``Qn`` é outra pergunta em cada questionário
+    O mesmo ``Qn`` é outra pergunta em cada questionário
     (:mod:`inep_fetcher.enem_epocas`). O arquivo é lido sem cabeçalho, com os nomes
-    da época (``Q1 (1998)``), pulando a linha de cabeçalho; o contrato casa esses
-    nomes. Sem pergunta para trocar (outros datasets, 2011 em diante, arquivos de
-    itens), devolve ``{}`` e a leitura segue com o cabeçalho do arquivo.
+    da época (``Q1 (época 1998)``), pulando a linha de cabeçalho; o contrato casa esses
+    nomes. Sem pergunta para trocar (outros datasets, arquivos de itens), devolve ``{}``
+    e a leitura segue com o cabeçalho do arquivo. Numa edição acima da última conhecida
+    as perguntas saem como texto com o ano no nome, e o contrato desta leitura ganha
+    essas colunas (``contract``); o log avisa.
 
     Raises:
         LakeError: A edição traz perguntas e não tem época definida.
@@ -1056,12 +1086,31 @@ def _cabecalho_do_enem(
         return {}
     original = _header_names(path, separator, encoding)
     try:
-        traduzido = traduzir_cabecalho(int(ano), original)
+        traduzido = traduzir_cabecalho(int(ano), original, arquivo)
+        provisorias = perguntas_provisorias(int(ano), original, arquivo)
     except EdicaoDesconhecida as exc:
         raise LakeError(str(exc)) from exc
     if traduzido == original:
         return {}
-    return {"header": False, "names": tuple(traduzido), "skip": skip + 1}
+    opcoes: dict[str, Any] = {
+        "header": False,
+        "names": tuple(traduzido),
+        "skip": skip + 1,
+    }
+    if provisorias:
+        logger.warning(
+            "Enem %s, %s: edição acima da última que as épocas conhecem; as %d "
+            "perguntas saem como texto em %s (sem época, sem se misturar com nenhuma "
+            "outra). Mesmo que os cabeçalhos sejam os da época aberta, o questionário "
+            "não está conferido com o dicionário: declare a época (docs/datasets/"
+            "enem.md, seção Edição nova) para trocar os nomes.",
+            ano,
+            arquivo,
+            len(provisorias),
+            provisorias[0].coluna.rsplit("_", 1)[0] + "_NNN",
+        )
+        opcoes["contract"] = _contrato_com_provisorias(dataset_id, provisorias)
+    return opcoes
 
 
 def _write_csv(
@@ -1132,7 +1181,7 @@ def _write_csv(
                 kwargs["skip"] = skip
             kwargs.update(
                 _cabecalho_do_enem(
-                    dataset_id, part_vals, read_from, use_sep, encoding, skip
+                    dataset_id, part_vals, read_from, use_sep, encoding, skip, src.name
                 )
             )
             if file_key_name is not None:

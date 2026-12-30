@@ -74,24 +74,31 @@ def conferir(
         c["nome"]: c["descricao"]
         for c in tomllib.loads(contrato.read_text(encoding="utf-8"))["coluna"]
     }
-    destino: dict[str, dict[int, str]] = defaultdict(dict)
+    destino: dict[tuple[str, str], dict[int, str]] = defaultdict(dict)
     for antiga, lista in (mapa or {}).items():
         for m in lista:
-            destino[antiga][int(str(m["edicao"]))] = str(m["para"])
+            quest = str(m.get("questionario", "socioeconomico"))
+            destino[(antiga, quest)][int(str(m["edicao"]))] = str(m["para"])
     con = duckdb.connect()
     con.execute("SET memory_limit='3GB'")
     con.execute("SET threads=4")
     conferidas = 0
     fora: dict[tuple[str, int], list[tuple[str, int, float]]] = {}
+    tolerados: dict[tuple[str, int], int] = defaultdict(int)
     for ano in range(de, ate + 1):
-        for arquivo in sorted(raiz.glob(f"ano={ano}/*microdados_enem*.parquet")):
+        for arquivo in sorted(raiz.glob(f"ano={ano}/*.parquet")):
+            quest = (
+                "habitos" if "quest_hab_estudo" in arquivo.name else "socioeconomico"
+            )
+            if not re.search(
+                r"microdados_enem|participantes|quest_hab_estudo", arquivo.name
+            ):
+                continue
             for coluna in pq.ParquetFile(arquivo).schema_arrow.names:
-                nova = destino[coluna].get(ano) if mapa else coluna
-                if nova is None or not nova.startswith("resposta_questao_"):
+                nova = destino[(coluna, quest)].get(ano) if mapa else coluna
+                if nova is None or nova not in descricoes:
                     continue
-                if nova not in descricoes or not re.search(
-                    r"_\d{4}(_\d{4})?_\d{3}", nova
-                ):
+                if not re.match(r"resposta_(questao|habitos_estudo)_\d{4}", nova):
                     continue
                 conferidas += 1
                 codigos = codigos_da_descricao(descricoes[nova])
@@ -102,10 +109,23 @@ def conferir(
                 total = sum(n for _, n in linhas)
                 for valor, n in linhas:
                     if n / total > LIMITE and valor not in codigos:
-                        if not _explicado_pelo_dado(nova, valor):
+                        if _explicado_pelo_dado(nova, valor):
+                            tolerados[(valor, ano)] += 1
+                        else:
                             fora.setdefault((nova, ano), []).append(
                                 (valor, n, round(100 * n / total, 2))
                             )
+    por_valor: dict[str, int] = defaultdict(int)
+    anos_do_valor: dict[str, set[int]] = defaultdict(set)
+    for (valor, ano), n in tolerados.items():
+        por_valor[valor] += n
+        anos_do_valor[valor].add(ano)
+    for valor, n in sorted(por_valor.items()):
+        anos = sorted(anos_do_valor[valor])
+        print(
+            f"  sem explicação no dicionário: {valor!r} em {n} colunas-edição "
+            f"({anos[0]} a {anos[-1]})"
+        )
     print(
         f"{conferidas} colunas-edição conferidas; {len(fora)} com código > 0,1% "
         "fora da descrição e fora de SEM_EXPLICACAO"
@@ -121,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--contrato", type=Path, default=CONTRATO)
     ap.add_argument("--mapa", type=Path)
     ap.add_argument("--de", type=int, default=1998)
-    ap.add_argument("--ate", type=int, default=2010)
+    ap.add_argument("--ate", type=int, default=2025)
     args = ap.parse_args(argv)
     mapa = json.loads(args.mapa.read_text()) if args.mapa else None
     return conferir(args.raiz, args.contrato, mapa, args.de, args.ate)

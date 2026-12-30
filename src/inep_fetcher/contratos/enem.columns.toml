@@ -1,15 +1,19 @@
 # Contrato de colunas do dataset inep/enem.
 # Lido por inep_fetcher.lake.contrato(); descreve o Parquet tipado que o conversor grava.
 #
-# Perguntas do questionário de 1998 a 2010 (resposta_questao_<época>_*): o nome da coluna
-# leva a ÉPOCA, o conjunto de edições em que toda pergunta comum tem o mesmo enunciado, e a
-# época se chama pelo ano da PRIMEIRA edição, sempre: 2005 para as edições de 2005 a 2008.
-# O período real fica na descrição ("Edições 2005 a 2008"). Colunas geradas por
+# Perguntas dos questionários (resposta_questao_*, resposta_habitos_estudo_*): o nome da
+# coluna leva a ÉPOCA, o conjunto de edições em que toda pergunta comum tem o mesmo
+# enunciado, e a época se chama pelo ano da PRIMEIRA edição, sempre: 2005 para as edições
+# de 2005 a 2008, 2017 para as de 2017 a 2023. O nome não muda quando sai edição nova com
+# o mesmo questionário (a época aberta é a da última edição conhecida); o período real fica
+# na descrição ("Edições 2005 a 2008", "Edições desde 2024"). Colunas geradas por
 # scripts/gerar_contrato_enem_epocas.py a partir dos dicionários: não editar à mão.
+# Edição acima da última conhecida: o conversor gera colunas provisórias de texto com o ano
+# da edição no nome (resposta_questao_2026_001); ver inep_fetcher.enem_epocas.
 
 [dataset]
 id = "enem"
-contract_version = 5
+contract_version = 6
 colunas_extras = "erro"
 
 [[coluna]]
@@ -687,798 +691,6 @@ tipo = "bool"
 verdadeiro = ["1"]
 falso = ["0"]
 descricao = "Resposta ao Questionário Socioeconômico. Códigos: 1 = Respondeu o questionário socioecômico; 0 = Não respondeu o questionário socioecômico."
-
-[[coluna]]
-nome = "resposta_questao_001"
-nome_na_fonte = ["Q001"]
-tipo = "string"
-descricao = "Até que série seu pai, ou o homem responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_002"
-nome_na_fonte = ["Q002"]
-tipo = "string"
-descricao = "Até que série sua mãe, ou a mulher responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_003"
-nome_na_fonte = ["Q003"]
-tipo = "string"
-descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação do seu pai ou do homem responsável por você. (Se ele não estiver trabalhando, escolha uma ocupação pensando no último trabalho dele). Códigos: A = Grupo 1: Lavrador, agricultor sem empregados, bóia fria, criador de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultor, pescador, lenhador, seringueiro, extrativista; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_004"
-nome_na_fonte = ["Q004"]
-tipo = "string"
-descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação da sua mãe ou da mulher responsável por você. (Se ela não estiver trabalhando, escolha uma ocupação pensando no último trabalho dela). Códigos: A = Grupo 1: Lavradora, agricultora sem empregados, bóia fria, criadora de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultora, pescadora, lenhadora, seringueira, extrativista; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_005"
-nome_na_fonte = ["Q005"]
-tipo = "string"
-descricao = "Incluindo você, quantas pessoas moram atualmente em sua residência? Códigos: 1 = 1, pois moro sozinho(a); 2 = 2 pessoas; 3 = 3 pessoas; 4 = 4 pessoas; 5 = 5 pessoas; 6 = 6 pessoas; 7 = 7 pessoas; 8 = 8 pessoas; 9 = 9 pessoas; 10 = 10 pessoas; 11 = 11 pessoas; 12 = 12 pessoas; 13 = 13 pessoas; 14 = 14 pessoas; 15 = 15 pessoas; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_006"
-nome_na_fonte = ["Q006"]
-tipo = "string"
-descricao = "Você possui renda? Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_007"
-nome_na_fonte = ["Q007"]
-tipo = "string"
-descricao = "Qual é a renda mensal de sua família? (Considere a sua renda com a das pessoas que moram com você). Códigos: A = Nenhuma renda; B = Até R$ 1.518,00; C = De R$ 1.518,01 até R$ 2.277,00; D = De R$ 2.277,01 até R$ 3.036,00; E = De R$ 3.036,01 até R$ 3.795,00; F = De R$ 3.795,01 até R$ 4.554,00; G = De R$ 4.554,01 até R$ 6.072,00; H = De R$ 6.072,01 até R$ 7.590,00; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_008"
-nome_na_fonte = ["Q008"]
-tipo = "string"
-descricao = "Em sua casa, você ou a pessoa responsável pela sua família costuma contratar os serviços de um(a) empregado(a) doméstico(a)? Códigos: A = Não; B = Sim, um ou dois dias por semana; C = Sim, três ou quatro dias por semana; D = Sim, pelo menos cinco dias por semana."
-
-[[coluna]]
-nome = "resposta_questao_009"
-nome_na_fonte = ["Q009"]
-tipo = "string"
-descricao = "Em sua casa, existe banheiro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais."
-
-[[coluna]]
-nome = "resposta_questao_010"
-nome_na_fonte = ["Q010"]
-tipo = "string"
-descricao = "Em sua casa, existe quarto para dormir? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais."
-
-[[coluna]]
-nome = "resposta_questao_011"
-nome_na_fonte = ["Q011"]
-tipo = "string"
-descricao = "Incluindo você, as pessoas com quem você mora têm carro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais."
-
-[[coluna]]
-nome = "resposta_questao_012"
-nome_na_fonte = ["Q012"]
-tipo = "string"
-descricao = "Incluindo você, as pessoas com quem você mora têm motocicleta? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três ou mais."
-
-[[coluna]]
-nome = "resposta_questao_013"
-nome_na_fonte = ["Q013"]
-tipo = "string"
-descricao = "Em sua casa, existe geladeira? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três ou mais."
-
-[[coluna]]
-nome = "resposta_questao_014"
-nome_na_fonte = ["Q014"]
-tipo = "string"
-descricao = "Em sua casa, existe freezer independente (vertical ou horizontal)? (Não considere a segunda porta da geladeira.). Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_015"
-nome_na_fonte = ["Q015"]
-tipo = "string"
-descricao = "Em sua casa, existe máquina de lavar roupa? (Não considere o tanquinho). Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_016"
-nome_na_fonte = ["Q016"]
-tipo = "string"
-descricao = "Em sua casa, existe micro-ondas? Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_017"
-nome_na_fonte = ["Q017"]
-tipo = "string"
-descricao = "Em sua casa, existe aspirador de pó? Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_018"
-nome_na_fonte = ["Q018"]
-tipo = "string"
-descricao = "Em sua casa, existe aparelho de TV? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais."
-
-[[coluna]]
-nome = "resposta_questao_019"
-nome_na_fonte = ["Q019"]
-tipo = "string"
-descricao = "Em sua casa, existe TV por assinatura? Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_020"
-nome_na_fonte = ["Q020"]
-tipo = "string"
-descricao = "Em sua casa, existe acesso à internet por rede wi-fi? Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_021"
-nome_na_fonte = ["Q021"]
-tipo = "string"
-descricao = "Em sua casa, existe computador/notebook? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais."
-
-[[coluna]]
-nome = "resposta_questao_022"
-nome_na_fonte = ["Q022"]
-tipo = "string"
-descricao = "Incluindo você, as pessoas com quem você mora têm telefone celular? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais."
-
-[[coluna]]
-nome = "resposta_questao_023"
-nome_na_fonte = ["Q023"]
-tipo = "string"
-descricao = "Em que tipo de escola você frequentou ou frequenta o Ensino Médio? Códigos: A = Somente em escola pública; B = Parte em escola pública e parte em escola privada sem bolsa de estudo integral; C = Parte em escola pública e parte em escola privada com bolsa de estudo integral; D = Somente em escola privada sem bolsa de estudo integral; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_024"
-nome_na_fonte = ["Q024"]
-tipo = "string"
-descricao = "Na sua residência tem computador? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais."
-
-[[coluna]]
-nome = "resposta_questao_025"
-nome_na_fonte = ["Q025"]
-tipo = "string"
-descricao = "Na sua residência tem acesso à Internet? Códigos: A = Não; B = Sim."
-
-[[coluna]]
-nome = "resposta_questao_025a"
-nome_na_fonte = ["Q025A"]
-tipo = "string"
-descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Aparelho de rádio. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_025b"
-nome_na_fonte = ["Q025B"]
-tipo = "string"
-descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Computador/notebook. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_025c"
-nome_na_fonte = ["Q025C"]
-tipo = "string"
-descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Livros/apostilas/materiais impressos. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_025d"
-nome_na_fonte = ["Q025D"]
-tipo = "string"
-descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Tablet. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_025e"
-nome_na_fonte = ["Q025E"]
-tipo = "string"
-descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Telefone celular. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_025f"
-nome_na_fonte = ["Q025F"]
-tipo = "string"
-descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Televisão. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026"
-nome_na_fonte = ["Q026"]
-tipo = "string"
-descricao = "Você já concluiu ou está concluindo o Ensino Médio? Códigos: A = Já concluí o Ensino Médio; B = Estou cursando e concluirei o Ensino Médio em 2018; C = Estou cursando e concluirei o Ensino Médio após 2018; D = Não concluí e não estou cursando o Ensino Médio."
-
-[[coluna]]
-nome = "resposta_questao_026a"
-nome_na_fonte = ["Q026A"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Audioaula/podcast avulsos. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026b"
-nome_na_fonte = ["Q026B"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Audioaula/podcast em plataforma de educação a distância. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026c"
-nome_na_fonte = ["Q026C"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Grupos de Whatsapp, Facebook, Telegram e similares. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026d"
-nome_na_fonte = ["Q026D"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Livros/apostilas/materiais digitais. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026e"
-nome_na_fonte = ["Q026E"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Programa de rádio. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026f"
-nome_na_fonte = ["Q026F"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Programa de TV. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026g"
-nome_na_fonte = ["Q026G"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Videoaula avulsa. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_026h"
-nome_na_fonte = ["Q026H"]
-tipo = "string"
-descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Videoaula em plataforma de educação a distância. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_027"
-nome_na_fonte = ["Q027"]
-tipo = "string"
-descricao = "Você vivenciou problemas em sua rotina para estudar ou manter-se informado(a) durante a pandemia? Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028"
-nome_na_fonte = ["Q028"]
-tipo = "string"
-descricao = "Quantas horas semanais você trabalha ou trabalhava aproximadamente? (Considere a atividade remunerada mais recente.). Códigos: A = Até 10 horas semanais; B = De 11 a 20 horas semanais; C = De 21 a 30 horas semanais; D = De 31 a 40 horas semanais; E = Mais de 40 horas semanais."
-
-[[coluna]]
-nome = "resposta_questao_028a"
-nome_na_fonte = ["Q028A"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: eu me senti desestimulado(a) por não ter colegas com quem interagir sobre o que eu estava estudando. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028b"
-nome_na_fonte = ["Q028B"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive dificuldade de compreender os conteúdos por falta de explicações de um professor em tempo real. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028c"
-nome_na_fonte = ["Q028C"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: fiquei por muito tempo diante das telas, sem pequenos intervalos para descansar. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028d"
-nome_na_fonte = ["Q028D"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: reduzi a prática de atividades físicas. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028e"
-nome_na_fonte = ["Q028E"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: dormi por menos tempo. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028f"
-nome_na_fonte = ["Q028F"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive episódios de insônia. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028g"
-nome_na_fonte = ["Q028G"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti dificuldade em manter a motivação para estudar por minha conta. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028h"
-nome_na_fonte = ["Q028H"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti dificuldade em me motivar a cumprir meu cronograma. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028i"
-nome_na_fonte = ["Q028I"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti medo de não conseguir aprender os conteúdos. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028j"
-nome_na_fonte = ["Q028J"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti ansiedade devido ao isolamento social e ao receio de contágio da doença. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028k"
-nome_na_fonte = ["Q028K"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: dediquei tempo para ajudar algum familiar a estudar em casa. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028l"
-nome_na_fonte = ["Q028L"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei ficar em repouso porque tive Covid com sintomas. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028m"
-nome_na_fonte = ["Q028M"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei ficar em repouso porque tive outra doença. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028n"
-nome_na_fonte = ["Q028N"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei cuidar de algum familiar que teve Covid com sintomas. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028o"
-nome_na_fonte = ["Q028O"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei cuidar de algum familiar que teve outra doença. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028p"
-nome_na_fonte = ["Q028P"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive que cuidar do(s) meu(s) irmão(s) menor(es) para meus pais trabalharem. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028q"
-nome_na_fonte = ["Q028Q"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive que começar a trabalhar em casa para obter renda. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_028r"
-nome_na_fonte = ["Q028R"]
-tipo = "string"
-descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive que trabalhar em serviço considerado essencial durante a pandemia. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_029"
-nome_na_fonte = ["Q029"]
-tipo = "string"
-descricao = "Durante a pandemia, há relatos de pessoas que tiveram dificuldade para criar condições para estudar ou manterem-se informadas em casa, por exemplo, dificuldades com a falta de internet, equipamentos, espaço ou materiais. Você teve dificuldades de infraestrutura para estudar ou manter-se informado(a) durante 2021? Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030"
-nome_na_fonte = ["Q030"]
-tipo = "string"
-descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Sustentar minha família (esposo/a, filhos/as etc.). Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_030a"
-nome_na_fonte = ["Q030A"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Equipamento (computador pessoal ou notebook) pouco disponível por ser compartilhado com outros familiares. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030b"
-nome_na_fonte = ["Q030B"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Conexão ruim ou limitada com a internet. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030c"
-nome_na_fonte = ["Q030C"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Equipamento (computador pessoal ou notebook) com configuração insuficiente para estudar ou acessar materiais. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030d"
-nome_na_fonte = ["Q030D"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Material pedagógico insuficiente para estudar, faltando livros, apostilas, textos, vídeos. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030e"
-nome_na_fonte = ["Q030E"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Local de estudos faltando boa iluminação, higiene, ventilação e silêncio. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030f"
-nome_na_fonte = ["Q030F"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Local de estudos sem mobília para guardar e para dispor os materiais de estudo. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_030g"
-nome_na_fonte = ["Q030G"]
-tipo = "string"
-descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Recursos insuficientes para alimentação. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_031"
-nome_na_fonte = ["Q031"]
-tipo = "string"
-descricao = "Você precisou da ajuda de alguém para estudar ou manter-se informado(a) em 2021? Códigos: A = Sim; B = Não; C = Precisei de ajuda para estudar, mas não tive ninguém para me auxiliar."
-
-[[coluna]]
-nome = "resposta_questao_032"
-nome_na_fonte = ["Q032"]
-tipo = "string"
-descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Adquirir experiência. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_032a"
-nome_na_fonte = ["Q032A"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Amigo(s)/colega(s)/conhecido(s). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_032b"
-nome_na_fonte = ["Q032B"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Filho(s)/sobrinho(s). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_032c"
-nome_na_fonte = ["Q032C"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Irmão(s)/primo(s). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_032d"
-nome_na_fonte = ["Q032D"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Namorado(a)/cônjuge/companheiro(a). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_032e"
-nome_na_fonte = ["Q032E"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Pai/mãe. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_032f"
-nome_na_fonte = ["Q032F"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Professor(a) / orientador(a). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_032g"
-nome_na_fonte = ["Q032G"]
-tipo = "string"
-descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Tio(s)/Avô,avó. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033"
-nome_na_fonte = ["Q033"]
-tipo = "string"
-descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Custear/pagar meus estudos. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_033a"
-nome_na_fonte = ["Q033A"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Com a alimentação. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033b"
-nome_na_fonte = ["Q033B"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para acessar à internet. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033c"
-nome_na_fonte = ["Q033C"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Financeira para comprar livros/apostilas ou fazer cópias. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033d"
-nome_na_fonte = ["Q033D"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Financeira para comprar cursos online. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033e"
-nome_na_fonte = ["Q033E"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Financeira para me inscrever em provas ou no Enem. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033f"
-nome_na_fonte = ["Q033F"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para elaborar um cronograma de estudos. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033g"
-nome_na_fonte = ["Q033G"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para pesquisar materiais na internet. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033h"
-nome_na_fonte = ["Q033H"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para preencher formulários de inscrição. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033i"
-nome_na_fonte = ["Q033I"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Por meio de empréstimo de algum equipamento (celular, computador, notebook, tablet) para eu estudar. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_033j"
-nome_na_fonte = ["Q033J"]
-tipo = "string"
-descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Por meio de explicação de conteúdos que eu não havia entendido. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_034"
-nome_na_fonte = ["Q034"]
-tipo = "string"
-descricao = "A partir da sua experiência de estudos em 2021, o quanto você se sente preparado(a) para conduzir o seu processo de aprendizagem? Códigos: A = Nada preparado(a); B = Um pouco preparado(a); C = Bem preparado(a); D = Muito preparado(a); E = Totalmente preparado(a)."
-
-[[coluna]]
-nome = "resposta_questao_035"
-nome_na_fonte = ["Q035"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior pública. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_036"
-nome_na_fonte = ["Q036"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior privada. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_037"
-nome_na_fonte = ["Q037"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Conseguir uma bolsa de estudos (ProUni, outras). Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_038"
-nome_na_fonte = ["Q038"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Participar do Programa de Financiamento Estudantil - FIES. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_039"
-nome_na_fonte = ["Q039"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Participar do Programa Ciências Sem Fronteiras. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_040"
-nome_na_fonte = ["Q040"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Aumentar a possibilidade de conseguir um emprego. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_041"
-nome_na_fonte = ["Q041"]
-tipo = "string"
-descricao = "Indique os motivos que levaram você a participar do ENEM: Progredir no meu emprego atual. Códigos: 0 = 0 indica o fator menos relevante e 5 o fator mais relevante."
-
-[[coluna]]
-nome = "resposta_questao_042"
-nome_na_fonte = ["Q042"]
-tipo = "string"
-descricao = "Em que tipo de escola você frequentou o Ensino Fundamental? Códigos: A = Somente em escola pública; B = A maior parte em escola pública; C = Somente em escola particular; D = A maior parte em escola particular; E = Somente em escola indígena; F = A maior parte em escola indígena; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_043"
-nome_na_fonte = ["Q043"]
-tipo = "string"
-descricao = "Marque entre as opções abaixo aquela que melhor descreve a modalidade de Ensino Fundamental que você frequentou. Códigos: A = Cursei o Ensino Fundamental somente na modalidade regular; B = Cursei o Ensino Fundamental parte na modalidade regular e parte na modalidade EJA (Educação de Jovens e Adultos); … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_044"
-nome_na_fonte = ["Q044"]
-tipo = "string"
-descricao = "Em que turno você frequentou o Ensino Fundamental? Códigos: A = Somente no diurno; B = Parte no diurno e parte no noturno; C = Somente no noturno."
-
-[[coluna]]
-nome = "resposta_questao_045"
-nome_na_fonte = ["Q045"]
-tipo = "string"
-descricao = "Durante o Ensino Fundamental, você abandonou os estudos por algum tempo e/ou foi reprovado? Códigos: A = Não abandonei, nem fui reprovado; B = Não abandonei, mas fui reprovado; C = Abandonei, mas não fui reprovado; D = Abandonei e fui reprovado."
-
-[[coluna]]
-nome = "resposta_questao_046"
-nome_na_fonte = ["Q046"]
-tipo = "string"
-descricao = "Você já concluiu ou está concluindo o Ensino Médio? Códigos: A = Já concluí o Ensino Médio; B = Estou cursando e concluirei o Ensino Médio em 2016; C = Estou cursando e concluirei o Ensino Médio após 2016; D = Não concluí e não estou cursando o Ensino Médio."
-
-[[coluna]]
-nome = "resposta_questao_047"
-nome_na_fonte = ["Q047"]
-tipo = "string"
-descricao = "Em que tipo de escola você frequentou o Ensino Médio? Códigos: A = Somente em escola pública; B = Parte em escola pública e parte em escola privada sem bolsa de estudo integral; C = Parte em escola pública e parte em escola privada com bolsa de estudo integral; … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_048"
-nome_na_fonte = ["Q048"]
-tipo = "string"
-descricao = "Marque entre as opções abaixo aquela que melhor descreve a modalidade de Ensino Médio que você frequentou. Códigos: A = Cursei o Ensino Médio somente na modalidade regular; B = Cursei o Ensino Médio parte na modalidade regular e parte na modalidade EJA (Educação de Jovens e Adultos); C = Cursei o Ensino Médio somente na modalidade EJA (Educação de Jovens e Adultos); … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_049"
-nome_na_fonte = ["Q049"]
-tipo = "string"
-descricao = "Em que turno você frequentou o Ensino Médio? Códigos: A = Somente no diurno; B = Parte no diurno e parte no noturno; C = Somente no noturno."
-
-[[coluna]]
-nome = "resposta_questao_050"
-nome_na_fonte = ["Q050"]
-tipo = "string"
-descricao = "Durante o Ensino Médio, você abandonou os estudos por algum tempo e/ou foi reprovado? Códigos: A = Não abandonei, nem fui reprovado; B = Não abandonei, mas fui reprovado; C = Abandonei, mas não fui reprovado; D = Abandonei e fui reprovado."
-
-[[coluna]]
-nome = "resposta_questao_051"
-nome_na_fonte = ["Q051"]
-tipo = "string"
-descricao = "Indique os cursos que você frequenta ou frequentou: Curso de computação ou informática. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_052"
-nome_na_fonte = ["Q052"]
-tipo = "string"
-descricao = "Indique os cursos que você frequenta ou frequentou: Curso preparatório para concursos públicos. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_053"
-nome_na_fonte = ["Q053"]
-tipo = "string"
-descricao = "Indique os cursos que você frequenta ou frequentou: Outro curso. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_054"
-nome_na_fonte = ["Q054"]
-tipo = "string"
-descricao = "Você cursa ou já cursou a Educação de Jovens e Adultos – EJA? Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_055"
-nome_na_fonte = ["Q055"]
-tipo = "string"
-descricao = "Como é ou era o principal curso de EJA que você frequenta ou frequentou? Códigos: A = Curso presencial em escola pública; B = Curso presencial em escola privada; C = Curso presencial na empresa em que trabalhei, instituição filantrópica ou religiosa; D = Curso a distância (via rádio, televisão, internet, correio, com apostilas); … (lista completa no dicionário da fonte)."
-
-[[coluna]]
-nome = "resposta_questao_056"
-nome_na_fonte = ["Q056"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Trabalhava, não tinha tempo de estudar. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_057"
-nome_na_fonte = ["Q057"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Estudava no curso da empresa e foi interrompido. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_058"
-nome_na_fonte = ["Q058"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Ocorreram problemas de saúde ou acidentes comigo ou familiares. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_059"
-nome_na_fonte = ["Q059"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Mudei de bairro, cidade ou município. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_060"
-nome_na_fonte = ["Q060"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Por motivos pessoais, casamento, filhos etc. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_061"
-nome_na_fonte = ["Q061"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Faltava-me interesse, desisti. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_062"
-nome_na_fonte = ["Q062"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Senti-me discriminado(a). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_063"
-nome_na_fonte = ["Q063"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Temi/Sofri violência. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_064"
-nome_na_fonte = ["Q064"]
-tipo = "string"
-descricao = "Você já frequentou o ensino regular? Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_065"
-nome_na_fonte = ["Q065"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de vaga em escola pública. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_066"
-nome_na_fonte = ["Q066"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Ausência de escola perto de casa. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_067"
-nome_na_fonte = ["Q067"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Dificuldades após reprovação. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_068"
-nome_na_fonte = ["Q068"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de interesse em estudar. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_069"
-nome_na_fonte = ["Q069"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de condições adequadas na escola. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_070"
-nome_na_fonte = ["Q070"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Trabalho, falta de tempo para estudar. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_071"
-nome_na_fonte = ["Q071"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Motivos pessoais, casamento/filhos etc. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_072"
-nome_na_fonte = ["Q072"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de apoio familiar. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_073"
-nome_na_fonte = ["Q073"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Problemas de saúde ou acidente comigo ou familiares. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_074"
-nome_na_fonte = ["Q074"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Discriminação/Preconceitos (sexo, raça, idade, classe etc.). Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_075"
-nome_na_fonte = ["Q075"]
-tipo = "string"
-descricao = "Indique o que levou você a deixar de cursar o ensino regular: Medo de sofrer violência. Códigos: A = Sim; B = Não."
-
-[[coluna]]
-nome = "resposta_questao_076"
-nome_na_fonte = ["Q076"]
-tipo = "string"
-descricao = "Quantos anos você tinha quando deixou de frequentar o ensino regular? Códigos: A = Menos de 10 anos; B = Entre 10 e 14 anos; C = Entre 15 e 18 anos; D = Entre 19 e 24 anos; E = Entre 25 e 30 anos; F = Mais de 30 anos; G = Não deixei de frequentar."
 
 [[coluna]]
 nome = "resposta_questao_1998_001"
@@ -12399,6 +11611,2388 @@ nome = "resposta_questao_2010_057"
 nome_na_fonte = ["Q57 (época 2010)"]
 tipo = "string"
 descricao = "Grau de importância quanto a querer a certificação do Ensino Médio para Continuar os estudos no Ensino Superior. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2010."
+
+[[coluna]]
+nome = "resposta_questao_2011_001"
+nome_na_fonte = ["Q001 (época 2011)"]
+tipo = "string"
+descricao = "Quantas pessoas moram com você? Códigos: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20 ou mais. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_002"
+nome_na_fonte = ["Q002 (época 2011)"]
+tipo = "string"
+descricao = "Até quando seu pai estudou? Códigos: A = Não estudou; B = Da 1ª à 4ª série do Ensino Fundamental (antigo primário); C = Da 5ª à 8ª série do Ensino Fundamental (antigo ginásio); D = Ensino Médio (antigo 2º grau) incompleto; E = Ensino Médio (antigo 2º grau); F = Ensino Superior incompleto; G = Ensino Superior; H = Pós-graduação; I = Não sei. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_003"
+nome_na_fonte = ["Q003 (época 2011)"]
+tipo = "string"
+descricao = "Até quando sua mãe estudou? Códigos: A = Não estudou; B = Da 1ª à 4ª série do Ensino Fundamental (antigo primário); C = Da 5ª à 8ª série do Ensino Fundamental (antigo ginásio); D = Ensino Médio (antigo 2º grau) incompleto; E = Ensino Médio (antigo 2º grau); F = Ensino Superior incompleto; G = Ensino Superior; H = Pós-graduação; I = Não sei. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_004"
+nome_na_fonte = ["Q004 (época 2011)"]
+tipo = "string"
+descricao = "Somando a sua renda com a renda das pessoas que moram com você, quanto é, aproximadamente, a renda familiar mensal? Códigos: A = Nenhuma renda; B = Até um salário mínimo (até R$545,00); C = Entre 1 e 1,5 salários (entre R$545,00 até R$817,50); D = Entre 1,5 e 2 salários (entre R$817,50 até R$1.090,00); E = Entre 2 e 5 salários (entre R$1.090,00 até R$2.725,00); F = Entre 5 e 7 salários (entre R$2.725,00 até R$3.815,00); G = Entre 7 e 10 salários (entre R$3.815,00 até R$5.450,00); H = Entre 10 e 12 salários (entre R$5.450,00 até R$ 6.540,00); I = Entre 12 e 15 salários (entre R$6.540,00 até R$8.175,00); J = Entre 15 e 30 salários (entre R$8.175,00 até R$ 16.350,00); K = Acima de 30 salários (mais de R$16.350,00). Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_005"
+nome_na_fonte = ["Q005 (época 2011)"]
+tipo = "string"
+descricao = "Qual a sua renda mensal, aproximadamente? Códigos: A = Nenhuma renda; B = Até um salário mínimo (até R$545,00); C = Entre 1 e 1,5 salários (entre R$545,00 até R$817,50); D = Entre 1,5 e 2 salários (entre R$817,50 até R$1.090,00); E = Entre 2 e 5 salários (entre R$1.090,00 até R$2.725,00); F = Entre 5 e 7 salários (entre R$2.725,00 até R$3.815,00); G = Entre 7 e 10 salários (entre R$3.815,00 até R$5.450,00); H = Entre 10 e 12 salários (entre R$5.450,00 até R$ 6.540,00); I = Entre 12 e 15 salários (entre R$6.540,00 até R$8.175,00); J = Entre 15 e 30 salários (entre R$8.175,00 até R$ 16.350,00); K = Acima de 30 salários (mais de R$16.350,00). Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_006"
+nome_na_fonte = ["Q006 (época 2011)"]
+tipo = "string"
+descricao = "A casa onde você mora é? Códigos: A = Própria e quitada; B = Própria e em pagamento (financiada); C = Alugada; D = Cedida. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_007"
+nome_na_fonte = ["Q007 (época 2011)"]
+tipo = "string"
+descricao = "Sua casa está localizada em? Códigos: A = Zona rural; B = Zona urbana; C = Comunidade indígena; D = Comunidade quilombola. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_008"
+nome_na_fonte = ["Q008 (época 2011)"]
+tipo = "string"
+descricao = "Você exerce ou já exerceu atividade remunerada? Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_009"
+nome_na_fonte = ["Q009 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar? Ajudar meus pais nas despesas com a casa. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_010"
+nome_na_fonte = ["Q010 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar? Sustentar minha família (esposo/a, filhos/as etc.). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_011"
+nome_na_fonte = ["Q011 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar? Ser independente (ganhar meu próprio dinheiro). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_012"
+nome_na_fonte = ["Q012 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar? Adquirir experiência. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_013"
+nome_na_fonte = ["Q013 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância de cada um dos motivos abaixo na sua decisão de trabalhar? Custear/ pagar meus estudos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_014"
+nome_na_fonte = ["Q014 (época 2011)"]
+tipo = "string"
+descricao = "Você fez algum curso preparatório para o trabalho que realiza ou realizou? Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_015"
+nome_na_fonte = ["Q015 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Curso profissionalizante. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_016"
+nome_na_fonte = ["Q016 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Curso preparatório para vestibular. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_017"
+nome_na_fonte = ["Q017 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Curso superior. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_018"
+nome_na_fonte = ["Q018 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Curso de língua estrangeira. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_019"
+nome_na_fonte = ["Q019 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Curso de computação ou informática. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_020"
+nome_na_fonte = ["Q020 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Curso preparatório para concursos públicos. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_021"
+nome_na_fonte = ["Q021 (época 2011)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequentou ou frequenta? Outro curso. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_022"
+nome_na_fonte = ["Q022 (época 2011)"]
+tipo = "string"
+descricao = "Quantas horas semanais você trabalha? Códigos: A = Sem jornada fixa, até 10 horas semanais; B = De 11 a 20 horas semanais; C = De 21 a 30 horas semanais; D = De 31 a 40 horas semanais; E = Mais de 40 horas semanais. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_023"
+nome_na_fonte = ["Q023 (época 2011)"]
+tipo = "string"
+descricao = "Com que idade você começou a trabalhar? Códigos: 13 = Menos de 14; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20; 21 = 21; 22 = 22; 23 = 23; 24 = 24; 25 = 25 ou mais. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_024"
+nome_na_fonte = ["Q024 (época 2011)"]
+tipo = "string"
+descricao = "Indique o que levou você a participar do ENEM: Testar meus conhecimentos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_025"
+nome_na_fonte = ["Q025 (época 2011)"]
+tipo = "string"
+descricao = "Indique o que levou você a participar do ENEM: Prosseguir os estudos no Ensino Superior. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_026"
+nome_na_fonte = ["Q026 (época 2011)"]
+tipo = "string"
+descricao = "Indique o que levou você a participar do ENEM: Obter a certificação do Ensino Médio ou acelerar meus estudos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_027"
+nome_na_fonte = ["Q027 (época 2011)"]
+tipo = "string"
+descricao = "Indique o que levou você a participar do ENEM: Conseguir uma bolsa de estudos (ProUni, outras). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_028"
+nome_na_fonte = ["Q028 (época 2011)"]
+tipo = "string"
+descricao = "Quantos anos você levou para concluir o Ensino Fundamental? Códigos: A = Menos de 8 anos; B = 8 anos; C = 9 anos; D = 10 anos; E = 11 anos; F = Mais de 11 anos; G = Não conclui. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_029"
+nome_na_fonte = ["Q029 (época 2011)"]
+tipo = "string"
+descricao = "Você deixou de estudar durante o Ensino Fundamental? Códigos: A = Não; B = Sim, por um ano; C = Sim, por dois anos; D = Sim, por três anos; E = Sim, por quatro anos ou mais. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_030"
+nome_na_fonte = ["Q030 (época 2011)"]
+tipo = "string"
+descricao = "Em que tipo de escola você cursou o Ensino Fundamental? Códigos: A = Somente em escola pública; B = Maior parte em escola pública; C = Somente em escola particular; D = Maior parte em escola particular; E = Somente em escola indígena; F = Maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = Maior parte em escola situada em comunidade quilombola; I = Não frequentei a escola. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_031"
+nome_na_fonte = ["Q031 (época 2011)"]
+tipo = "string"
+descricao = "Quantos anos você levou para concluir o Ensino Médio? Códigos: A = Menos de 3 anos; B = 3 anos; C = 4 anos; D = 5 anos; E = 6 anos ou mais; F = Não conclui. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_032"
+nome_na_fonte = ["Q032 (época 2011)"]
+tipo = "string"
+descricao = "Você deixou de estudar durante o Ensino Médio? Códigos: A = Não; B = Sim, por um ano; C = Sim, por dois anos; D = Sim, por três anos; E = Sim, por quatro anos ou mais. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_033"
+nome_na_fonte = ["Q033 (época 2011)"]
+tipo = "string"
+descricao = "Em que tipo de escola você cursou o Ensino Médio? Códigos: A = Somente em escola pública; B = Maior parte em escola pública; C = Somente em escola particular; D = Maior parte em escola particular; E = Somente em escola indígena; F = Maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = Maior parte em escola situada em comunidade quilombola; I = Não frequentei a escola. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_034"
+nome_na_fonte = ["Q034 (época 2011)"]
+tipo = "string"
+descricao = "Você cursa ou já cursou a Educação de Jovens e Adultos – EJA? Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_035"
+nome_na_fonte = ["Q035 (época 2011)"]
+tipo = "string"
+descricao = "Como é ou era o curso de EJA que você frequenta ou frequentou? Códigos: A = Curso presencial em escola pública; B = Curso presencial em escola privada; C = Curso presencial na empresa em que trabalha, instituição filantrópica ou religiosa; D = Curso a distância (via rádio, televisão, internet, correio, com apostilas); E = Curso semi-presencial em escola pública; F = Curso semi-presencial em escola privada. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_036"
+nome_na_fonte = ["Q036 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Trabalho/ não tinha tempo de estudar. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_037"
+nome_na_fonte = ["Q037 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Estudava no curso da empresa e foi interrompido. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_038"
+nome_na_fonte = ["Q038 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Problemas de saúde ou acidentes comigo ou familiares. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_039"
+nome_na_fonte = ["Q039 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Mudança de estado, município ou cidade. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_040"
+nome_na_fonte = ["Q040 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Motivos pessoais: casamento / filhos. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_041"
+nome_na_fonte = ["Q041 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Não tinha interesse / desisti. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_042"
+nome_na_fonte = ["Q042 (época 2011)"]
+tipo = "string"
+descricao = "Caso tenha deixado de cursar a EJA indique o(s) motivos(s)? Senti-me discriminado(a) / Sofri agressão (física ou verbal). Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_043"
+nome_na_fonte = ["Q043 (época 2011)"]
+tipo = "string"
+descricao = "Você já frequentou o ensino regular? Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_044"
+nome_na_fonte = ["Q044 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Inexistência de vaga em escola pública. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_045"
+nome_na_fonte = ["Q045 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Ausência de escola perto de casa. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_046"
+nome_na_fonte = ["Q046 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Falta de interesse em estudar. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_047"
+nome_na_fonte = ["Q047 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Trabalho: falta de tempo para estudar. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_048"
+nome_na_fonte = ["Q048 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Motivos pessoais: casamento / filhos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_049"
+nome_na_fonte = ["Q049 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Falta de apoio familiar. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_050"
+nome_na_fonte = ["Q050 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Problemas de saúde ou acidente comigo ou familiares. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_051"
+nome_na_fonte = ["Q051 (época 2011)"]
+tipo = "string"
+descricao = "Em que medida os motivos a seguir influenciaram no fato de você não ter freqüentado ou ter abandonado a ensino regular? Discriminação / Preconceitos (sexo, raça, idade, classe etc.). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_052"
+nome_na_fonte = ["Q052 (época 2011)"]
+tipo = "string"
+descricao = "Quantos anos você tinha quando deixou de frequentar o ensino regular? Códigos: A = Menos de 10 anos; B = Entre 10 e 14 anos; C = Entre 15 e 18 anos; D = Entre 19 e 24 anos; E = Entre 25 e 30 anos; F = Mais de 30 anos; G = Não deixei de frequentar. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_053"
+nome_na_fonte = ["Q053 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos a seguir para você querer a certificação do Ensino Médio? Conseguir um emprego. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_054"
+nome_na_fonte = ["Q054 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos a seguir para você querer a certificação do Ensino Médio? Conseguir um emprego melhor. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_055"
+nome_na_fonte = ["Q055 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos a seguir para você querer a certificação do Ensino Médio? Progredir no meu emprego atual. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_056"
+nome_na_fonte = ["Q056 (época 2011)"]
+tipo = "string"
+descricao = "Indique o grau de importância dos motivos a seguir para você querer a certificação do Ensino Médio? Continuar os estudos no Ensino Superior. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_057"
+nome_na_fonte = ["Q057 (época 2011)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? FIES (Programa de Financiamento Estudantil). Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_058"
+nome_na_fonte = ["Q058 (época 2011)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Pró-Uni (Programa Universidade para Todos). Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_059"
+nome_na_fonte = ["Q059 (época 2011)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Bolsa de estudos da própria Instituição de Ensino Superior. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_060"
+nome_na_fonte = ["Q060 (época 2011)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Bolsa de estudos da empresa onde trabalho. Códigos: A = Sim; B = Não. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_061"
+nome_na_fonte = ["Q061 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? TV em cores. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_062"
+nome_na_fonte = ["Q062 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Videocassete e/ou DVD. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_063"
+nome_na_fonte = ["Q063 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Rádio. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_064"
+nome_na_fonte = ["Q064 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Microcomputador. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_065"
+nome_na_fonte = ["Q065 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Automóvel. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_066"
+nome_na_fonte = ["Q066 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Máquina de lavar roupa. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_067"
+nome_na_fonte = ["Q067 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Geladeira. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_068"
+nome_na_fonte = ["Q068 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Freezer (aparelho independente ou parte da geladeira duplex). Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_069"
+nome_na_fonte = ["Q069 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Telefone fixo. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_070"
+nome_na_fonte = ["Q070 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Telefone celular. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_071"
+nome_na_fonte = ["Q071 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Acesso à Internet. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_072"
+nome_na_fonte = ["Q072 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? TV por assinatura. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_073"
+nome_na_fonte = ["Q073 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Aspirador de pó. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_074"
+nome_na_fonte = ["Q074 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Empregada mensalista. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2011_075"
+nome_na_fonte = ["Q075 (época 2011)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Banheiro. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2011."
+
+[[coluna]]
+nome = "resposta_questao_2012_001"
+nome_na_fonte = ["Q001 (época 2012)"]
+tipo = "string"
+descricao = "Até quando seu pai estudou? Códigos: A = Não estudou; B = Da 1ª à 4ª série do Ensino Fundamental (antigo primário); C = Da 5ª à 8ª série do Ensino Fundamental (antigo ginásio); D = Ensino Médio (antigo 2º grau) incompleto; E = Ensino Médio (antigo 2º grau); F = Ensino Superior incompleto; G = Ensino Superior; H = Pós-graduação; I = Não sei. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_002"
+nome_na_fonte = ["Q002 (época 2012)"]
+tipo = "string"
+descricao = "Até quando sua mãe estudou? Códigos: A = Não estudou; B = Da 1ª à 4ª série do Ensino Fundamental (antigo primário); C = Da 5ª à 8ª série do Ensino Fundamental (antigo ginásio); D = Ensino Médio (antigo 2º grau) incompleto; E = Ensino Médio (antigo 2º grau); F = Ensino Superior incompleto; G = Ensino Superior; H = Pós-graduação; I = Não sei. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_003"
+nome_na_fonte = ["Q003 (época 2012)"]
+tipo = "string"
+descricao = "Qual é a renda mensal de sua família? (Some a sua renda com a dos seus familiares.). Códigos: A = Nenhuma renda; B = Até um salário mínimo (até R$622,00); C = Mais de 1 até 1,5 (de R$ 622,01 até R$ 933,00); D = Mais de 1,5 até 2 (de R$ 933,01 até R$ 1244,00); E = Mais de 2 até 2,5 (de R$ 1244,01 até R$ 1555,00); F = Mais de 2,5 até 3 (de R$ 1555,01 até R$ 1866,00); G = Mais de 3 até 4 (de R$ 1866,01 até R$ 2488,00); H = Mais de 4 até 5 (de R$ 2488,01 até R$ 3110,00); I = Mais de 5 até 6 (de R$ 3110,01 até R$ 3732,00); J = Mais de 6 até 7 (de R$ 3732,01 até R$ 4354,00); K = Mais de 7 até 8 (de R$ 4354,01 até R$ 4976,00); L = Mais de 8 até 9 (de R$ 4976,01 até R$ 5598,00); M = Mais de 9 até 10 (de R$ 5598,01 até R$ 6220,00); N = Mais de 10 até 12 (de R$ 6220,01 até R$ 7464,00); O = Mais de 12 até 15 (de R$ 7464,01 até R$ 9330,00); P = Mais de 15 até 20 (de R$ 9330,01 até R$ 12440,00); Q = Acima de 20 salários (mais de R$12440,00). Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_004"
+nome_na_fonte = ["Q004 (época 2012)"]
+tipo = "string"
+descricao = "Quantas pessoas moram em sua casa (incluindo você)? Códigos: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20 ou mais. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_005"
+nome_na_fonte = ["Q005 (época 2012)"]
+tipo = "string"
+descricao = "A residência de sua família é? Códigos: A = Própria e quitada; B = Própria e em pagamento (financiada); C = Alugada; D = Cedida; E = Outra situação (loteamento não regularizado, ocupação, etc). Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_006"
+nome_na_fonte = ["Q006 (época 2012)"]
+tipo = "string"
+descricao = "A residência de sua família está localizada em? Códigos: A = Zona rural; B = Zona urbana; C = Comunidade indígena; D = Comunidade quilombola. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_007"
+nome_na_fonte = ["Q007 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? TV em cores. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_008"
+nome_na_fonte = ["Q008 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Videocassete e/ou DVD. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_009"
+nome_na_fonte = ["Q009 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Rádio. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_010"
+nome_na_fonte = ["Q010 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Microcomputador. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_011"
+nome_na_fonte = ["Q011 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Automóvel. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_012"
+nome_na_fonte = ["Q012 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Máquina de lavar roupa. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_013"
+nome_na_fonte = ["Q013 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Geladeira. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_014"
+nome_na_fonte = ["Q014 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Freezer (aparelho independente ou parte da geladeira duplex). Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_015"
+nome_na_fonte = ["Q015 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Telefone fixo. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_016"
+nome_na_fonte = ["Q016 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Telefone celular. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_017"
+nome_na_fonte = ["Q017 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Acesso à Internet. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_018"
+nome_na_fonte = ["Q018 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? TV por assinatura. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_019"
+nome_na_fonte = ["Q019 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Aspirador de pó. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_020"
+nome_na_fonte = ["Q020 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Empregada mensalista. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_021"
+nome_na_fonte = ["Q021 (época 2012)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Banheiro. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_022"
+nome_na_fonte = ["Q022 (época 2012)"]
+tipo = "string"
+descricao = "Você exerce ou já exerceu atividade remunerada? Códigos: A = Sim, estou trabalhando; B = Sim, já trabalhei, mas não estou trabalhando; C = Não, nunca trabalhei. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_023"
+nome_na_fonte = ["Q023 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Testar meus conhecimentos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_024"
+nome_na_fonte = ["Q024 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Aumentar a possibilidade de conseguir um emprego. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_025"
+nome_na_fonte = ["Q025 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Progredir no meu emprego atual. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_026"
+nome_na_fonte = ["Q026 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior Pública. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_027"
+nome_na_fonte = ["Q027 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior Privada. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_028"
+nome_na_fonte = ["Q028 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Conseguir uma bolsa de estudos (ProUni, outras). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_029"
+nome_na_fonte = ["Q029 (época 2012)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Participar do Programa de Financiamento Estudantil - FIES. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_030"
+nome_na_fonte = ["Q030 (época 2012)"]
+tipo = "string"
+descricao = "Quantos anos você levou para concluir o Ensino Fundamental? Códigos: A = Menos de 8 anos; B = 8 anos; C = 9 anos; D = 10 anos; E = 11 anos; F = Mais de 11 anos; G = Não conclui; H = Não cursei. (Passe para a pergunta 33). Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_031"
+nome_na_fonte = ["Q031 (época 2012)"]
+tipo = "string"
+descricao = "Você deixou de estudar durante o Ensino Fundamental? Códigos: A = Não; B = Sim, por um ano; C = Sim, por dois anos; D = Sim, por três anos; E = Sim, por quatro anos ou mais. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_032"
+nome_na_fonte = ["Q032 (época 2012)"]
+tipo = "string"
+descricao = "Em que tipo de escola você cursou o Ensino Fundamental? Códigos: A = Somente em escola pública; B = Maior parte em escola pública; C = Somente em escola particular; D = Maior parte em escola particular; E = Somente em escola indígena; F = Maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = Maior parte em escola situada em comunidade quilombola. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_033"
+nome_na_fonte = ["Q033 (época 2012)"]
+tipo = "string"
+descricao = "Quantos anos você levou para concluir o Ensino Médio? Códigos: A = Menos de 3 anos; B = 3 anos; C = 4 anos; D = 5 anos; E = 6 anos ou mais; F = Não conclui; G = Não cursei. (Passe para a pergunta 36). Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_034"
+nome_na_fonte = ["Q034 (época 2012)"]
+tipo = "string"
+descricao = "Você deixou de estudar durante o Ensino Médio? Códigos: A = Não; B = Sim, por um ano; C = Sim, por dois anos; D = Sim, por três anos; E = Sim, por quatro anos ou mais. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_035"
+nome_na_fonte = ["Q035 (época 2012)"]
+tipo = "string"
+descricao = "Em que tipo de escola você cursou o Ensino Médio? Códigos: A = Somente em escola pública; B = Maior parte em escola pública; C = Somente em escola particular; D = Maior parte em escola particular; E = Somente em escola indígena; F = Maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = Maior parte em escola situada em comunidade quilombola. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_036"
+nome_na_fonte = ["Q036 (época 2012)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Pró-Uni (Programa Universidade para Todos). Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_037"
+nome_na_fonte = ["Q037 (época 2012)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Bolsa de estudos da própria Instituição de Ensino Superior. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_038"
+nome_na_fonte = ["Q038 (época 2012)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Bolsa de estudos da empresa onde trabalho. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_039"
+nome_na_fonte = ["Q039 (época 2012)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Auxílio do Programa de Financiamento Estudantil - FIES. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_040"
+nome_na_fonte = ["Q040 (época 2012)"]
+tipo = "string"
+descricao = "Você cursa ou já cursou a Educação de Jovens e Adultos – EJA? Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_041"
+nome_na_fonte = ["Q041 (época 2012)"]
+tipo = "string"
+descricao = "Como é ou era o principal curso de EJA que você frequenta ou frequentou? Códigos: A = Curso presencial em escola pública; B = Curso presencial em escola privada; C = Curso presencial na empresa em que trabalhei, instituição filantrópica ou religiosa; D = Curso a distância (via rádio, televisão, internet, correio, com apostilas); E = Curso semi-presencial em escola pública; F = Curso semi-presencial em escola privada. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_042"
+nome_na_fonte = ["Q042 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Trabalhava, não tinha tempo de estudar. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_043"
+nome_na_fonte = ["Q043 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Estudava no curso da empresa e foi interrompido. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_044"
+nome_na_fonte = ["Q044 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Ocorreram problemas de saúde ou acidentes comigo ou familiares. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_045"
+nome_na_fonte = ["Q045 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Mudei de bairro, cidade ou município. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_046"
+nome_na_fonte = ["Q046 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Por motivos pessoais, casamento, filhos, etc. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_047"
+nome_na_fonte = ["Q047 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Faltava-me interesse, desisti. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_048"
+nome_na_fonte = ["Q048 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Senti-me discriminado(a). Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_049"
+nome_na_fonte = ["Q049 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Temi/Sofri violência. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_050"
+nome_na_fonte = ["Q050 (época 2012)"]
+tipo = "string"
+descricao = "Você já frequentou o ensino regular? Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_051"
+nome_na_fonte = ["Q051 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de vaga em escola pública. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_052"
+nome_na_fonte = ["Q052 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Ausência de escola perto de casa. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_053"
+nome_na_fonte = ["Q053 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Dificuldades após reprovação. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_054"
+nome_na_fonte = ["Q054 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de interesse em estudar. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_055"
+nome_na_fonte = ["Q055 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de condições adequadas na escola. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_056"
+nome_na_fonte = ["Q056 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Trabalho, falta de tempo para estudar. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_057"
+nome_na_fonte = ["Q057 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Motivos pessoais, casamento / filhos, etc. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_058"
+nome_na_fonte = ["Q058 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de apoio familiar. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_059"
+nome_na_fonte = ["Q059 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Problemas de saúde ou acidente comigo ou familiares. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_060"
+nome_na_fonte = ["Q060 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Discriminação / Preconceitos (sexo, raça, idade, classe etc.). Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_061"
+nome_na_fonte = ["Q061 (época 2012)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Medo de sofrer violência. Códigos: A = Sim; B = Não. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2012_062"
+nome_na_fonte = ["Q062 (época 2012)"]
+tipo = "string"
+descricao = "Quantos anos você tinha quando deixou de frequentar o ensino regular? Códigos: A = Menos de 10 anos; B = Entre 10 e 14 anos; C = Entre 15 e 18 anos; D = Entre 19 e 24 anos; E = Entre 25 e 30 anos; F = Mais de 30 anos; G = Não deixei de frequentar. Edição 2012."
+
+[[coluna]]
+nome = "resposta_questao_2013_001"
+nome_na_fonte = ["Q001 (época 2013)"]
+tipo = "string"
+descricao = "Até quando seu pai estudou? Códigos: A = Não estudou; B = Da 1ª à 4ª série do Ensino Fundamental (antigo primário); C = Da 5ª à 8ª série do Ensino Fundamental (antigo ginásio); D = Ensino Médio (antigo 2º grau) incompleto; E = Ensino Médio (antigo 2º grau); F = Ensino Superior incompleto; G = Ensino Superior; H = Pós-graduação; I = Não sei. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_002"
+nome_na_fonte = ["Q002 (época 2013)"]
+tipo = "string"
+descricao = "Até quando sua mãe estudou? Códigos: A = Não estudou; B = Da 1ª à 4ª série do Ensino Fundamental (antigo primário); C = Da 5ª à 8ª série do Ensino Fundamental (antigo ginásio); D = Ensino Médio (antigo 2º grau) incompleto; E = Ensino Médio (antigo 2º grau); F = Ensino Superior incompleto; G = Ensino Superior; H = Pós-graduação; I = Não sei. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_003"
+nome_na_fonte = ["Q003 (época 2013)"]
+tipo = "string"
+descricao = "Qual é a renda mensal de sua família? (Some a sua renda com a dos seus familiares). Códigos: A = Nenhuma renda; B = Até um salário mínimo (até R$ 678,00) (2013) / Até um salário mínimo (até R$ 724,00) (2014); C = Mais de um até 1,5 (até R$ 1.017,00) (2013) / Mais de um até 1,5 (de R$724,01 a R$ 1.086,00) (2014); D = Mais de 1,5 e até 2 (de R$ 1.017,01 até R$ 1.356,00) (2013) / Mais de 1,5 e até 2 (de R$ 1.086,01 até R$ 1.448,00) (2014); E = Mais de 2 e até 2,5 (de R$ 1.356,01 até R$ 1.695,00) (2013) / Mais de 2 e até 2,5 (de R$ 1.448,01 até R$ 1.810,00) (2014); F = Mais de 2,5 e até 3 (de R$ 1.695,01 até R$ 2.034,00) (2013) / Mais de 2,5 e até 3 (de R$ 1.810,01 até R$ 2.172,00) (2014); G = Mais de 3 e até 4 (de R$ 2.034,01 até R$ 2.712,00) (2013) / Mais de 3 e até 4 (de R$ 2.172,01 até R$ 2.896,00) (2014); H = Mais de 4 e até 5 (de R$ 2.712,01 até R$ 3.390,00) (2013) / Mais de 4 e até 5 (de R$ 2.896,01 até R$ 3.620,00) (2014); I = Mais de 5 e até 6 (de R$ 3.390,01 até R$ 4.068,00) (2013) / Mais de 5 e até 6 (de R$ 3.620,01 até R$ 4.344,00) (2014); J = Mais de 6 e até 7 (de R$ 4.068,01 até R$ 4.746,00) (2013) / Mais de 6 e até 7 (de R$ 4.344,01 até R$ 5.068,00) (2014); K = Mais de 7 e até 8 (de R$ 4.746,01 até R$ 5.424,00) (2013) / Mais de 7 e até 8 (de R$ 5.068,01 até R$ 5.792,00) (2014); L = Mais de 8 e até 9 (de R$ 5.424,01 até R$ 6.102,00) (2013) / Mais de 8 e até 9 (de R$ 5.792,01 até R$ 6.516,00) (2014); M = Mais de 9 e até 10 (de R$ 6.102,01 até R$ 6.780,00) (2013) / Mais de 9 e até 10 (de R$ 6.516,01 até R$ 7.240,00) (2014); N = Mais de 10 e até 12 (de R$ 6.780,01 até R$ 8.136,00) (2013) / Mais de 10 e até 12 (de R$ 7.240,01 até R$ 8.688,00) (2014); O = Mais de 12 e até 15 (de R$ 8.136,01 até R$ 10.170,00) (2013) / Mais de 12 e até 15 (de R$ 8.688,01 até R$ 10.860,00) (2014); P = Mais de 15 e até 20 (de R$ 10.170,01 até R$ 13.560,00) (2013) / Mais de 15 e até 20 (de R$ 10.860,01 até R$ 14.480,00) (2014); Q = Acima 20 salários mínimos (mais de R$ 13.560,01) (2013) / Acima 20 salários mínimos (mais de R$ 14.480,01) (2014). Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_004"
+nome_na_fonte = ["Q004 (época 2013)"]
+tipo = "string"
+descricao = "Quantas pessoas moram em sua casa (incluindo você)? Códigos: 1 = 1; 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20 ou mais. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_005"
+nome_na_fonte = ["Q005 (época 2013)"]
+tipo = "string"
+descricao = "A residência de sua família é. Códigos: A = Própria e quitada; B = Própria e em pagamento (financiada); C = Alugada; D = Cedida; E = Outra situação (loteamento não regularizado, ocupação etc.). Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_006"
+nome_na_fonte = ["Q006 (época 2013)"]
+tipo = "string"
+descricao = "A residência de sua família está localizada em. Códigos: A = Zona rural; B = Zona urbana; C = Comunidade indígena; D = Comunidade quilombola. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_007"
+nome_na_fonte = ["Q007 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? TV em cores. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_008"
+nome_na_fonte = ["Q008 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Videocassete e/ou DVD. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_009"
+nome_na_fonte = ["Q009 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Rádio. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_010"
+nome_na_fonte = ["Q010 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Microcomputador. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_011"
+nome_na_fonte = ["Q011 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Automóvel. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_012"
+nome_na_fonte = ["Q012 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Máquina de lavar roupa. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_013"
+nome_na_fonte = ["Q013 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Geladeira. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_014"
+nome_na_fonte = ["Q014 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Freezer (aparelho independente ou parte da geladeira duplex). Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_015"
+nome_na_fonte = ["Q015 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Telefone fixo. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_016"
+nome_na_fonte = ["Q016 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Telefone celular. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_017"
+nome_na_fonte = ["Q017 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Acesso à Internet. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_018"
+nome_na_fonte = ["Q018 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? TV por assinatura. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_019"
+nome_na_fonte = ["Q019 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Aspirador de pó. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_020"
+nome_na_fonte = ["Q020 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Empregada mensalista. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_021"
+nome_na_fonte = ["Q021 (época 2013)"]
+tipo = "string"
+descricao = "Você tem em sua casa? Banheiro. Códigos: A = 1; B = 2; C = 3 ou mais; D = Não tenho. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_022"
+nome_na_fonte = ["Q022 (época 2013)"]
+tipo = "string"
+descricao = "Você exerce ou já exerceu atividade remunerada? Códigos: A = Sim, estou trabalhando; B = Sim, já trabalhei, mas não estou trabalhando; C = Não, nunca trabalhei. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_023"
+nome_na_fonte = ["Q023 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Testar meus conhecimentos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_024"
+nome_na_fonte = ["Q024 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Aumentar a possibilidade de conseguir um emprego. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_025"
+nome_na_fonte = ["Q025 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Progredir no meu emprego atual. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_026"
+nome_na_fonte = ["Q026 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior Pública. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_027"
+nome_na_fonte = ["Q027 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior Privada. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_028"
+nome_na_fonte = ["Q028 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Conseguir uma bolsa de estudos (ProUni, outras). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_029"
+nome_na_fonte = ["Q029 (época 2013)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Participar do Programa de Financiamento Estudantil - FIES. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_030"
+nome_na_fonte = ["Q030 (época 2013)"]
+tipo = "string"
+descricao = "Quantos anos você levou para concluir o Ensino Fundamental? Códigos: A = Menos de 8 anos; B = 8 anos; C = 9 anos; D = 10 anos; E = 11 anos; F = Mais de 11 anos; G = Não concluí; H = Não cursei. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_031"
+nome_na_fonte = ["Q031 (época 2013)"]
+tipo = "string"
+descricao = "Você deixou de estudar durante o Ensino Fundamental? Códigos: A = Não; B = Sim, por um ano; C = Sim, por dois anos; D = Sim, por três anos; E = Sim, por quatro anos ou mais. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_032"
+nome_na_fonte = ["Q032 (época 2013)"]
+tipo = "string"
+descricao = "Em que tipo de escola você cursou o Ensino Fundamental? Códigos: A = Somente em escola pública; B = Maior parte em escola pública; C = Somente em escola particular; D = Maior parte em escola particular; E = Somente em escola indígena; F = Maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = Maior parte em escola situada em comunidade quilombola. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_033"
+nome_na_fonte = ["Q033 (época 2013)"]
+tipo = "string"
+descricao = "Quantos anos você levou para concluir o Ensino Médio? Códigos: A = Menos de 3 anos; B = 3 anos; C = 4 anos; D = 5 anos; E = 6 anos ou mais; F = Não concluí; G = Não cursei. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_034"
+nome_na_fonte = ["Q034 (época 2013)"]
+tipo = "string"
+descricao = "Você deixou de estudar durante o Ensino Médio? Códigos: A = Não; B = Sim, por um ano; C = Sim, por dois anos; D = Sim, por três anos; E = Sim, por quatro anos ou mais. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_035"
+nome_na_fonte = ["Q035 (época 2013)"]
+tipo = "string"
+descricao = "Em que tipo de escola você cursou o Ensino Médio? Códigos: A = Somente em escola pública; B = Maior parte em escola pública; C = Somente em escola particular; D = Maior parte em escola particular; E = Somente em escola indígena; F = Maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = Maior parte em escola situada em comunidade quilombola. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_036"
+nome_na_fonte = ["Q036 (época 2013)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Pró-Uni (Programa Universidade para Todos). Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_037"
+nome_na_fonte = ["Q037 (época 2013)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Bolsa de estudos da própria Instituição de Ensino Superior. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_038"
+nome_na_fonte = ["Q038 (época 2013)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Bolsa de estudos da empresa onde trabalho. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_039"
+nome_na_fonte = ["Q039 (época 2013)"]
+tipo = "string"
+descricao = "Caso você ingresse no Ensino Superior privado pretende recorrer aos auxílios abaixo para custeio das mensalidades? Auxílio do Programa de Financiamento Estudantil - FIES. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_040"
+nome_na_fonte = ["Q040 (época 2013)"]
+tipo = "string"
+descricao = "Com que idade você começou a exercer uma atividade remunerada? Códigos: 13 = Menos de 14; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20; 21 = 21; 22 = 22; 23 = 23; 24 = 24; 25 = 25 ou mais. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_041"
+nome_na_fonte = ["Q041 (época 2013)"]
+tipo = "string"
+descricao = "Quantas horas semanais você trabalha ou trabalhou aproximadamente? Códigos: A = Até 10 horas semanais; B = De 11 a 20 horas semanais; C = De 21 a 30 horas semanais; D = De 31 a 40 horas semanais; E = Mais de 40 horas semanais. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_042"
+nome_na_fonte = ["Q042 (época 2013)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Ajudar meus pais nas despesas com a residência. Códigos: 0, 1, 2, 3, 4, 5 = Considere 0 “nenhuma importância” e 5 “máxima importância”. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_043"
+nome_na_fonte = ["Q043 (época 2013)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Sustentar minha família (esposo/a, filhos/as etc.). Códigos: 0, 1, 2, 3, 4, 5 = Considere 0 “nenhuma importância” e 5 “máxima importância”. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_044"
+nome_na_fonte = ["Q044 (época 2013)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Ser independente/ganhar meu próprio dinheiro. Códigos: 0, 1, 2, 3, 4, 5 = Considere 0 “nenhuma importância” e 5 “máxima importância”. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_045"
+nome_na_fonte = ["Q045 (época 2013)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Adquirir experiência. Códigos: 0, 1, 2, 3, 4, 5 = Considere 0 “nenhuma importância” e 5 “máxima importância”. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_046"
+nome_na_fonte = ["Q046 (época 2013)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Custear/pagar meus estudos. Códigos: 0, 1, 2, 3, 4, 5 = Considere 0 “nenhuma importância” e 5 “máxima importância”. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_047"
+nome_na_fonte = ["Q047 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Curso profissionalizante. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_048"
+nome_na_fonte = ["Q048 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Curso preparatório para vestibular. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_049"
+nome_na_fonte = ["Q049 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Curso superior. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_050"
+nome_na_fonte = ["Q050 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Curso de língua estrangeira. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_051"
+nome_na_fonte = ["Q051 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Curso de computação ou informática. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_052"
+nome_na_fonte = ["Q052 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Curso preparatório para concursos públicos. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_053"
+nome_na_fonte = ["Q053 (época 2013)"]
+tipo = "string"
+descricao = "Indique os cursos que você frequenta ou frequentou: Outro curso. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_054"
+nome_na_fonte = ["Q054 (época 2013)"]
+tipo = "string"
+descricao = "Você cursa ou já cursou a Educação de Jovens e Adultos – EJA? Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_055"
+nome_na_fonte = ["Q055 (época 2013)"]
+tipo = "string"
+descricao = "Como é ou era o principal curso de EJA que você frequenta ou frequentou? Códigos: A = Curso presencial em escola pública; B = Curso presencial em escola privada; C = Curso presencial na empresa em que trabalhei, instituição filantrópica ou religiosa; D = Curso a distância (via rádio, televisão, internet, correio, com apostilas); E = Curso semi-presencial em escola pública; F = Curso semi-presencial em escola privada. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_056"
+nome_na_fonte = ["Q056 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Trabalhava, não tinha tempo de estudar. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_057"
+nome_na_fonte = ["Q057 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Estudava no curso da empresa e foi interrompido. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_058"
+nome_na_fonte = ["Q058 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Ocorreram problemas de saúde ou acidentes comigo ou familiares. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_059"
+nome_na_fonte = ["Q059 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Mudei de bairro, cidade ou município. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_060"
+nome_na_fonte = ["Q060 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Por motivos pessoais, casamento, filhos etc. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_061"
+nome_na_fonte = ["Q061 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Faltava-me interesse, desisti. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_062"
+nome_na_fonte = ["Q062 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Senti-me discriminado(a). Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_063"
+nome_na_fonte = ["Q063 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar a EJA (Se você não deixou de cursar a EJA, vá para a questão...): Temi/Sofri violência. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_064"
+nome_na_fonte = ["Q064 (época 2013)"]
+tipo = "string"
+descricao = "Você já frequentou o ensino regular? Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_065"
+nome_na_fonte = ["Q065 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de vaga em escola pública. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_066"
+nome_na_fonte = ["Q066 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Ausência de escola perto de casa. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_067"
+nome_na_fonte = ["Q067 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Dificuldades após reprovação. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_068"
+nome_na_fonte = ["Q068 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de interesse em estudar. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_069"
+nome_na_fonte = ["Q069 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de condições adequadas na escola. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_070"
+nome_na_fonte = ["Q070 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Trabalho, falta de tempo para estudar. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_071"
+nome_na_fonte = ["Q071 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Motivos pessoais, casamento/filhos etc. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_072"
+nome_na_fonte = ["Q072 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Falta de apoio familiar. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_073"
+nome_na_fonte = ["Q073 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Problemas de saúde ou acidente comigo ou familiares. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_074"
+nome_na_fonte = ["Q074 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Discriminação/Preconceitos (sexo, raça, idade, classe etc.). Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_075"
+nome_na_fonte = ["Q075 (época 2013)"]
+tipo = "string"
+descricao = "Indique o que levou você a deixar de cursar o ensino regular: Medo de sofrer violência. Códigos: A = Sim; B = Não. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2013_076"
+nome_na_fonte = ["Q076 (época 2013)"]
+tipo = "string"
+descricao = "Quantos anos você tinha quando deixou de frequentar o ensino regular? Códigos: A = Menos de 10 anos; B = Entre 10 e 14 anos; C = Entre 15 e 18 anos; D = Entre 19 e 24 anos; E = Entre 25 e 30 anos; F = Mais de 30 anos; G = Não deixei de frequentar. Edições 2013 e 2014."
+
+[[coluna]]
+nome = "resposta_questao_2015_001"
+nome_na_fonte = ["Q001 (época 2015)"]
+tipo = "string"
+descricao = "Até que série seu pai, ou o homem responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; D = Completou a 8ª série/9º ano do Ensino Fundamental, mas não completou o Ensino Médio; E = Completou o Ensino Médio, mas não completou a Faculdade; F = Completou a Faculdade, mas não completou a Pós-graduação; G = Completou a Pós-graduação; H = Não sei. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_002"
+nome_na_fonte = ["Q002 (época 2015)"]
+tipo = "string"
+descricao = "Até que série sua mãe, ou a mulher responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; D = Completou a 8ª série/9º ano do Ensino Fundamental, mas não completou o Ensino Médio; E = Completou o Ensino Médio, mas não completou a Faculdade; F = Completou a Faculdade, mas não completou a Pós-graduação; G = Completou a Pós-graduação; H = Não sei. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_003"
+nome_na_fonte = ["Q003 (época 2015)"]
+tipo = "string"
+descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação do seu pai ou do homem responsável por você. (Se ele não estiver trabalhando, escolha uma ocupação pensando no último trabalho dele). Códigos: A = Grupo 1: Lavrador, agricultor sem empregados, bóia fria, criador de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultor, pescador, lenhador, seringueiro, extrativista; B = Grupo 2: Diarista, empregado doméstico, cuidador de idosos, babá, cozinheiro (em casas particulares), motorista particular, jardineiro, faxineiro de empresas e prédios, vigilante, porteiro, carteiro, office-boy, vendedor, caixa, atendente de loja, auxiliar administrativo, recepcionista, servente de pedreiro, repositor de mercadoria; C = Grupo 3: Padeiro, cozinheiro industrial ou em restaurantes, sapateiro, costureiro, joalheiro, torneiro mecânico, operador de máquinas, soldador, operário de fábrica, trabalhador da mineração, pedreiro, pintor, eletricista, encanador, motorista, caminhoneiro, taxista; D = Grupo 4: Professor (de ensino fundamental ou médio, idioma, música, artes etc.), técnico (de enfermagem, contabilidade, eletrônica etc.), policial, militar de baixa patente (soldado, cabo, sargento), corretor de imóveis, supervisor, gerente, mestre de obras, pastor, microempresário (proprietário de empresa com menos de 10 empregados), pequeno comerciante, pequeno proprietário de terras, trabalhador autônomo ou por conta própria; E = Grupo 5: Médico, engenheiro, dentista, psicólogo, economista, advogado, juiz, promotor, defensor, delegado, tenente, capitão, coronel, professor universitário, diretor em empresas públicas ou privadas, político, proprietário de empresas com mais de 10 empregados; F = Não sei. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_004"
+nome_na_fonte = ["Q004 (época 2015)"]
+tipo = "string"
+descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação da sua mãe ou da mulher responsável por você. (Se ela não estiver trabalhando, escolha uma ocupação pensando no último trabalho dela). Códigos: A = Grupo 1: Lavradora, agricultora sem empregados, bóia fria, criadora de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultora, pescadora, lenhadora, seringueira, extrativista; B = Grupo 2: Diarista, empregada doméstica, cuidadora de idosos, babá, cozinheira (em casas particulares), motorista particular, jardineira, faxineira de empresas e prédios, vigilante, porteira, carteira, office-boy, vendedora, caixa, atendente de loja, auxiliar administrativa, recepcionista, servente de pedreiro, repositora de mercadoria; C = Grupo 3: Padeira, cozinheira industrial ou em restaurantes, sapateira, costureira, joalheira, torneira mecânica, operadora de máquinas, soldadora, operária de fábrica, trabalhadora da mineração, pedreira, pintora, eletricista, encanadora, motorista, caminhoneira, taxista; D = Grupo 4: Professora (de ensino fundamental ou médio, idioma, música, artes etc.), técnica (de enfermagem, contabilidade, eletrônica etc.), policial, militar de baixa patente (soldado, cabo, sargento), corretora de imóveis, supervisora, gerente, mestre de obras, pastora, microempresária (proprietária de empresa com menos de 10 empregados), pequena comerciante, pequena proprietária de terras, trabalhadora autônoma ou por conta própria; E = Grupo 5: Médica, engenheira, dentista, psicóloga, economista, advogada, juíza, promotora, defensora, delegada, tenente, capitã, coronel, professora universitária, diretora em empresas públicas ou privadas, política, proprietária de empresas com mais de 10 empregados; F = Não sei. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_005"
+nome_na_fonte = ["Q005 (época 2015)"]
+tipo = "string"
+descricao = "Incluindo você, quantas pessoas moram atualmente em sua residência? Códigos: 1 = 1 (2015) / 1, pois moro sozinho(a) (2016); 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_006"
+nome_na_fonte = ["Q006 (época 2015)"]
+tipo = "string"
+descricao = "Qual é a renda mensal de sua família? (Some a sua renda com a dos seus familiares.). Códigos: A = Nenhuma renda; B = Até R$ 788,00 (2015) / Até R$ 880,00 (2016); C = De R$ 788,01 até R$ 1.182,00 (2015) / De R$ 880,01 até R$ 1.320,00 (2016); D = De R$ 1.182,01 até R$ 1.572,00 (2015) / De R$ 1.320,01 até R$ 1.760,00 (2016); E = De R$ 1.572,01 até R$ 1.970,00 (2015) / De R$ 1.760,01 até R$ 2.200,00 (2016); F = De R$ 1.970,01 até R$ 2.364,00 (2015) / De R$ 2.200,01 até R$ 2.640,00 (2016); G = De R$ 2.364,01 até R$ 3.152,00 (2015) / De R$ 2.640,01 até R$ 3.520,00 (2016); H = De R$ 3.152,01 até R$ 3.940,00 (2015) / De R$ 3.520,01 até R$ 4.400,00 (2016); I = De R$ 3.940,01 até R$ 4.728,00 (2015) / De R$ 4.400,01 até R$ 5.280,00 (2016); J = De R$ 4.728,01 até R$ 5.516,00 (2015) / De R$ 5.280,01 até R$ 6.160,00 (2016); K = De R$ 5.516,01 até R$ 6.304,00 (2015) / De R$ 6.160,01 até R$ 7.040,00 (2016); L = De R$ 6.304,01 até R$ 7.092,00 (2015) / De R$ 7.040,01 até R$ 7.920,00 (2016); M = De R$ 7.092,01 até R$ 7.880,00 (2015) / De R$ 7.920,01 até R$ 8.800,00 (2016); N = De R$ 7.880,01 até R$ 9.456,00 (2015) / De R$ 8.800,01 até R$ 10.560,00 (2016); O = De R$ 9.456,01 até R$ 11.820,00 (2015) / De R$ 10.560,01 até R$ 13.200,00 (2016); P = De R$ 11.820,01 até R$ 15.760,00 (2015) / De R$ 13.200,01 até R$ 17.600,00 (2016); Q = Mais de 15.760,00 (2015) / Mais de R$ 17.600,00 (2016). Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_007"
+nome_na_fonte = ["Q007 (época 2015)"]
+tipo = "string"
+descricao = "Em sua residência trabalha empregado(a) doméstico(a)? Códigos: A = Não; B = Sim, um ou dois dias por semana; C = Sim, três ou quatro dias por semana; D = Sim, pelo menos cinco dias por semana. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_008"
+nome_na_fonte = ["Q008 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem banheiro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_009"
+nome_na_fonte = ["Q009 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem quartos para dormir? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_010"
+nome_na_fonte = ["Q010 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem carro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_011"
+nome_na_fonte = ["Q011 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem motocicleta? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_012"
+nome_na_fonte = ["Q012 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem geladeira? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_013"
+nome_na_fonte = ["Q013 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem freezer (independente ou segunda porta da geladeira)? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_014"
+nome_na_fonte = ["Q014 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem máquina de lavar roupa? (o tanquinho NÃO deve ser considerado). Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_015"
+nome_na_fonte = ["Q015 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem máquina de secar roupa (independente ou em conjunto com a máquina de lavar roupa)? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_016"
+nome_na_fonte = ["Q016 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem forno micro-ondas? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_017"
+nome_na_fonte = ["Q017 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem máquina de lavar louça? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_018"
+nome_na_fonte = ["Q018 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem aspirador de pó? Códigos: A = Não; B = Sim. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_019"
+nome_na_fonte = ["Q019 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem televisão em cores? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_020"
+nome_na_fonte = ["Q020 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem aparelho de DVD? Códigos: A = Não; B = Sim. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_021"
+nome_na_fonte = ["Q021 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem TV por assinatura? Códigos: A = Não; B = Sim. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_022"
+nome_na_fonte = ["Q022 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem telefone celular? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_023"
+nome_na_fonte = ["Q023 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem telefone fixo? Códigos: A = Não; B = Sim. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_024"
+nome_na_fonte = ["Q024 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem computador? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_025"
+nome_na_fonte = ["Q025 (época 2015)"]
+tipo = "string"
+descricao = "Na sua residência tem acesso à Internet? Códigos: A = Não; B = Sim. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_026"
+nome_na_fonte = ["Q026 (época 2015)"]
+tipo = "string"
+descricao = "Você exerce ou já exerceu atividade remunerada? Códigos: A = Não, nunca trabalhei; B = Sim, já trabalhei, mas não estou trabalhando; C = Sim, estou trabalhando. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_027"
+nome_na_fonte = ["Q027 (época 2015)"]
+tipo = "string"
+descricao = "Atenção: o sentido dos códigos B, C, D, E, F, G, H, I, J, K, L difere entre as edições (2015 e 2016); leia o de cada edição. Com que idade você começou a exercer uma atividade remunerada? Códigos: A = Menos de 14 anos; B = 15 anos (2015) / 14 anos (2016); C = 16 anos (2015) / 15 anos (2016); D = 17 anos (2015) / 16 anos (2016); E = 18 anos (2015) / 17 anos (2016); F = 19 anos (2015) / 18 anos (2016); G = 20 anos (2015) / 19 anos (2016); H = 21 anos (2015) / 20 anos (2016); I = 22 anos (2015) / 21 anos (2016); J = 23 anos (2015) / 22 anos (2016); K = 24 anos (2015) / 23 anos (2016); L = 25 anos ou mais (2015) / 24 anos (2016); M = 25 anos ou mais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_028"
+nome_na_fonte = ["Q028 (época 2015)"]
+tipo = "string"
+descricao = "Quantas horas semanais você trabalha ou trabalhava aproximadamente? (Considere a atividade remunerada mais recente.). Códigos: A = Até 10 horas semanais; B = De 11 a 20 horas semanais; C = De 21 a 30 horas semanais; D = De 31 a 40 horas semanais; E = Mais de 40 horas semanais. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_029"
+nome_na_fonte = ["Q029 (época 2015)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Ajudar meus pais nas despesas com a casa. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_030"
+nome_na_fonte = ["Q030 (época 2015)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Sustentar minha família (esposo/a, filhos/as etc.). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_031"
+nome_na_fonte = ["Q031 (época 2015)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Ser independente/ganhar meu próprio dinheiro. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_032"
+nome_na_fonte = ["Q032 (época 2015)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Adquirir experiência. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_033"
+nome_na_fonte = ["Q033 (época 2015)"]
+tipo = "string"
+descricao = "Indique a importância de cada um dos motivos abaixo na sua decisão de trabalhar: Custear/pagar meus estudos. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_034"
+nome_na_fonte = ["Q034 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Testar meus conhecimentos, para aumentar as minhas chances de ingressar na Educação Superior. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_035"
+nome_na_fonte = ["Q035 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior pública. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_036"
+nome_na_fonte = ["Q036 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Ingressar na Educação Superior privada. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_037"
+nome_na_fonte = ["Q037 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Conseguir uma bolsa de estudos (ProUni, outras). Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_038"
+nome_na_fonte = ["Q038 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Participar do Programa de Financiamento Estudantil - FIES. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_039"
+nome_na_fonte = ["Q039 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Participar do Programa Ciências Sem Fronteiras. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_040"
+nome_na_fonte = ["Q040 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Aumentar a possibilidade de conseguir um emprego. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_041"
+nome_na_fonte = ["Q041 (época 2015)"]
+tipo = "string"
+descricao = "Indique os motivos que levaram você a participar do ENEM: Progredir no meu emprego atual. Códigos: 0, 1, 2, 3, 4, 5 = 0 indica o fator menos relevante e 5 o fator mais relevante. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_042"
+nome_na_fonte = ["Q042 (época 2015)"]
+tipo = "string"
+descricao = "Em que tipo de escola você frequentou o Ensino Fundamental? Códigos: A = Somente em escola pública; B = A maior parte em escola pública; C = Somente em escola particular; D = A maior parte em escola particular; E = Somente em escola indígena; F = A maior parte em escola indígena; G = Somente em escola situada em comunidade quilombola; H = A maior parte em escola situada em comunidade quilombola. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_043"
+nome_na_fonte = ["Q043 (época 2015)"]
+tipo = "string"
+descricao = "Marque entre as opções abaixo aquela que melhor descreve a modalidade de Ensino Fundamental que você frequentou. Códigos: A = Cursei o Ensino Fundamental somente na modalidade regular; B = Cursei o Ensino Fundamental parte na modalidade regular e parte na modalidade EJA (Educação de Jovens e Adultos); C = Cursei o Ensino Fundamental somente na modalidade EJA (Educação de Jovens e Adultos); D = Outras modalidades. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_044"
+nome_na_fonte = ["Q044 (época 2015)"]
+tipo = "string"
+descricao = "Em que turno você frequentou o Ensino Fundamental? Códigos: A = Somente no diurno; B = Parte no diurno e parte no noturno; C = Somente no noturno. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_045"
+nome_na_fonte = ["Q045 (época 2015)"]
+tipo = "string"
+descricao = "Durante o Ensino Fundamental, você abandonou os estudos por algum tempo e/ou foi reprovado? Códigos: A = Não abandonei, nem fui reprovado; B = Não abandonei, mas fui reprovado; C = Abandonei, mas não fui reprovado; D = Abandonei e fui reprovado. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_046"
+nome_na_fonte = ["Q046 (época 2015)"]
+tipo = "string"
+descricao = "Você já concluiu ou está concluindo o Ensino Médio? Códigos: A = Já concluí o Ensino Médio; B = Estou cursando e concluirei o Ensino Médio em 2015 (2015) / Estou cursando e concluirei o Ensino Médio em 2016 (2016); C = Estou cursando e concluirei o Ensino Médio após 2015 (2015) / Estou cursando e concluirei o Ensino Médio após 2016 (2016); D = Não concluí e não estou cursando o Ensino Médio. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_047"
+nome_na_fonte = ["Q047 (época 2015)"]
+tipo = "string"
+descricao = "Em que tipo de escola você frequentou o Ensino Médio? Códigos: A = Somente em escola pública; B = Parte em escola pública e parte em escola privada sem bolsa de estudo integral; C = Parte em escola pública e parte em escola privada com bolsa de estudo integral; D = Somente em escola privada sem bolsa de estudo integral; E = Somente em escola privada com bolsa de estudo integral. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_048"
+nome_na_fonte = ["Q048 (época 2015)"]
+tipo = "string"
+descricao = "Marque entre as opções abaixo aquela que melhor descreve a modalidade de Ensino Médio que você frequentou. Códigos: A = Cursei o Ensino Médio somente na modalidade regular; B = Cursei o Ensino Médio parte na modalidade regular e parte na modalidade EJA (Educação de Jovens e Adultos); C = Cursei o Ensino Médio somente na modalidade EJA (Educação de Jovens e Adultos); D = Outras modalidades. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_049"
+nome_na_fonte = ["Q049 (época 2015)"]
+tipo = "string"
+descricao = "Em que turno você frequentou o Ensino Médio? Códigos: A = Somente no diurno; B = Parte no diurno e parte no noturno; C = Somente no noturno. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2015_050"
+nome_na_fonte = ["Q050 (época 2015)"]
+tipo = "string"
+descricao = "Durante o Ensino Médio, você abandonou os estudos por algum tempo e/ou foi reprovado? Códigos: A = Não abandonei, nem fui reprovado; B = Não abandonei, mas fui reprovado; C = Abandonei, mas não fui reprovado; D = Abandonei e fui reprovado. Edições 2015 e 2016."
+
+[[coluna]]
+nome = "resposta_questao_2017_001"
+nome_na_fonte = ["Q001 (época 2017)"]
+tipo = "string"
+descricao = "Até que série seu pai, ou o homem responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; D = Completou a 8ª série/9º ano do Ensino Fundamental, mas não completou o Ensino Médio; E = Completou o Ensino Médio, mas não completou a Faculdade; F = Completou a Faculdade, mas não completou a Pós-graduação; G = Completou a Pós-graduação; H = Não sei. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_002"
+nome_na_fonte = ["Q002 (época 2017)"]
+tipo = "string"
+descricao = "Até que série sua mãe, ou a mulher responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; D = Completou a 8ª série/9º ano do Ensino Fundamental, mas não completou o Ensino Médio; E = Completou o Ensino Médio, mas não completou a Faculdade; F = Completou a Faculdade, mas não completou a Pós-graduação; G = Completou a Pós-graduação; H = Não sei. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_003"
+nome_na_fonte = ["Q003 (época 2017)"]
+tipo = "string"
+descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação do seu pai ou do homem responsável por você. (Se ele não estiver trabalhando, escolha uma ocupação pensando no último trabalho dele). Códigos: A = Grupo 1: Lavrador, agricultor sem empregados, bóia fria, criador de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultor, pescador, lenhador, seringueiro, extrativista; B = Grupo 2: Diarista, empregado doméstico, cuidador de idosos, babá, cozinheiro (em casas particulares), motorista particular, jardineiro, faxineiro de empresas e prédios, vigilante, porteiro, carteiro, office-boy, vendedor, caixa, atendente de loja, auxiliar administrativo, recepcionista, servente de pedreiro, repositor de mercadoria; C = Grupo 3: Padeiro, cozinheiro industrial ou em restaurantes, sapateiro, costureiro, joalheiro, torneiro mecânico, operador de máquinas, soldador, operário de fábrica, trabalhador da mineração, pedreiro, pintor, eletricista, encanador, motorista, caminhoneiro, taxista; D = Grupo 4: Professor (de ensino fundamental ou médio, idioma, música, artes etc.), técnico (de enfermagem, contabilidade, eletrônica etc.), policial, militar de baixa patente (soldado, cabo, sargento), corretor de imóveis, supervisor, gerente, mestre de obras, pastor, microempresário (proprietário de empresa com menos de 10 empregados), pequeno comerciante, pequeno proprietário de terras, trabalhador autônomo ou por conta própria; E = Grupo 5: Médico, engenheiro, dentista, psicólogo, economista, advogado, juiz, promotor, defensor, delegado, tenente, capitão, coronel, professor universitário, diretor em empresas públicas ou privadas, político, proprietário de empresas com mais de 10 empregados; F = Não sei. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_004"
+nome_na_fonte = ["Q004 (época 2017)"]
+tipo = "string"
+descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação da sua mãe ou da mulher responsável por você. (Se ela não estiver trabalhando, escolha uma ocupação pensando no último trabalho dela). Códigos: A = Grupo 1: Lavradora, agricultora sem empregados, bóia fria, criadora de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultora, pescadora, lenhadora, seringueira, extrativista; B = Grupo 2: Diarista, empregada doméstica, cuidadora de idosos, babá, cozinheira (em casas particulares), motorista particular, jardineira, faxineira de empresas e prédios, vigilante, porteira, carteira, office-boy, vendedora, caixa, atendente de loja, auxiliar administrativa, recepcionista, servente de pedreiro, repositora de mercadoria; C = Grupo 3: Padeira, cozinheira industrial ou em restaurantes, sapateira, costureira, joalheira, torneira mecânica, operadora de máquinas, soldadora, operária de fábrica, trabalhadora da mineração, pedreira, pintora, eletricista, encanadora, motorista, caminhoneira, taxista; D = Grupo 4: Professora (de ensino fundamental ou médio, idioma, música, artes etc.), técnica (de enfermagem, contabilidade, eletrônica etc.), policial, militar de baixa patente (soldado, cabo, sargento), corretora de imóveis, supervisora, gerente, mestre de obras, pastora, microempresária (proprietária de empresa com menos de 10 empregados), pequena comerciante, pequena proprietária de terras, trabalhadora autônoma ou por conta própria; E = Grupo 5: Médica, engenheira, dentista, psicóloga, economista, advogada, juíza, promotora, defensora, delegada, tenente, capitã, coronel, professora universitária, diretora em empresas públicas ou privadas, política, proprietária de empresas com mais de 10 empregados; F = Não sei. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_005"
+nome_na_fonte = ["Q005 (época 2017)"]
+tipo = "string"
+descricao = "Incluindo você, quantas pessoas moram atualmente em sua residência? Códigos: 1 = 1, pois moro sozinho(a); 2 = 2; 3 = 3; 4 = 4; 5 = 5; 6 = 6; 7 = 7; 8 = 8; 9 = 9; 10 = 10; 11 = 11; 12 = 12; 13 = 13; 14 = 14; 15 = 15; 16 = 16; 17 = 17; 18 = 18; 19 = 19; 20 = 20. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_006"
+nome_na_fonte = ["Q006 (época 2017)"]
+tipo = "string"
+descricao = "Qual é a renda mensal de sua família? (Some a sua renda com a dos seus familiares.). Códigos: A = Nenhuma Renda; B = Até R$ 937,00 (2017) / Até R$ 954,00 (2018) / Até R$ 998,00 (2019) / Até R$ 1.045,00 (2020) / Até R$ 1.100,00 (2021) / Até R$ 1.212,00 (2022) / Até R$ 1.320,00 (2023); C = De R$ 937,01 até R$ 1.405,50 (2017) / De R$ 954,01 até R$ 1.431,00 (2018) / De R$ 998,01 até R$ 1.497,00 (2019) / De R$ 1.045,01 até R$ 1.567,50 (2020) / De R$ 1.100,01 até R$ 1.650,00 (2021) / De R$ 1.212,01 até R$ 1.818,00 (2022) / De R$ 1.320,01 até R$ 1.980,00 (2023); D = De R$ 1.405,51 até R$ 1.874,00 (2017) / De R$ 1.431,01 até R$ 1.908,00 (2018) / De R$ 1.497,01 até R$ 1.996,00 (2019) / De R$ 1.567,51 até R$ 2.090,00 (2020) / De R$ 1.650,01 até R$ 2.200,00 (2021) / De R$ 1.818,01 até R$ 2.424,00 (2022) / De R$ 1.980,01 até R$ 2.640,00 (2023); E = De R$ 1.874,01 até R$ 2.342,50 (2017) / De R$ 1.908,01 até R$ 2.385,00 (2018) / De R$ 1.996,01 até R$ 2.495,00 (2019) / De R$ 2.090,01 até R$ 2.612,50 (2020) / De R$ 2.200,01 até R$ 2.750,00 (2021) / De R$ 2.424,01 até R$ 3.030,00 (2022) / De R$ 2.640,01 até R$ 3.300,00 (2023); F = De R$ 2.342,51 até R$ 2.811,00 (2017) / De R$ 2.385,01 até R$ 2.862,00 (2018) / De R$ 2.495,01 até R$ 2.994,00 (2019) / De R$ 2.612,51 até R$ 3.135,00 (2020) / De R$ 2.750,01 até R$ 3.300,00 (2021) / De R$ 3.030,01 até R$ 3.636,00 (2022) / De R$ 3.300,01 até R$ 3.960,00 (2023); G = De R$ 2.811,01 até R$ 3.748,00 (2017) / De R$ 2.862,01 até R$ 3.816,00 (2018) / De R$ 2.994,01 até R$ 3.992,00 (2019) / De R$ 3.135,01 até R$ 4.180,00 (2020) / De R$ 3.300,01 até R$ 4.400,00 (2021) / De R$ 3.636,01 até R$ 4.848,00 (2022) / De R$ 3.960,01 até R$ 5.280,00 (2023); H = De R$ 3.748,01 até R$ 4.685,00 (2017) / De R$ 3.816,01 até R$ 4.770,00 (2018) / De R$ 3.992,01 até R$ 4.990,00 (2019) / De R$ 4.180,01 até R$ 5.225,00 (2020) / De R$ 4.400,01 até R$ 5.500,00 (2021) / De R$ 4.848,01 até R$ 6.060,00 (2022) / De R$ 5.280,01 até R$ 6.600,00 (2023); I = De R$ 4.685,01 até R$ 5.622,00 (2017) / De R$ 4.770,01 até R$ 5.724,00 (2018) / De R$ 4.990,01 até R$ 5.988,00 (2019) / De R$ 5.225,01 até R$ 6.270,00 (2020) / De R$ 5.500,01 até R$ 6.600,00 (2021) / De R$ 6.060,01 até R$ 7.272,00 (2022) / De R$ 6.600,01 até R$ 7.920,00 (2023); J = De R$ 5.622,01 até R$ 6.559,00 (2017) / De R$ 5.724,01 até R$ 6.678,00 (2018) / De R$ 5.988,01 até R$ 6.986,00 (2019) / De R$ 6.270,01 até R$ 7.315,00 (2020) / De R$ 6.600,01 até R$ 7.700,00 (2021) / De R$ 7.272,01 até R$ 8.484,00 (2022) / De R$ 7.920,01 até R$ 9240,00 (2023); K = De R$ 6.559,01 até R$ 7.496,00 (2017) / De R$ 6.678,01 até R$ 7.632,00 (2018) / De R$ 6.986,01 até R$ 7.984,00 (2019) / De R$ 7.315,01 até R$ 8.360,00 (2020) / De R$ 7.700,01 até R$ 8.800,00 (2021) / De R$ 8.484,01 até R$ 9.696,00 (2022) / De R$ 9.240,01 até R$ 10.560,00 (2023); L = De R$ 7.496,01 até R$ 8.433,00 (2017) / De R$ 7.632,01 até R$ 8.586,00 (2018) / De R$ 7.984,01 até R$ 8.982,00 (2019) / De R$ 8.360,01 até R$ 9.405,00 (2020) / De R$ 8.800,01 até R$ 9.900,00 (2021) / De R$ 9.696,01 até R$ 10.908,00 (2022) / De R$ 10.560,01 até R$ 11.880,00 (2023); M = De R$ 8.433,01 até R$ 9.370,00 (2017) / De R$ 8.586,01 até R$ 9.540,00 (2018) / De R$ 8.982,01 até R$ 9.980,00 (2019) / De R$ 9.405,01 até R$ 10.450,00 (2020) / De R$ 9.900,01 até R$ 11.000,00 (2021) / De R$ 10.908,01 até R$ 12.120,00 (2022) / De R$ 11.880,01 até R$ 13.200,00 (2023); N = De R$ 9.370,01 até R$ 11.244,00 (2017) / De R$ 9.540,01 até R$ 11.448,00 (2018) / De R$ 9.980,01 até R$ 11.976,00 (2019) / De R$ 10.450,01 até R$ 12.540,00 (2020) / De R$ 11.000,01 até R$ 13.200,00 (2021) / De R$ 12.120,01 até R$ 14.544,00 (2022) / De R$ 13.200,01 até R$ 15.840,00 (2023); O = De R$ 11.244,01 até R$ 14.055,00 (2017) / De R$ 11.448,01 até R$ 14.310,00 (2018) / De R$ 11.976,01 até R$ 14.970,00 (2019) / De R$ 12.540,01 até R$ 15.675,00 (2020) / De R$ 13.200,01 até R$ 16.500,00 (2021) / De R$ 14.544,01 até R$ 18.180,00 (2022) / De R$ 15.840,01 até R$19.800,00 (2023); P = De R$ 14.055,01 até R$ 18.740,00 (2017) / De R$ 14.310,01 até R$ 19.080,00 (2018) / De R$ 14.970,01 até R$ 19.960,00 (2019) / De R$ 15.675,01 até R$ 20.900,00 (2020) / De R$ 16.500,01 até R$ 22.000,00 (2021) / De R$ 18.180,01 até R$ 24.240,00 (2022) / De R$ 19.800,01 até R$ 26.400,00 (2023); Q = Mais de R$ 18.740,00 (2017) / Mais de R$ 19.080,00 (2018) / Mais de R$ 19.960,00 (2019) / Acima de R$ 20.900,00 (2020) / Acima de R$ 22.000,00 (2021) / Acima de R$ 24.240,00 (2022) / Acima de R$ 26.400,00 (2023). Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_007"
+nome_na_fonte = ["Q007 (época 2017)"]
+tipo = "string"
+descricao = "Em sua residência trabalha empregado(a) doméstico(a)? Códigos: A = Não; B = Sim, um ou dois dias por semana; C = Sim, três ou quatro dias por semana; D = Sim, pelo menos cinco dias por semana. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_008"
+nome_na_fonte = ["Q008 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem banheiro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_009"
+nome_na_fonte = ["Q009 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem quartos para dormir? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_010"
+nome_na_fonte = ["Q010 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem carro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_011"
+nome_na_fonte = ["Q011 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem motocicleta? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_012"
+nome_na_fonte = ["Q012 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem geladeira? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_013"
+nome_na_fonte = ["Q013 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem freezer (independente ou segunda porta da geladeira)? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_014"
+nome_na_fonte = ["Q014 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem máquina de lavar roupa? (o tanquinho NÃO deve ser considerado). Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_015"
+nome_na_fonte = ["Q015 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem máquina de secar roupa (independente ou em conjunto com a máquina de lavar roupa)? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_016"
+nome_na_fonte = ["Q016 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem forno micro-ondas? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_017"
+nome_na_fonte = ["Q017 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem máquina de lavar louça? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_018"
+nome_na_fonte = ["Q018 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem aspirador de pó? Códigos: A = Não; B = Sim. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_019"
+nome_na_fonte = ["Q019 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem televisão em cores? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_020"
+nome_na_fonte = ["Q020 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem aparelho de DVD? Códigos: A = Não; B = Sim. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_021"
+nome_na_fonte = ["Q021 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem TV por assinatura? Códigos: A = Não; B = Sim. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_022"
+nome_na_fonte = ["Q022 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem telefone celular? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_023"
+nome_na_fonte = ["Q023 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem telefone fixo? Códigos: A = Não; B = Sim. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_024"
+nome_na_fonte = ["Q024 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem computador? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_025"
+nome_na_fonte = ["Q025 (época 2017)"]
+tipo = "string"
+descricao = "Na sua residência tem acesso à Internet? Códigos: A = Não; B = Sim. Edições 2017 a 2023."
+
+[[coluna]]
+nome = "resposta_questao_2017_026"
+nome_na_fonte = ["Q026 (época 2017)"]
+tipo = "string"
+descricao = "Você já concluiu ou está concluindo o Ensino Médio? Códigos: A = Já concluí o Ensino Médio; B = Estou cursando e concluirei o Ensino Médio EM 2017 (2017) / Estou cursando e concluirei o Ensino Médio em 2018 (2018); C = Estou cursando e concluirei o Ensino Médio APÓS 2017 (2017) / Estou cursando e concluirei o Ensino Médio após 2018 (2018); D = Não concluí e não estou cursando o Ensino Médio. Edições 2017 a 2023. Só as edições de 2017 e 2018 a trazem."
+
+[[coluna]]
+nome = "resposta_questao_2017_027"
+nome_na_fonte = ["Q027 (época 2017)"]
+tipo = "string"
+descricao = "Em que tipo de escola você frequentou o Ensino Médio? Códigos: A = Somente em escola pública; B = Parte em escola pública e parte em escola privada SEM bolsa de estudo integral; C = Parte em escola pública e parte em escola privada COM bolsa de estudo integral; D = Somente em escola privada SEM bolsa de estudo integral; E = Somente em escola privada COM bolsa de estudo integral; F = Não frequentei a escola. Edições 2017 a 2023. Só as edições de 2017 e 2018 a trazem."
+
+[[coluna]]
+nome = "resposta_questao_2024_001"
+nome_na_fonte = ["Q001 (época 2024)"]
+tipo = "string"
+descricao = "Até que série seu pai, ou o homem responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; D = Completou a 8ª série/9º ano do Ensino Fundamental, mas não completou o Ensino Médio; E = Completou o Ensino Médio, mas não completou a Faculdade; F = Completou a Faculdade, mas não completou a Pós-graduação; G = Completou a Pós-graduação; H = Não sei. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_002"
+nome_na_fonte = ["Q002 (época 2024)"]
+tipo = "string"
+descricao = "Até que série sua mãe, ou a mulher responsável por você, estudou? Códigos: A = Nunca estudou; B = Não completou a 4ª série/5º ano do Ensino Fundamental; C = Completou a 4ª série/5º ano, mas não completou a 8ª série/9º ano do Ensino Fundamental; D = Completou a 8ª série/9º ano do Ensino Fundamental, mas não completou o Ensino Médio; E = Completou o Ensino Médio, mas não completou a Faculdade; F = Completou a Faculdade, mas não completou a Pós-graduação; G = Completou a Pós-graduação; H = Não sei. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_003"
+nome_na_fonte = ["Q003 (época 2024)"]
+tipo = "string"
+descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação do seu pai ou do homem responsável por você. (Se ele não estiver trabalhando, escolha uma ocupação pensando no último trabalho dele). Códigos: A = Grupo 1: Lavrador, agricultor sem empregados, bóia fria, criador de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultor, pescador, lenhador, seringueiro, extrativista; B = Grupo 2: Diarista, empregado doméstico, cuidador de idosos, babá, cozinheiro (em casas particulares), motorista particular, jardineiro, faxineiro de empresas e prédios, vigilante, porteiro, carteiro, office-boy, vendedor, caixa, atendente de loja, auxiliar administrativo, recepcionista, servente de pedreiro, repositor de mercadoria; C = Grupo 3: Padeiro, cozinheiro industrial ou em restaurantes, sapateiro, costureiro, joalheiro, torneiro mecânico, operador de máquinas, soldador, operário de fábrica, trabalhador da mineração, pedreiro, pintor, eletricista, encanador, motorista, caminhoneiro, taxista; D = Grupo 4: Professor (de ensino fundamental ou médio, idioma, música, artes etc.), técnico (de enfermagem, contabilidade, eletrônica etc.), policial, militar de baixa patente (soldado, cabo, sargento), corretor de imóveis, supervisor, gerente, mestre de obras, pastor, microempresário (proprietário de empresa com menos de 10 empregados), pequeno comerciante, pequeno proprietário de terras, trabalhador autônomo ou por conta própria; E = Grupo 5: Médico, engenheiro, dentista, psicólogo, economista, advogado, juiz, promotor, defensor, delegado, tenente, capitão, coronel, professor universitário, diretor em empresas públicas ou privadas, político, proprietário de empresas com mais de 10 empregados; F = Não sei. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_004"
+nome_na_fonte = ["Q004 (época 2024)"]
+tipo = "string"
+descricao = "A partir da apresentação de algumas ocupações divididas em grupos ordenados, indique o grupo que contempla a ocupação mais próxima da ocupação da sua mãe ou da mulher responsável por você. (Se ela não estiver trabalhando, escolha uma ocupação pensando no último trabalho dela). Códigos: A = Grupo 1: Lavradora, agricultora sem empregados, bóia fria, criadora de animais (gado, porcos, galinhas, ovelhas, cavalos etc.), apicultora, pescadora, lenhadora, seringueira, extrativista; B = Grupo 2: Diarista, empregada doméstica, cuidadora de idosos, babá, cozinheira (em casas particulares), motorista particular, jardineira, faxineira de empresas e prédios, vigilante, porteira, carteira, office-boy, vendedora, caixa, atendente de loja, auxiliar administrativa, recepcionista, servente de pedreiro, repositora de mercadoria; C = Grupo 3: Padeira, cozinheira industrial ou em restaurantes, sapateira, costureira, joalheira, torneira mecânica, operadora de máquinas, soldadora, operária de fábrica, trabalhadora da mineração, pedreira, pintora, eletricista, encanadora, motorista, caminhoneira, taxista; D = Grupo 4: Professora (de ensino fundamental ou médio, idioma, música, artes etc.), técnica (de enfermagem, contabilidade, eletrônica etc.), policial, militar de baixa patente (soldado, cabo, sargento), corretora de imóveis, supervisora, gerente, mestre de obras, pastora, microempresária (proprietária de empresa com menos de 10 empregados), pequena comerciante, pequena proprietária de terras, trabalhadora autônoma ou por conta própria; E = Grupo 5: Médica, engenheira, dentista, psicóloga, economista, advogada, juíza, promotora, defensora, delegada, tenente, capitã, coronel, professora universitária, diretora em empresas públicas ou privadas, política, proprietária de empresas com mais de 10 empregados; F = Não sei. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_005"
+nome_na_fonte = ["Q005 (época 2024)"]
+tipo = "string"
+descricao = "Incluindo você, quantas pessoas moram atualmente em sua residência? Códigos: 1 = 1, pois moro sozinho(a); 2 = 2 (2024) / 2 pessoas (2025); 3 = 3 (2024) / 3 pessoas (2025); 4 = 4 (2024) / 4 pessoas (2025); 5 = 5 (2024) / 5 pessoas (2025); 6 = 6 (2024) / 6 pessoas (2025); 7 = 7 (2024) / 7 pessoas (2025); 8 = 8 (2024) / 8 pessoas (2025); 9 = 9 (2024) / 9 pessoas (2025); 10 = 10 (2024) / 10 pessoas (2025); 11 = 11 (2024) / 11 pessoas (2025); 12 = 12 (2024) / 12 pessoas (2025); 13 = 13 (2024) / 13 pessoas (2025); 14 = 14 (2024) / 14 pessoas (2025); 15 = 15 (2024) / 15 pessoas (2025); 16 = 16 (2024) / 16 pessoas (2025); 17 = 17 (2024) / 17 pessoas (2025); 18 = 18 (2024) / 18 pessoas (2025); 19 = 19 (2024) / 19 pessoas (2025); 20 = 20 (2024) / 20 pessoas (2025). Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_006"
+nome_na_fonte = ["Q006 (época 2024)"]
+tipo = "string"
+descricao = "Você possui renda? Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_007"
+nome_na_fonte = ["Q007 (época 2024)"]
+tipo = "string"
+descricao = "Qual é a renda mensal de sua família? (Considere a sua renda com a das pessoas que moram com você). Códigos: A = Nenhuma renda; B = Até R$ 1.412,00 (2024) / Até R$ 1.518,00 (2025); C = De R$ 1.412,01 até R$ 2.118,00 (2024) / De R$ 1.518,01 até R$ 2.277,00 (2025); D = De R$ 2.118,01 até R$ 2.824,00 (2024) / De R$ 2.277,01 até R$ 3.036,00 (2025); E = De R$ 2.824,01 até R$ 3.530,00 (2024) / De R$ 3.036,01 até R$ 3.795,00 (2025); F = De R$ 3.530,01 até R$ 4.236,00 (2024) / De R$ 3.795,01 até R$ 4.554,00 (2025); G = De R$ 4.236,01 até R$ 5.648,00 (2024) / De R$ 4.554,01 até R$ 6.072,00 (2025); H = De R$ 5.648,01 até R$ 7.060,00 (2024) / De R$ 6.072,01 até R$ 7.590,00 (2025); I = De R$ 7.060,01 até R$ 8.472,00 (2024) / De R$ 7.590,01 até R$ 9.108,00 (2025); J = De R$ 8.472,01 até R$9.884,00 (2024) / De R$ 9.108,01 até R$10.626,00 (2025); K = De R$ 9.884,01 até R$ 11.296,00 (2024) / De R$ 10.626,01 até R$ 12.144,00 (2025); L = De R$ 11.296,01 até R$ 12.708,00 (2024) / De R$ 12.144,01 até R$ 13.662,00 (2025); M = De R$ 12.708,01 até R$ 14.120,00 (2024) / De R$ 13.662,01 até R$ 15.180,00 (2025); N = De R$ 14.120,01 até R$ 16.944,00 (2024) / De R$ 15.180,01 até R$ 18.216,00 (2025); O = De R$ 16.944,01 até R$ 21.180,00 (2024) / De R$ 18.216,01 até R$ 22.770,00 (2025); P = De R$ 21.180,01 até R$ 28.240,00 (2024) / De R$ 22.770,01 até R$ 30.360,00 (2025); Q = Acima de R$ 28.240,00 (2024) / Acima de R$ 30.360,00 (2025). Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_008"
+nome_na_fonte = ["Q008 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, você ou a pessoa responsável pela sua família costuma contratar os serviços de um(a) empregado(a) doméstico(a)? Códigos: A = Não; B = Sim, um ou dois dias por semana; C = Sim, três ou quatro dias por semana; D = Sim, pelo menos cinco dias por semana. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_009"
+nome_na_fonte = ["Q009 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe banheiro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_010"
+nome_na_fonte = ["Q010 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe quarto para dormir? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_011"
+nome_na_fonte = ["Q011 (época 2024)"]
+tipo = "string"
+descricao = "Incluindo você, as pessoas com quem você mora têm carro? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_012"
+nome_na_fonte = ["Q012 (época 2024)"]
+tipo = "string"
+descricao = "Incluindo você, as pessoas com quem você mora têm motocicleta? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_013"
+nome_na_fonte = ["Q013 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe geladeira? Códigos: A = Não; B = Sim, uma; C = Sim, duas; D = Sim, três ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_014"
+nome_na_fonte = ["Q014 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe freezer independente (vertical ou horizontal)? (Não considere a segunda porta da geladeira.). Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_015"
+nome_na_fonte = ["Q015 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe máquina de lavar roupa? (Não considere o tanquinho). Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_016"
+nome_na_fonte = ["Q016 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe micro-ondas? Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_017"
+nome_na_fonte = ["Q017 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe aspirador de pó? Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_018"
+nome_na_fonte = ["Q018 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe aparelho de TV? Códigos: A = Não; B = Sim, um; C = Sim, duas (2024) / Sim, dois (2025); D = Sim, três ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_019"
+nome_na_fonte = ["Q019 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe TV por assinatura? Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_020"
+nome_na_fonte = ["Q020 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe acesso à internet por rede wi-fi? Códigos: A = Não; B = Sim. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_021"
+nome_na_fonte = ["Q021 (época 2024)"]
+tipo = "string"
+descricao = "Em sua casa, existe computador/notebook? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três; E = Sim, quatro ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_022"
+nome_na_fonte = ["Q022 (época 2024)"]
+tipo = "string"
+descricao = "Atenção: o sentido dos códigos D difere entre as edições (2024 e 2025); leia o de cada edição. Incluindo você, as pessoas com quem você mora têm telefone celular? Códigos: A = Não; B = Sim, um; C = Sim, dois; D = Sim, três ou mais (2024) / Sim, três (2025); E = Sim, quatro ou mais. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_questao_2024_023"
+nome_na_fonte = ["Q023 (época 2024)"]
+tipo = "string"
+descricao = "Em que tipo de escola você frequentou ou frequenta o Ensino Médio? Códigos: A = Somente em escola pública; B = Parte em escola pública e parte em escola privada sem bolsa de estudo integral; C = Parte em escola pública e parte em escola privada com bolsa de estudo integral; D = Somente em escola privada sem bolsa de estudo integral; E = Somente em escola privada com bolsa de estudo integral; F = Não frequentei escola de Ensino Médio. Edições desde 2024."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_001"
+nome_na_fonte = ["Q001 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Considerando a etapa de Ensino Médio, qual dessas situações está de acordo com o seu vínculo escolar durante a pandemia? Códigos: A = Eu estive matriculado(a) no Ensino Médio regular; B = Eu estive matriculado(a) no Ensino Médio, em turma de EJA; C = Eu estive matriculado(a) no Ensino Médio integrado à Educação Profissional; D = Eu concluí o Ensino Médio antes de 2021; E = Eu não concluí o Ensino Médio e nem estive matriculado(a) nesse período. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_002"
+nome_na_fonte = ["Q002 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Considerando a continuidade do vínculo escolar na pandemia, qual dessas situações está de acordo com sua realidade? Códigos: A = Eu continuei os estudos sem interromper o ano letivo; B = Eu decidi interromper os estudos no primeiro ano da pandemia, mas me rematriculei em 2021; C = Eu fui levado a interromper os estudos no primeiro ano da pandemia por não ter recebido suporte da escola, mas me rematriculei em 2021. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_003"
+nome_na_fonte = ["Q003 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Considerando o ano de 2021 (o segundo ano da pandemia), qual dessas situações está de acordo com sua experiência? Códigos: A = Eu apenas tive aulas presenciais nesse período; B = Eu apenas estudei em casa de forma remota nesse período; C = Eu estudei de forma híbrida, ou seja, em casa remotamente e em aulas presenciais; D = Eu realizei atividades de estudo diversas, mas sem estar matriculado(a) no Ensino Médio; E = Eu não estive matriculado(a) regularmente, nem realizei atividades de estudo. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_004"
+nome_na_fonte = ["Q004 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Como você percebe o seu processo de aprendizagem durante a pandemia? Códigos: A = Eu aprendi mais no ensino remoto (estudando somente em casa); B = Eu aprendi mais estudando de forma híbrida; C = Eu aprendi mais estudando de forma presencial; D = Eu aprendi no ensino remoto ou híbrido na mesma medida de quando eu estava no ensino presencial; E = Eu não estive matriculado(a) em 2021, mas aprendi estudando por conta própria; F = Eu não estive matriculado(a) em 2021 e nem estudei. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_005"
+nome_na_fonte = ["Q005 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Organizei cronograma de estudos com tempos mais longos e mais curtos para estudar de acordo com a dificuldade das matérias. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_006"
+nome_na_fonte = ["Q006 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Reservei tempos mais longos e mais curtos para estudar de acordo com a dificuldade das matérias. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_007"
+nome_na_fonte = ["Q007 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Organizei material para ser estudado. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_008"
+nome_na_fonte = ["Q008 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Eu me dediquei aos horários programados de estudo de acordo com a dificuldade das matérias. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_009"
+nome_na_fonte = ["Q009 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Li os textos indicados em cada matéria antes de assistir as aulas ou videoaulas sobre o assunto dos textos. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_010"
+nome_na_fonte = ["Q010 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Resumi os textos das matérias, destacando as partes mais importantes. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_011"
+nome_na_fonte = ["Q011 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Resumi as videoaulas ou os podcasts, destacando as partes mais importantes. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_012"
+nome_na_fonte = ["Q012 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Fiz as atividades das matérias para fixação de conteúdo. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_013"
+nome_na_fonte = ["Q013 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Fiz atividades avaliativas, inclusive simulados, para verificar o quanto aprendi durante a pandemia. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_014"
+nome_na_fonte = ["Q014 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Aproveitei o tempo das aulas online ou atividades de reforço, sem desperdiçá-lo com distrações. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_015"
+nome_na_fonte = ["Q015 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Anotei as explicações obtidas em videoaulas ou podcasts das matérias. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_016"
+nome_na_fonte = ["Q016 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Anotei as informações que obtive ao assistir vídeos complementares de assuntos do meu interesse. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_017"
+nome_na_fonte = ["Q017 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Destaquei as dúvidas que tive ao ler os textos das disciplinas para esclarecer com os professores. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_018"
+nome_na_fonte = ["Q018 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Estruturei as principais ideias para produzir redações. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_019"
+nome_na_fonte = ["Q019 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Treinei redação. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_020"
+nome_na_fonte = ["Q020 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Participei de fóruns de discussão por matéria para tirar dúvidas. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_021"
+nome_na_fonte = ["Q021 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Entrei nas aulas online por videoconferência sem atraso da minha parte. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_022"
+nome_na_fonte = ["Q022 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Assisti todas as aulas online nas datas programadas para estudo. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_023"
+nome_na_fonte = ["Q023 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Revisei as anotações das aulas, os resumos e anotações dos demais materiais que li ou assisti. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_024"
+nome_na_fonte = ["Q024 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Queremos saber quantas vezes você realizou determinadas atividades de estudo para preparar-se para o Enem, mesmo que você não tenha se matriculado regularmente em 2021. Considerando a frequência de atividades de estudo no segundo ano da pandemia: Reassisti as videoaulas e os podcasts das matérias. Códigos: A = Nenhuma vez; B = Poucas vezes; C = Muitas vezes; D = Em todas as vezes. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_025a"
+nome_na_fonte = ["Q025A (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Aparelho de rádio. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_025b"
+nome_na_fonte = ["Q025B (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Computador/notebook. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_025c"
+nome_na_fonte = ["Q025C (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Livros/apostilas/materiais impressos. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_025d"
+nome_na_fonte = ["Q025D (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Tablet. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_025e"
+nome_na_fonte = ["Q025E (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Telefone celular. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_025f"
+nome_na_fonte = ["Q025F (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual meio você MAIS utilizou para estudar ou para manter-se informado(a)? Televisão. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026a"
+nome_na_fonte = ["Q026A (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Audioaula/podcast avulsos. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026b"
+nome_na_fonte = ["Q026B (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Audioaula/podcast em plataforma de educação a distância. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026c"
+nome_na_fonte = ["Q026C (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Grupos de Whatsapp, Facebook, Telegram e similares. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026d"
+nome_na_fonte = ["Q026D (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Livros/apostilas/materiais digitais. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026e"
+nome_na_fonte = ["Q026E (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Programa de rádio. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026f"
+nome_na_fonte = ["Q026F (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Programa de TV. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026g"
+nome_na_fonte = ["Q026G (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Videoaula avulsa. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_026h"
+nome_na_fonte = ["Q026H (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Qual ou quais tipo(s) de acesso remoto você MAIS utilizou para estudar ou para manter-se informado(a)? Videoaula em plataforma de educação a distância. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_027"
+nome_na_fonte = ["Q027 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Você vivenciou problemas em sua rotina para estudar ou manter-se informado(a) durante a pandemia? Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028a"
+nome_na_fonte = ["Q028A (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: eu me senti desestimulado(a) por não ter colegas com quem interagir sobre o que eu estava estudando. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028b"
+nome_na_fonte = ["Q028B (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive dificuldade de compreender os conteúdos por falta de explicações de um professor em tempo real. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028c"
+nome_na_fonte = ["Q028C (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: fiquei por muito tempo diante das telas, sem pequenos intervalos para descansar. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028d"
+nome_na_fonte = ["Q028D (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: reduzi a prática de atividades físicas. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028e"
+nome_na_fonte = ["Q028E (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: dormi por menos tempo. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028f"
+nome_na_fonte = ["Q028F (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive episódios de insônia. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028g"
+nome_na_fonte = ["Q028G (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti dificuldade em manter a motivação para estudar por minha conta. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028h"
+nome_na_fonte = ["Q028H (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti dificuldade em me motivar a cumprir meu cronograma. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028i"
+nome_na_fonte = ["Q028I (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti medo de não conseguir aprender os conteúdos. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028j"
+nome_na_fonte = ["Q028J (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: senti ansiedade devido ao isolamento social e ao receio de contágio da doença. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028k"
+nome_na_fonte = ["Q028K (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: dediquei tempo para ajudar algum familiar a estudar em casa. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028l"
+nome_na_fonte = ["Q028L (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei ficar em repouso porque tive Covid com sintomas. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028m"
+nome_na_fonte = ["Q028M (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei ficar em repouso porque tive outra doença. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028n"
+nome_na_fonte = ["Q028N (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei cuidar de algum familiar que teve Covid com sintomas. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028o"
+nome_na_fonte = ["Q028O (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: precisei cuidar de algum familiar que teve outra doença. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028p"
+nome_na_fonte = ["Q028P (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive que cuidar do(s) meu(s) irmão(s) menor(es) para meus pais trabalharem. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028q"
+nome_na_fonte = ["Q028Q (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive que começar a trabalhar em casa para obter renda. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_028r"
+nome_na_fonte = ["Q028R (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que complementa a oração: “Em 2021, eu não consegui me dedicar aos estudos ou manter-me informado(a) porque”: tive que trabalhar em serviço considerado essencial durante a pandemia. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_029"
+nome_na_fonte = ["Q029 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Durante a pandemia, há relatos de pessoas que tiveram dificuldade para criar condições para estudar ou manterem-se informadas em casa, por exemplo, dificuldades com a falta de internet, equipamentos, espaço ou materiais. Você teve dificuldades de infraestrutura para estudar ou manter-se informado(a) durante 2021? Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030a"
+nome_na_fonte = ["Q030A (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Equipamento (computador pessoal ou notebook) pouco disponível por ser compartilhado com outros familiares. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030b"
+nome_na_fonte = ["Q030B (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Conexão ruim ou limitada com a internet. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030c"
+nome_na_fonte = ["Q030C (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Equipamento (computador pessoal ou notebook) com configuração insuficiente para estudar ou acessar materiais. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030d"
+nome_na_fonte = ["Q030D (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Material pedagógico insuficiente para estudar, faltando livros, apostilas, textos, vídeos. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030e"
+nome_na_fonte = ["Q030E (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Local de estudos faltando boa iluminação, higiene, ventilação e silêncio. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030f"
+nome_na_fonte = ["Q030F (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Local de estudos sem mobília para guardar e para dispor os materiais de estudo. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_030g"
+nome_na_fonte = ["Q030G (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Assinale a alternativa que corresponde com as PRINCIPAIS dificuldades de infraestrutura que você teve para estudar ou manter-se informado(a) durante 2021: Recursos insuficientes para alimentação. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_031"
+nome_na_fonte = ["Q031 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Você precisou da ajuda de alguém para estudar ou manter-se informado(a) em 2021? Códigos: A = Sim; B = Não; C = Precisei de ajuda para estudar, mas não tive ninguém para me auxiliar. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032a"
+nome_na_fonte = ["Q032A (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Amigo(s)/colega(s)/conhecido(s). Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032b"
+nome_na_fonte = ["Q032B (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Filho(s)/sobrinho(s). Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032c"
+nome_na_fonte = ["Q032C (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Irmão(s)/primo(s). Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032d"
+nome_na_fonte = ["Q032D (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Namorado(a)/cônjuge/companheiro(a). Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032e"
+nome_na_fonte = ["Q032E (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Pai/mãe. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032f"
+nome_na_fonte = ["Q032F (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Professor(a) / orientador(a). Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_032g"
+nome_na_fonte = ["Q032G (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Quem ajudou você com mais frequência a estudar ou manter-se informado(a) em 2021? Tio(s)/Avô,avó. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033a"
+nome_na_fonte = ["Q033A (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Com a alimentação. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033b"
+nome_na_fonte = ["Q033B (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para acessar à internet. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033c"
+nome_na_fonte = ["Q033C (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Financeira para comprar livros/apostilas ou fazer cópias. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033d"
+nome_na_fonte = ["Q033D (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Financeira para comprar cursos online. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033e"
+nome_na_fonte = ["Q033E (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Financeira para me inscrever em provas ou no Enem. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033f"
+nome_na_fonte = ["Q033F (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para elaborar um cronograma de estudos. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033g"
+nome_na_fonte = ["Q033G (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para pesquisar materiais na internet. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033h"
+nome_na_fonte = ["Q033H (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Para preencher formulários de inscrição. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033i"
+nome_na_fonte = ["Q033I (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Por meio de empréstimo de algum equipamento (celular, computador, notebook, tablet) para eu estudar. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_033j"
+nome_na_fonte = ["Q033J (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "Que tipo de ajuda você recebeu com mais frequência para estudar ou manter-se informado(a) em 2021? Por meio de explicação de conteúdos que eu não havia entendido. Códigos: A = Sim; B = Não. Edição 2022."
+
+[[coluna]]
+nome = "resposta_habitos_estudo_2022_034"
+nome_na_fonte = ["Q034 (hábitos de estudo 2022)"]
+tipo = "string"
+descricao = "A partir da sua experiência de estudos em 2021, o quanto você se sente preparado(a) para conduzir o seu processo de aprendizagem? Códigos: A = Nada preparado(a); B = Um pouco preparado(a); C = Bem preparado(a); D = Muito preparado(a); E = Totalmente preparado(a). Edição 2022."
 
 [[coluna]]
 nome = "sigla_area_conhecimento"
