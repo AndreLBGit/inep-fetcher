@@ -214,6 +214,9 @@ def _comparar(
         return f"a descrição não cita a questão {e.questao}"
     if gerador._forma(e.rotulo, e.edicao) not in gerador._forma(descricao, 99999):
         return f"a descrição não traz o rótulo {e.rotulo!r} desta edição"
+    sub = gerador._subtitulo_mostrado(e)
+    if sub and gerador._forma(sub, e.edicao) not in gerador._forma(descricao, 99999):
+        return f"a descrição não traz o subtítulo {sub!r} desta edição"
     return None
 
 

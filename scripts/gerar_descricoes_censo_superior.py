@@ -76,7 +76,7 @@ _VARIAVEL_COLADA = re.compile(
 )
 #: Linha que começa com o código de uma variável cujo rótulo caiu em outra linha.
 _CODIGO_SOLTO = re.compile(r"^[CI]\d{3,}\b")
-_CODIGO_NUMERICO = re.compile(r"^[CI]\d+(?:_[A-Za-z]+)?$", re.IGNORECASE)
+_CODIGO_NUMERICO = re.compile(r"^[CI]\d+(?:_[A-Za-z]+)*$", re.IGNORECASE)
 
 #: Cabeçalho da tabela (``Variáveis categóricas``, ``Nome da variável``...).
 _CABECALHO = re.compile(
@@ -108,6 +108,40 @@ TITULOS_SEM_QUESTAO = (
         r"^Número (de )?funcion[aá]rios t[eé]cnico-administrativos, do quadro da IES, "
         r"por (grau de formação e nível contratado|sexo), \(em 30/04/\d{4}\)$"
     ),
+)
+#: Subtítulos de bloco que o ``Leia-me`` escreve (além do semestre). Texto curto sem
+#: cabeçalho de tabela que não esteja aqui, nem em ``SECOES_DO_ARQUIVO``, derruba o
+#: script em vez de virar subtítulo em silêncio.
+SUBTITULOS_CONHECIDOS = tuple(
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"^(NÃO )?REEMBOLSÁVEL$",
+        r"^MISTO$",
+        r"^Serviço Eventual$",
+        r"^Atividade de Propriedade Intelectual$",
+        r"^Laudos Técnicos$",
+        r"^Exames e Laudos Técnicos$",
+        r"^Produtos Audiovisuais$",
+        r"^Tipo de Produto$",
+        r"^Assist[eê]ncia (Jurídica|a Saúde)$",
+        r"^Atendimento (Jurídico|em Saúde (Animal|Humana))$",
+        r"^Atendimento ao Público em Espaços de Cultura, Ciência e Tecnologia$",
+    )
+)
+_SECAO = r"( \(Se[cç][aã]o [IVX]+\))?"
+#: Cabeçalhos de seção do dicionário (valem para várias perguntas): não são subtítulo.
+SECOES_DO_ARQUIVO = tuple(
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        rf"^PESSOAL( DOCENTE| T[ÉE]CNICO ADMINISTRATIVO)?{_SECAO}$",
+        rf"^(RECEITAS|DESPESAS|BIBLIOTECAS|INFRAESTRUTURA|INSTITUCIONAIS){_SECAO}$",
+        rf"^INSTALA[CÇ][OÕ]ES, EQUIPAMENTOS E RECURSOS INSTITUCIONAIS{_SECAO}$",
+        r"^(EXTENS[AÃ]O( UNIVERSIT[AÁ]RIA)?|Extens[aã]o)$",
+        r"^(PRESENCIAIS|DIST[AÂ]NCIA|A DIST[AÂ]NCIA\.?)$",
+        r"^INSTITU[IÍ][CÇ][OÕ]ES$",
+        r"^Cursos de Pós-Graduação LATO SENSU$",
+        r"^DADOS FINANCEIROS.*$",
+    )
 )
 _SEMESTRE = re.compile(r"^(?:[\w ]+ - )?\d+º\s*semestre$", re.IGNORECASE)
 _TITULO_LONGO = 70
@@ -281,14 +315,49 @@ def _categoria(texto: str) -> bool:
     return bool(re.fullmatch(r"[A-Za-z0-9]{1,3}\s+\S.{0,40}", texto))
 
 
+def _e_subtitulo_conhecido(texto: str) -> bool:
+    return _SEMESTRE.match(texto) is not None or any(
+        p.match(texto) for p in SUBTITULOS_CONHECIDOS
+    )
+
+
+def _subtitulos(textos: list[str], edicao: int) -> str | None:
+    """O subtítulo do bloco pelos textos curtos depois do título; falha se não conhece.
+
+    Cabeçalho de seção do arquivo (``RECEITAS``, ``INFRAESTRUTURA``) não é subtítulo:
+    vale para as perguntas de uma seção inteira e não muda o contexto de nenhuma.
+    """
+    achados: list[str] = []
+    for texto in textos:
+        limpo = _corrigir(texto)
+        if any(p.match(limpo) for p in SECOES_DO_ARQUIVO):
+            continue
+        if len(limpo) > _TITULO_LONGO or not _e_subtitulo_conhecido(limpo):
+            raise ParseError(
+                f"Censo {edicao}: texto sem cabeçalho de tabela que não é título, "
+                f"subtítulo nem seção conhecidos: {limpo[:200]!r}"
+            )
+        achados.append(limpo)
+    return " - ".join(achados) if achados else None
+
+
 def _fechar_intervalo(
-    linhas: list[tuple[str, int]], bloco: _Bloco, edicao: int, tem_cabecalho: bool
+    linhas: list[tuple[str, int, bool]],
+    bloco: _Bloco,
+    edicao: int,
+    tem_cabecalho: bool,
 ) -> None:
-    """Atualiza o bloco com o texto entre duas variáveis, ou falha se não o entende."""
-    textos: list[str] = []
+    """Atualiza o bloco com o texto entre duas variáveis, ou falha se não o entende.
+
+    ``linhas`` traz, de cada linha, o texto, o recuo e se ela vem depois do cabeçalho
+    da tabela. O título vai até a última linha com a questão (o título quebra com o
+    cabeçalho no meio); sem questão, são as linhas de antes do cabeçalho. O que vem
+    depois do título é subtítulo ou seção, nunca parte do título.
+    """
+    textos: list[tuple[str, bool]] = []
     laterais: list[str] = []
     arquivo = False
-    for texto, recuo in linhas:
+    for texto, recuo, depois in linhas:
         if _VARIAVEL_COLADA.search(texto) or _CODIGO_SOLTO.match(texto):
             continue
         if _ARQUIVO.search(texto):
@@ -297,7 +366,7 @@ def _fechar_intervalo(
             arquivo = True
             textos = []
         elif _QUESTAO.search(texto):
-            textos.append(texto)
+            textos.append((texto, depois))
         elif (
             _SEMESTRE.match(texto)
             or _lateral(texto, recuo)
@@ -305,31 +374,42 @@ def _fechar_intervalo(
         ):
             laterais.append(texto)
         else:
-            textos.append(texto)
+            textos.append((texto, depois))
     if arquivo:
         bloco.questao, bloco.titulo, bloco.subtitulo = None, "", None
         # quebra do título do arquivo (``em 2000.``): curta e sem questão
-        while textos and len(textos[0]) < _FRAGMENTO and not _QUESTAO.search(textos[0]):
+        while (
+            textos
+            and len(textos[0][0]) < _FRAGMENTO
+            and not _QUESTAO.search(textos[0][0])
+        ):
             textos.pop(0)
-        if not any(_QUESTAO.search(t) for t in textos):
+        if not any(_QUESTAO.search(t) for t, _ in textos):
             textos = []
-    cru = " ".join(textos)
-    if cru.strip():
-        _aplicar_texto(cru, bloco, edicao, tem_cabecalho)
-    for lateral in laterais:
-        if _SEMESTRE.match(lateral) or lateral.isupper():
-            bloco.subtitulo = _corrigir(lateral)
+    com_questao = [i for i, (t, _) in enumerate(textos) if _QUESTAO.search(t)]
+    if com_questao:
+        fim = com_questao[-1] + 1
+    elif tem_cabecalho:
+        fim = sum(1 for _, depois in textos if not depois)
+    else:
+        junto = _limpar_titulo(" ".join(t for t, _ in textos))
+        fim = len(textos) if any(p.search(junto) for p in TITULOS_SEM_QUESTAO) else 0
+    titulo, restante = textos[:fim], [t for t, _ in textos[fim:]]
+    if titulo:
+        _aplicar_titulo(" ".join(t for t, _ in titulo), bloco, edicao)
+    candidatos = restante + [t for t in laterais if _SEMESTRE.match(t) or t.isupper()]
+    novo = _subtitulos(candidatos, edicao)
+    if novo is not None:
+        bloco.subtitulo = novo
 
 
-def _aplicar_texto(cru: str, bloco: _Bloco, edicao: int, tem_cabecalho: bool) -> None:
+def _aplicar_titulo(cru: str, bloco: _Bloco, edicao: int) -> None:
     questao, resto = _questao(cru)
     titulo = _limpar_titulo(resto)
     if questao is not None:
         bloco.questao, bloco.titulo, bloco.subtitulo = questao, titulo, None
     elif any(p.search(titulo) for p in TITULOS_SEM_QUESTAO):
         bloco.questao, bloco.titulo, bloco.subtitulo = None, titulo, None
-    elif not tem_cabecalho and len(titulo) <= _TITULO_LONGO:
-        bloco.subtitulo = titulo
     else:
         raise ParseError(
             f"Censo {edicao}: linha que parece título de bloco e não casa com nenhum "
@@ -357,7 +437,7 @@ def parse_leiame(texto: str, edicao: int) -> list[Entrada]:
     texto = texto[inicio.start() : inicio.end() + fim.start()]
     entradas: list[Entrada] = []
     bloco = _Bloco()
-    intervalo: list[tuple[str, int]] = []
+    intervalo: list[tuple[str, int, bool]] = []
     tem_cabecalho = False
     for linha in texto.splitlines():
         if not linha.strip():
@@ -371,6 +451,7 @@ def parse_leiame(texto: str, edicao: int) -> list[Entrada]:
                     (
                         re.sub(r"\s+", " ", linha.strip()),
                         len(linha) - len(linha.lstrip()),
+                        tem_cabecalho,
                     )
                 )
             continue
@@ -386,7 +467,31 @@ def parse_leiame(texto: str, edicao: int) -> list[Entrada]:
                 bloco.subtitulo,
             )
         )
+    _conferir_subtitulos(entradas, edicao)
     return entradas
+
+
+def _conferir_subtitulos(entradas: list[Entrada], edicao: int) -> None:
+    """Falha se um subtítulo da edição aparece no fim do título de um bloco.
+
+    Foi assim que ``REEMBOLSÁVEL`` e ``Atendimento ao Público...`` ficavam no fim do
+    título e, na mesma descrição, ao lado de ``NÃO REEMBOLSÁVEL`` e ``Serviço
+    Eventual``: o subtítulo que abre uma seção não pode grudar no título.
+    """
+    subs = {
+        _forma(e.subtitulo, edicao)
+        for e in entradas
+        if e.subtitulo and not _SEMESTRE.match(e.subtitulo)
+    }
+    subs = {s for s in subs if len(s) >= 6}
+    for e in entradas:
+        titulo = _forma(e.titulo, edicao)
+        for sub in subs:
+            if titulo.endswith(sub):
+                raise ParseError(
+                    f"Censo {edicao}: o subtítulo {sub!r} está no fim do título de "
+                    f"{e.codigo}: {e.titulo!r}"
+                )
 
 
 # --- descrição ------------------------------------------------------------------------
@@ -420,11 +525,19 @@ def _rotulo_das_edicoes(anos: list[int]) -> str:
     return ", ".join(map(str, anos[:-1])) + f" e {anos[-1]}"
 
 
+def _subtitulo_mostrado(e: Entrada) -> str:
+    """O subtítulo que a descrição mostra: o que o rótulo já não diz."""
+    sub = e.subtitulo or ""
+    if sub and _forma(sub, e.edicao) in _forma(e.rotulo, e.edicao):
+        return ""
+    return sub
+
+
 def _contexto(e: Entrada) -> tuple[str, str, str]:
     return (
         _forma(e.rotulo, e.edicao),
         _forma(e.titulo, e.edicao),
-        _forma(e.subtitulo or "", e.edicao),
+        _forma(_subtitulo_mostrado(e), e.edicao),
     )
 
 
@@ -454,7 +567,7 @@ def _questoes(grupo: list[Entrada]) -> str | None:
 def _frase(grupo: list[Entrada], generico: bool) -> str:
     """``Rótulo. Questão Q05, 1º Semestre: título do bloco.``"""
     e = grupo[-1]
-    rotulo, titulo, subtitulo = e.rotulo, e.titulo, e.subtitulo or ""
+    rotulo, titulo, subtitulo = e.rotulo, e.titulo, _subtitulo_mostrado(e)
     if generico:
         rotulo = _com_ano_generico(rotulo, e.edicao)
         titulo = _com_ano_generico(titulo, e.edicao)
@@ -467,7 +580,7 @@ def _frase(grupo: list[Entrada], generico: bool) -> str:
         contexto.append(
             questao if questao.startswith(("Campo", "Bloco")) else f"Questão {questao}"
         )
-    if subtitulo and _forma(subtitulo, 0) not in _forma(rotulo, 0):
+    if subtitulo:
         contexto.append(subtitulo)
     cabeca = ", ".join(contexto)
     titulo = titulo.rstrip(" .;,")

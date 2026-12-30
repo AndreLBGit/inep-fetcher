@@ -210,6 +210,82 @@ def test_linha_de_categoria_nao_vira_titulo_nem_subtitulo() -> None:
     assert "Sim" not in depois.titulo
 
 
+def test_subtitulo_depois_do_titulo_no_mesmo_intervalo_nao_gruda_no_titulo() -> None:
+    """``REEMBOLSÁVEL`` abre a seção depois do cabeçalho: é subtítulo, não título."""
+    texto = _leiame(
+        "Número de alunos com financiamento, em 2005- (Q38)\n"
+        + HDR
+        + "REEMBOLSÁVEL\n"
+        + _var("C1511", "FIES")
+        + "NÃO REEMBOLSÁVEL\n"
+        + _var("C1571", "PROUNI Integral")
+    )
+    fies, prouni = _um(texto, "C1511", 2005)[0], _um(texto, "C1571", 2005)[0]
+    assert fies.titulo == prouni.titulo == "Número de alunos com financiamento, em 2005"
+    assert (fies.subtitulo, prouni.subtitulo) == ("REEMBOLSÁVEL", "NÃO REEMBOLSÁVEL")
+    texto = g.descricao([prouni]) or ""
+    assert "NÃO REEMBOLSÁVEL: Número de alunos" in texto and "2005- " not in texto
+
+
+def test_titulo_sem_questao_conhecido_ainda_vai_ate_o_cabecalho() -> None:
+    texto = _leiame(
+        _bloco("Bloco A - (Q10)", _var("I0001", "Antes")),
+        "Total de Docentes da IES, por categoria, em 2004 - SÓ PÚBLICAS.\n"
+        + HDR
+        + "Serviço Eventual\n"
+        + _var("I0002", "Depois"),
+    )
+    (e,) = _um(texto, "I0002", 2004)
+    assert e.questao is None and e.titulo.endswith("SÓ PÚBLICAS")
+    assert e.subtitulo == "Serviço Eventual"
+
+
+def test_cabecalho_de_secao_do_arquivo_nao_vira_subtitulo() -> None:
+    texto = _leiame(
+        _bloco("Número de bibliotecas - (Q82)", _var("I0111", "Centrais")),
+        "                                                       INFRAESTRUTURA\n"
+        + _bloco("Número de bibliotecas - (Q82)", _var("I0112", "Setoriais")),
+    )
+    e = _um(texto, "I0112", 2002)[0]
+    assert e.subtitulo is None
+
+
+def test_texto_curto_sem_cabecalho_de_tabela_que_nao_e_subtitulo_derruba_o_script() -> (
+    None
+):
+    texto = _leiame(
+        _bloco("Bloco A - (Q10)", _var("C0001", "Antes")),
+        "Uma seção nova que ninguém previu\n" + _var("C0002", "Depois"),
+    )
+    with pytest.raises(g.ParseError, match="subtítulo nem seção conhecidos"):
+        g.parse_leiame(texto, 2005)
+
+
+def test_subtitulo_no_fim_do_titulo_de_outro_bloco_derruba_o_script() -> None:
+    e_titulo = g.Entrada(
+        2005, "C1", "Rótulo", "Q1", "Número de alunos - REEMBOLSÁVEL", None
+    )
+    e_sub = g.Entrada(2005, "C2", "Rótulo", "Q1", "Número", "REEMBOLSÁVEL")
+    with pytest.raises(g.ParseError, match="no fim do título"):
+        g._conferir_subtitulos([e_titulo, e_sub], 2005)
+
+
+def test_codigo_com_dois_sufixos_e_codigo_numerico() -> None:
+    assert g._CODIGO_NUMERICO.match("C215111_D_NOT")
+    assert g._CODIGO_NUMERICO.match("C215111_S")
+    assert not g._CODIGO_NUMERICO.match("QT_ING")
+
+
+def test_subtitulo_que_o_rotulo_ja_diz_nao_cria_contexto_novo() -> None:
+    """Mesmo rótulo (``1º semestre ...``); o subtítulo só existe em 2001."""
+
+    def edicao(sub: str | None, ano: int) -> object:
+        return g.Entrada(ano, "C3611", "1º semestre 90 a 100%", "Q58", "Bolsas", sub)
+
+    texto = g.descricao([edicao("1º Semestre", 2001), edicao(None, 2003)])
+    assert texto is not None and "O contexto muda" not in texto
+
+
 def test_descricao_de_uma_edicao_traz_rotulo_semestre_questao_e_titulo() -> None:
     assert g.descricao(_um(LEIAME_2003, "C62011")) == (
         "Vestibular - Diurno. Questão Q05, 1º Semestre: Distribuição do Número de "
@@ -324,7 +400,7 @@ def test_contrato_so_repete_a_descricao_de_quem_nao_tem_na_fonte() -> None:
     repetidas = {d: n for d, n in contagem.items() if n > 1}
     # as 65 sem descrição na fonte e as poucas com a descrição curta anterior
     assert g.SEM_DESCRICAO in repetidas and repetidas[g.SEM_DESCRICAO] == 65
-    assert sum(n for d, n in repetidas.items() if d != g.SEM_DESCRICAO) <= 10
+    assert sum(n for d, n in repetidas.items() if d != g.SEM_DESCRICAO) == 0
 
 
 def test_contrato_coluna_de_codigo_traz_questao_e_rotulo() -> None:
@@ -364,6 +440,20 @@ def test_contrato_rotulos_de_sentido_diferente_ficam_em_grupos_diferentes() -> N
     c85170 = d["c85170"]
     assert "Feminino - Noturno" in c85170 and "Masculino - Noturno" in c85170
     assert c85170.startswith("O contexto muda entre as edições.")
+
+
+def test_contrato_nenhum_subtitulo_gruda_no_titulo_de_outro_bloco() -> None:
+    """Varredura: ``REEMBOLSÁVEL`` e semelhantes só aparecem uma vez por contexto."""
+    cabeca = re.compile(r"(?<=\.) (?=\d{4}(?: a \d{4}| e \d{4})?: )")
+    for c in _colunas():
+        for trecho in cabeca.split(str(c["descricao"])):
+            assert trecho.count("REEMBOLSÁVEL") <= 1, c["nome"]
+            for sub in (
+                "Atendimento ao Público em Espaços",
+                "Serviço Eventual",
+                "MISTO",
+            ):
+                assert trecho.count(sub) <= 1, (c["nome"], sub)
 
 
 def test_contrato_sem_categoria_nem_cabecalho_de_pagina_na_descricao() -> None:
