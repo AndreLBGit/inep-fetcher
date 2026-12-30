@@ -68,9 +68,6 @@ NOTAS = {
     ),
 }
 
-#: Tamanho máximo da lista de códigos na descrição, em caracteres.
-LIMITE_CODIGOS = 1500
-RETICENCIAS = "… (lista completa no dicionário da fonte)"
 PARECIDO = 0.9
 
 
@@ -141,21 +138,35 @@ def _linhas_do_dicionario(z: zipfile.ZipFile, ano: int) -> list[tuple[str, ...]]
 
 
 def _dicionario(z: zipfile.ZipFile, ano: int) -> dict[str, Variavel]:
-    """Variáveis do dicionário, por nome (maiúsculas e minúsculas como na fonte)."""
+    """Variáveis do dicionário, por nome (maiúsculas e minúsculas como na fonte).
+
+    Nenhuma linha com nome de pergunta é descartada: ou abre uma variável, ou continua
+    a anterior (a fonte repete o nome da pergunta na linha de um código que passou da
+    quebra, ``Q19`` com a alternativa ``E`` em 2000), ou é um erro.
+    """
     cabecalho: list[tuple[str, str, list[tuple[str, str]]]] = []
     for linha in _linhas_do_dicionario(z, ano):
         nome, enunciado, cat, texto_cat, tamanho, tipo = (*linha, "", "", "", "", "")[
             :6
         ]
-        eh_variavel = re.fullmatch(r"[A-Za-z]\w*", nome.strip()) and (
-            enunciado.strip() or tamanho.strip() or tipo.strip()
-        )
-        if eh_variavel:
+        nome = nome.strip()
+        eh_nome = re.fullmatch(r"[A-Za-z]\w*", nome) is not None
+        descreve = enunciado.strip() or tamanho.strip() or tipo.strip()
+        if eh_nome and descreve:
             cats = [(_codigo(cat), _limpar(texto_cat))] if cat.strip() else []
-            cabecalho.append((nome.strip(), enunciado, cats))
-        elif cabecalho and not nome.strip() and (cat.strip() or texto_cat.strip()):
+            cabecalho.append((nome, enunciado, cats))
+        elif eh_nome and (cat.strip() or texto_cat.strip()):
+            if not cabecalho or cabecalho[-1][0] != nome:
+                raise SystemExit(
+                    f"Enem {ano}: o dicionário repete {nome} fora do lugar, com "
+                    f"alternativa {cat!r} e sem enunciado"
+                )
             cabecalho[-1][2].append((_codigo(cat), _limpar(texto_cat)))
-        elif cabecalho and not nome.strip() and enunciado.strip():
+        elif _PERGUNTA.match(nome):
+            raise SystemExit(f"Enem {ano}: linha de {nome} que o leitor não entende")
+        elif cabecalho and not nome and (cat.strip() or texto_cat.strip()):
+            cabecalho[-1][2].append((_codigo(cat), _limpar(texto_cat)))
+        elif cabecalho and not nome and enunciado.strip():
             # continuação do enunciado (``1º dígito: região;``)
             nome_a, texto_a, cats_a = cabecalho[-1]
             cabecalho[-1] = (nome_a, f"{texto_a} {enunciado}", cats_a)
@@ -322,18 +333,6 @@ def _codigos(p: PerguntaDaEpoca) -> list[str]:
     return itens
 
 
-def _lista_de_codigos(itens: list[str], reservado: int) -> str:
-    texto = "; ".join(itens)
-    if reservado + len(texto) <= LIMITE_CODIGOS:
-        return texto
-    mantidos: list[str] = []
-    for item in itens:
-        if reservado + len("; ".join([*mantidos, item, RETICENCIAS])) > LIMITE_CODIGOS:
-            break
-        mantidos.append(item)
-    return "; ".join([*mantidos, RETICENCIAS])
-
-
 def descricao(p: PerguntaDaEpoca) -> str:
     if all(v is None for v in p.variaveis.values()):
         anos = _rotulo_das_edicoes(list(p.variaveis))
@@ -344,7 +343,7 @@ def descricao(p: PerguntaDaEpoca) -> str:
     texto = f"{enunciado}{fim}"
     if itens:
         prefixo = f"{texto} Códigos: "
-        texto = f"{prefixo}{_lista_de_codigos(itens, len(prefixo) + 1)}."
+        texto = f"{prefixo}{'; '.join(itens)}."
     notas = [
         NOTAS[(ano, cab)]
         for ano, cab in sorted(p.cabecalhos.items())

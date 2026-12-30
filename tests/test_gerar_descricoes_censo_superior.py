@@ -7,6 +7,7 @@ Só a lógica pura, sobre trechos no formato que o ``pdftotext -layout`` entrega
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 import tomllib
 from collections import Counter
@@ -28,39 +29,59 @@ CONTRATO = (
     / "src/inep_fetcher/contratos/censo-educacao-superior.columns.toml"
 )
 
-LEIAME_2003 = """\
- Distribuição do Númerode Vagas para a Area, no 1º e no 2º semestre de 2003, por
- tipo de processo seletivo e por turno- (Q05)
-
-
+HDR = """
                                       Variáveis categóricas
  Nome da variável           Descrição                   Início   Tamanho   Tipo
                                       Categoria Descrição
-                            1º Semestre
-C62011     Vestibular - Diurno                           1009       8     Numérica
-C62012     Vestibular - Noturno                          1017       8     Numérica
-                            2º Semestre
-C62111     Vestibular - Diurno                           1025       8     Numérica
-   Distribuição do Número de alunos novos, por turno e sexo, em 2003 - (Q20)
-
- Nome da variável           Descrição                   Início   Tamanho   Tipo
-C03011     Mudança de Curso - Diurno - Feminino          5809       8     Numérica
 """
 
-LEIAME_2004 = """\
- Distribuição do Número de Vagas para a Area, no 1º e no 2º semestre de 2004, por
- tipo de processo seletivo e por turno- (Q05)
 
- Nome da variável           Descrição                   Início   Tamanho   Tipo
-                            1º Semestre
-C62011     Vestibular - Diurno                           1009       8     Numérica
-"""
+def _var(codigo: str, rotulo: str, inicio: int = 1009) -> str:
+    return f"{codigo:<10} {rotulo:<48}  {inicio}   8   Numérica\n"
 
-LEIAME_2007 = """\
- Número de alunos matriculados, por turno e sexo, em 30/04/2007 - (Q09)
- Nome da variável           Descrição                   Início   Tamanho   Tipo
-C62011     Matrícula - Diurno - Feminino                 1009       8     Numérica
-"""
+
+def _leiame(*blocos: str) -> str:
+    return "DICIONÁRIO DAS VARIÁVEIS\n" + "".join(blocos) + "\n    QUESTIONÁRIOS\n"
+
+
+def _bloco(titulo: str, *vars_: str, sub: str | None = None) -> str:
+    lateral = f"                            {sub}\n" if sub else ""
+    return f"{titulo}\n{HDR}{lateral}" + "".join(vars_)
+
+
+TITULO_Q05 = (
+    "Distribuição do Númerode Vagas para a Area, no 1º e no 2º semestre de 2003, por "
+    "tipo de processo seletivo e por turno- (Q05)"
+)
+LEIAME_2003 = _leiame(
+    _bloco(
+        TITULO_Q05,
+        _var("C62011", "Vestibular - Diurno"),
+        _var("C62012", "Vestibular - Noturno"),
+        sub="1º Semestre",
+    ),
+    _bloco(
+        "   Distribuição do Número de alunos novos, por turno e sexo, em 2003 - (Q20)",
+        _var("C03011", "Mudança de Curso - Diurno - Feminino"),
+    ),
+)
+LEIAME_2004 = _leiame(
+    _bloco(
+        TITULO_Q05.replace("2003", "2004"),
+        _var("C62011", "Vestibular - Diurno"),
+        sub="1º Semestre",
+    )
+)
+LEIAME_2007 = _leiame(
+    _bloco(
+        "Número de alunos matriculados, por turno e sexo, em 30/04/2007 - (Q09)",
+        _var("C62011", "Matrícula - Diurno - Feminino"),
+    )
+)
+
+
+def _um(texto: str, codigo: str, ano: int = 2003):
+    return [e for e in g.parse_leiame(texto, ano) if e.codigo == codigo]
 
 
 def test_parse_acha_questao_titulo_semestre_e_rotulo() -> None:
@@ -74,45 +95,207 @@ def test_parse_acha_questao_titulo_semestre_e_rotulo() -> None:
     )
     # o erro de digitação do Leia-me não vai para a descrição
     assert e.titulo.startswith("Distribuição do Número de Vagas para a Area")
-    assert por_codigo["C62111"].subtitulo == "2º Semestre"
     # outro bloco: a questão muda e o semestre do bloco anterior não passa para ele
     outro = por_codigo["C03011"]
     assert (outro.questao, outro.subtitulo) == ("Q20", None)
 
 
+@pytest.mark.parametrize(
+    ("fim_do_titulo", "questao"),
+    [
+        ("em 2003 - (Q41).", "Q41"),
+        ("em 2004 - ( QC.01).", "QC.01"),
+        ("sexo, no 1º e no 2º semestre de 2004 - Q(54.A3).", "Q54.A3"),
+        ("sexo, no 1º e no 2º semestre de 2007 - Q(03).", "Q03"),
+        ("por sexo - (Q60.A1)", "Q60.A1"),
+        ("por sexo - (Q51 - A).", "Q51-A"),
+        ("em 2004- (Q28A)", "Q28A"),
+        ("em 2004. - ( Q73 ).(Só para IFES ).", "Q73"),
+        ("por sexo - ( Q83- B )", "Q83-B"),
+        ("em 1998 - (Campo 19)", "Campo 19"),
+        ("(Q06)", "Q06"),
+    ],
+)
+def test_cada_formato_de_questao_do_titulo(fim_do_titulo: str, questao: str) -> None:
+    texto = _leiame(
+        _bloco("Bloco anterior - (Q99)", _var("C0001", "Antes")),
+        _bloco(
+            f"Número de alunos, por curso, {fim_do_titulo}", _var("C0002", "Depois")
+        ),
+    )
+    antes, depois = (_um(texto, c)[0] for c in ("C0001", "C0002"))
+    assert antes.questao == "Q99"
+    assert depois.questao == questao
+    # o bloco novo não herda o título do anterior
+    assert depois.titulo.startswith("Número de alunos, por curso")
+    assert "Bloco anterior" not in depois.titulo
+
+
+def test_titulo_quebrado_com_o_cabecalho_no_meio_nao_herda_o_anterior() -> None:
+    texto = _leiame(
+        _bloco("Bloco anterior - (Q99)", _var("C0001", "Antes")),
+        "Distribuição do Número de Candidatos, no 1º e 2º semestres, por turno e por\n"
+        + HDR
+        + "   curso e/ou nas habilitações do curso)- (Q07)\n"
+        + _var("C0002", "Depois"),
+    )
+    depois = _um(texto, "C0002")[0]
+    assert depois.questao == "Q07"
+    assert (
+        "habilitações do curso" in depois.titulo
+        and "Bloco anterior" not in depois.titulo
+    )
+
+
+def test_titulo_sem_questao_conhecido_nao_tem_questao_nem_herda() -> None:
+    texto = _leiame(
+        _bloco("Bloco anterior - (Q71.A)", _var("I0001", "Antes")),
+        _bloco(
+            "Total de Docentes (em exercício e total) da IES, por categoria funcional "
+            "e regime jurídico, no 1º semestre de 2004 - SÓ PÚBLICAS.",
+            _var("I0002", "Depois"),
+        ),
+    )
+    depois = _um(texto, "I0002")[0]
+    assert depois.questao is None and "SÓ PÚBLICAS" in depois.titulo
+
+
+def test_linha_de_aparencia_de_titulo_sem_padrao_conhecido_derruba_o_script() -> None:
+    texto = _leiame(
+        _bloco("Bloco anterior - (Q99)", _var("C0001", "Antes")),
+        _bloco(
+            "Um título novo de bloco que o Leia-me escreve sem a questão no fim",
+            _var("C0002", "Depois"),
+        ),
+    )
+    with pytest.raises(g.ParseError, match="não casa com nenhum padrão conhecido"):
+        g.parse_leiame(texto, 2005)
+
+
+def test_sem_o_titulo_do_dicionario_o_script_falha() -> None:
+    with pytest.raises(g.ParseError, match="sem o título DICIONÁRIO"):
+        g.parse_leiame("nada\n", 2005)
+
+
+def test_titulo_de_arquivo_zera_o_bloco() -> None:
+    texto = _leiame(
+        _bloco("Bloco anterior - (Q99)", _var("C0001", "Antes")),
+        "Dicionário de Váriáveis. Arquivos Associados à Area de Pessoal\n"
+        + HDR
+        + _var("I0002", "Depois"),
+    )
+    depois = _um(texto, "I0002")[0]
+    assert depois.questao is None and depois.titulo == ""
+    assert g.descricao([depois]) is None  # sem contexto seguro: fica a descrição curta
+
+
+def test_categoria_na_mesma_linha_da_variavel_sai_do_rotulo() -> None:
+    linha = "I33071    Atenção Integral ao Jovem      S Sim     4370   1 Alfanumérica\n"
+    texto = _leiame(_bloco("Bloco - (Q93)", linha))
+    (e,) = _um(texto, "I33071")
+    assert e.rotulo == "Atenção Integral ao Jovem"
+
+
+def test_linha_de_categoria_nao_vira_titulo_nem_subtitulo() -> None:
+    categorias = (
+        "                                                          N   Não\n"
+        "                                                          S   Sim\n"
+    )
+    texto = _leiame(
+        _bloco("Bloco A - (Q10)", _var("C0001", "Antes") + categorias),
+        _bloco("Bloco B por turno - (Q11)", _var("C0002", "Depois")),
+    )
+    depois = _um(texto, "C0002")[0]
+    assert depois.titulo == "Bloco B por turno" and depois.subtitulo is None
+    assert "Sim" not in depois.titulo
+
+
 def test_descricao_de_uma_edicao_traz_rotulo_semestre_questao_e_titulo() -> None:
-    entradas = [e for e in g.parse_leiame(LEIAME_2003, 2003) if e.codigo == "C62011"]
-    assert g.descricao(entradas) == (
+    assert g.descricao(_um(LEIAME_2003, "C62011")) == (
         "Vestibular - Diurno. Questão Q05, 1º Semestre: Distribuição do Número de "
         "Vagas para a Area, no 1º e no 2º semestre de 2003, por tipo de processo "
         "seletivo e por turno."
     )
 
 
-def test_mesmo_contexto_em_duas_edicoes_vira_uma_descricao_com_ano_generico() -> None:
-    entradas = [
-        e
-        for texto, ano in ((LEIAME_2003, 2003), (LEIAME_2004, 2004))
-        for e in g.parse_leiame(texto, ano)
-        if e.codigo == "C62011"
-    ]
+def test_so_a_questao_muda_entre_edicoes_nao_e_contexto_diferente() -> None:
+    outra = _leiame(
+        _bloco(
+            TITULO_Q05.replace("2003", "2004").replace("(Q05)", "(Q50)"),
+            _var("C62011", "Vestibular - Diurno"),
+            sub="1º Semestre",
+        )
+    )
+    entradas = _um(LEIAME_2003, "C62011") + _um(outra, "C62011", 2004)
     texto = g.descricao(entradas)
-    assert "O contexto muda" not in texto
+    assert texto is not None and "O contexto muda" not in texto
+    assert "Questão Q05 (2003) ou Q50 (2004), 1º Semestre:" in texto
+    assert texto.endswith(" AAAA é o ano da edição.")
+
+
+def test_mesmo_contexto_em_duas_edicoes_vira_uma_descricao_com_ano_generico() -> None:
+    entradas = _um(LEIAME_2003, "C62011") + _um(LEIAME_2004, "C62011", 2004)
+    texto = g.descricao(entradas)
+    assert texto is not None and "O contexto muda" not in texto
     assert "semestre de AAAA" in texto and texto.endswith(" AAAA é o ano da edição.")
 
 
 def test_contexto_diferente_entre_edicoes_e_dito_por_edicao() -> None:
-    entradas = [
-        e
-        for texto, ano in ((LEIAME_2003, 2003), (LEIAME_2007, 2007))
-        for e in g.parse_leiame(texto, ano)
-        if e.codigo == "C62011"
-    ]
+    entradas = _um(LEIAME_2003, "C62011") + _um(LEIAME_2007, "C62011", 2007)
     texto = g.descricao(entradas)
+    assert texto is not None
     assert texto.startswith(
         "O contexto muda entre as edições. 2003: Vestibular - Diurno."
     )
     assert "2007: Matrícula - Diurno - Feminino. Questão Q09:" in texto
+
+
+def test_rotulos_de_sentido_diferente_nao_se_fundem_por_semelhanca() -> None:
+    def leiame(rotulo: str) -> str:
+        return _leiame(
+            _bloco(
+                "Número de docentes afastados, no 1º semestre - (Q78)",
+                _var("I1131", rotulo),
+            )
+        )
+
+    mestrado = _um(
+        leiame("Número de docentes afastados - Para Mestrado - Na IES"), "I1131"
+    )
+    doutorado = _um(
+        leiame("Número de docentes afastados - Para Doutorado - Na IES"), "I1131", 2004
+    )
+    texto = g.descricao(doutorado + mestrado)
+    assert texto is not None and texto.startswith("O contexto muda entre as edições.")
+    assert "Doutorado" in texto and "Mestrado" in texto
+    masculino = _um(leiame("Total - Outros - Masculino"), "I1131")
+    feminino = _um(leiame("Total - Outros - Feminino"), "I1131", 2004)
+    texto = g.descricao(masculino + feminino)
+    assert texto is not None and "Masculino" in texto and "Feminino" in texto
+
+
+def test_grafia_e_ano_iguais_nao_criam_contexto_novo() -> None:
+    a = _um(
+        _leiame(
+            _bloco(
+                "Número de alunos, no 1º e no 2º semestres de 2003 - (Q05)",
+                _var("C0001", "Concluintes - Diurno"),
+            )
+        ),
+        "C0001",
+    )
+    b = _um(
+        _leiame(
+            _bloco(
+                "Número de alunos, no 1º e no 2º semestre de 2004 - (Q05)",
+                _var("C0001", "Concluintes - Diurno."),
+            )
+        ),
+        "C0001",
+        2004,
+    )
+    texto = g.descricao(a + b)
+    assert texto is not None and "O contexto muda" not in texto
 
 
 def test_reescrever_troca_so_a_descricao_das_colunas_pedidas() -> None:
@@ -139,8 +322,9 @@ def _colunas() -> list[dict[str, object]]:
 def test_contrato_so_repete_a_descricao_de_quem_nao_tem_na_fonte() -> None:
     contagem = Counter(str(c["descricao"]) for c in _colunas())
     repetidas = {d: n for d, n in contagem.items() if n > 1}
-    assert set(repetidas) <= {g.SEM_DESCRICAO}, list(repetidas)[:3]
-    assert repetidas[g.SEM_DESCRICAO] == 65
+    # as 65 sem descrição na fonte e as poucas com a descrição curta anterior
+    assert g.SEM_DESCRICAO in repetidas and repetidas[g.SEM_DESCRICAO] == 65
+    assert sum(n for d, n in repetidas.items() if d != g.SEM_DESCRICAO) <= 10
 
 
 def test_contrato_coluna_de_codigo_traz_questao_e_rotulo() -> None:
@@ -159,3 +343,36 @@ def test_contrato_nomes_tipos_e_fontes_nao_mudam_com_as_descricoes() -> None:
         ]
         == 2
     )
+
+
+def test_contrato_a_questao_de_cada_bloco_e_a_do_pdf() -> None:
+    d = {str(c["nome"]): str(c["descricao"]) for c in _colunas()}
+    assert "Questão Q54.A3" in d["c109054"]
+    assert "Questão Q03" in d["c201052"]
+    assert "QC.01" in d["c138045"] and "Q41" in d["c138045"]
+    assert (
+        "2000: Número de Alunos Concluintes - Diurno - Feminino. Questão Q12"
+        in d["c1311"]
+    )
+
+
+def test_contrato_rotulos_de_sentido_diferente_ficam_em_grupos_diferentes() -> None:
+    d = {str(c["nome"]): str(c["descricao"]) for c in _colunas()}
+    i1131 = d["i1131"]
+    assert "2001 a 2003: " in i1131 and "Para Doutorado" in i1131
+    assert re.search(r"2005 e 2006: .*Para Mestrado", i1131)
+    c85170 = d["c85170"]
+    assert "Feminino - Noturno" in c85170 and "Masculino - Noturno" in c85170
+    assert c85170.startswith("O contexto muda entre as edições.")
+
+
+def test_contrato_sem_categoria_nem_cabecalho_de_pagina_na_descricao() -> None:
+    for c in _colunas():
+        d = str(c["descricao"])
+        assert not re.search(r"\b[SN] (Sim|Não)\b", d), c["nome"]
+        assert not re.search(
+            r"Dicionário de |Microdados do Censo|Variáveis categ", d
+        ), c["nome"]
+        assert not re.search(
+            r"\bC\d{4,}\b|\bI\d{4,}\b", d.split(". O dicionário da fonte")[0]
+        ), c["nome"]

@@ -77,12 +77,13 @@ def test_diferenca_so_de_grafia_nao_cria_variante() -> None:
     assert len(g._variantes({2005: "Em 1988", 2006: "Em 1989"})) == 2
 
 
-def test_lista_de_codigos_longa_e_cortada_com_reticencias() -> None:
+def test_lista_de_codigos_nunca_e_cortada() -> None:
     codigos = tuple((str(i), "x" * 100) for i in range(40))
     p = _pergunta("2009", {2009: _var("Longa", *codigos)})
     texto = g.descricao(p)
-    assert len(texto) <= g.LIMITE_CODIGOS + 5
-    assert g.RETICENCIAS in texto
+    assert all(f"{i} = " in texto for i in range(40))
+    assert "…" not in texto
+    assert len(texto) > 4000
 
 
 def test_reescrever_troca_as_colunas_geradas_e_e_idempotente() -> None:
@@ -104,3 +105,55 @@ def test_reescrever_troca_as_colunas_geradas_e_e_idempotente() -> None:
     assert 'nome_na_fonte = ["Q1 (1998)"]' in um
     assert 'nome = "resposta_questao_001"' in um and 'nome = "sexo"' in um
     assert g.reescrever_contrato(um, [p]) == um
+
+
+def _linhas(*linhas: tuple[str, ...]):
+    return lambda z, ano: [tuple(c) for c in linhas]
+
+
+def test_nome_repetido_numa_linha_de_alternativa_continua_a_pergunta(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """``Q19`` com a alternativa ``E`` e sem enunciado (dicionário de 2000)."""
+    monkeypatch.setattr(
+        g,
+        "_linhas_do_dicionario",
+        _linhas(
+            ("Q19", "Área que o pai trabalha", "A", "Na agricultura", "1", "Alfa"),
+            ("", "", "D", "Como empregado", "", ""),
+            ("Q19", "", "E", "Como funcionário do governo", "", ""),
+            ("", "", "F", "Profissional liberal", "", ""),
+            ("Q20", "Posição do pai", "A", "Gerente", "1", "Alfa"),
+        ),
+    )
+    dicionario = g._dicionario(None, 2000)
+    assert [c for c, _ in dicionario["Q19"].codigos] == ["A", "D", "E", "F"]
+    assert [c for c, _ in dicionario["Q20"].codigos] == ["A"]
+
+
+def test_nome_repetido_fora_do_lugar_derruba_o_gerador(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        g,
+        "_linhas_do_dicionario",
+        _linhas(
+            ("Q19", "Área", "A", "Na agricultura", "1", "Alfa"),
+            ("Q20", "Posição", "A", "Gerente", "1", "Alfa"),
+            ("Q19", "", "E", "Como funcionário", "", ""),
+        ),
+    )
+    with pytest.raises(SystemExit, match="repete Q19 fora do lugar"):
+        g._dicionario(None, 2000)
+
+
+def test_contrato_gravado_nao_perde_codigo_do_dicionario() -> None:
+    import tomllib
+
+    texto = (
+        Path(__file__).parents[1] / "src/inep_fetcher/contratos/enem.columns.toml"
+    ).read_text(encoding="utf-8")
+    d = {c["nome"]: c["descricao"] for c in tomllib.loads(texto)["coluna"]}
+    assert "E = Como funcionário do governo federal" in d["resposta_questao_2000_019"]
+    for nome in ("resposta_questao_2005_2008_023", "resposta_questao_2005_2008_047"):
+        assert "G = " in d[nome] and "H = " in d[nome] and "…" not in d[nome]

@@ -10,16 +10,25 @@ edição, monta a descrição de cada coluna com rótulo, semestre, questão e t
 bloco e a grava em ``src/inep_fetcher/contratos/censo-educacao-superior.columns.toml``.
 Nenhum nome, tipo ou ``nome_na_fonte`` muda.
 
-- Coluna que está em mais de uma edição com o contexto igual: uma descrição só. Com
-  contexto diferente (a mesma coluna é outra pergunta numa edição), a descrição
-  lista o contexto de cada grupo de edições. Nos textos de mais de uma edição o ano da
-  edição vira ``AAAA`` (e o anterior, ``AAAA-1``).
-- Coluna sem entrada no ``Leia-me`` (de 2009 em diante, ou sem código) fica como está,
-  salvo as que repetiam a descrição de outra: essas ganham a tabela do dicionário em
-  XLSX (``AJUSTES``).
+Regras:
+
+- O bloco de cada variável é o que o ``Leia-me`` escreve acima dela. O título pode
+  quebrar em várias linhas, com o cabeçalho da tabela no meio. Toda linha entre duas
+  variáveis tem de ser reconhecida (título com questão, título sem questão da lista
+  ``TITULOS_SEM_QUESTAO``, cabeçalho da tabela, título de arquivo, rótulo de categoria
+  ou subtítulo curto); uma linha de aparência de título que não casa com nenhum padrão
+  **derruba o script** (``ParseError``), em vez de herdar o título do bloco anterior.
+- Duas edições têm o mesmo contexto quando o rótulo, o título e o subtítulo são iguais
+  depois de normalizar grafia, pontuação e o ano da edição (``AAAA``). Semelhança de
+  texto não decide: ``Mestrado`` e ``Doutorado`` são diferentes. O número da questão
+  não separa contextos; ele aparece por edição quando muda.
+- A coluna que tem uma entrada sem título, ou que o ``Leia-me`` não traz, fica com a
+  descrição que já tinha: sem contexto seguro, a descrição curta anterior.
 - ``Sem descrição no dicionário publicado pela fonte.`` fica como está.
 
-Precisa do ``pdftotext`` (poppler) e do ``fastexcel`` (extra ``analysis``)::
+Precisa do ``pdftotext`` (poppler) e do ``fastexcel`` (extra ``analysis``). Para
+regenerar do zero, parta do contrato anterior a esta ferramenta (as colunas sem
+contexto seguro conservam a descrição do arquivo que se lê)::
 
     python scripts/gerar_descricoes_censo_superior.py <pasta do bruto do censo superior>
 """
@@ -27,7 +36,6 @@ Precisa do ``pdftotext`` (poppler) e do ``fastexcel`` (extra ``analysis``)::
 from __future__ import annotations
 
 import argparse
-import difflib
 import json
 import re
 import shutil
@@ -49,12 +57,11 @@ CONTRATO = (
 )
 
 #: Edições cujo ``Leia-me`` em PDF traz o dicionário das variáveis.
-EDICOES_PDF = range(1995, 2009)
+EDICOES_PDF = range(1998, 2009)
 #: Edições cujo dicionário é uma planilha.
 EDICOES_XLSX = range(2009, 2026)
 
 SEM_DESCRICAO = "Sem descrição no dicionário publicado pela fonte."
-PARECIDO = 0.9
 
 #: Linha de variável do dicionário: código, rótulo, posição inicial e tamanho (o tipo,
 #: às vezes cortado pelo PDF, é opcional).
@@ -62,21 +69,50 @@ _VARIAVEL = re.compile(
     r"^\s*(?P<cod>[A-Za-z][A-Za-z0-9_]{1,24})\s{2,}(?P<rotulo>\S.*?)\s{2,}"
     r"(?P<ini>\d{1,6})\s+(?P<tam>\d{1,3})(?:\s+\S+)?\s*$"
 )
-#: Fim do título de um bloco: ``(Q05)``, ``(Q78-C)``, ``(Campo 19)``.
-_QUESTAO = re.compile(
-    r"\(\s*(?P<q>Q\s?\d+(?:\s*-\s*[A-Za-z0-9]+)?[A-Za-z]?|Campo\s*\d+[A-Za-z]?)\s*\)\s*$",
-    re.IGNORECASE,
+#: Linha de variável sem o espaço duplo que a separa do código (``Nome Rótulo 4370 1
+#: Alfanumérica``): não é lida, e não pode virar subtítulo.
+_VARIAVEL_COLADA = re.compile(
+    r"\s\d{1,6}\s+\d{1,3}\s+(?:Num[ée]rica|Alfanum[ée]rica)\s*$"
 )
+#: Linha que começa com o código de uma variável cujo rótulo caiu em outra linha.
+_CODIGO_SOLTO = re.compile(r"^[CI]\d{3,}\b")
 _CODIGO_NUMERICO = re.compile(r"^[CI]\d+(?:_[A-Za-z]+)?$", re.IGNORECASE)
-#: Linhas do cabeçalho de página e da tabela que não são subtítulo.
+
+#: Cabeçalho da tabela (``Variáveis categóricas``, ``Nome da variável``...).
 _CABECALHO = re.compile(
-    r"vari[aá]veis\s+categ|nome da vari|^\s*categoria|^\s*descri[cç][aã]o\s*$|"
-    r"dicion[aá]rio|dados da educa|pasta\s*:|microdados do censo|^\s*\d+\s*$|"
-    r"in[ií]cio|tamanho|^\s*[A-Za-z0-9]{1,2}\s{2,}\S|question[aá]rio|observa",
+    r"vari[aá]veis\s+categ|^\s*nome\s+da\s+vari|^\s*categoria\s+descri|"
+    r"^\s*descri[cç][aã]o\s+in[ií]cio|^\s*vari[aá]vel\s+categoria",
     re.IGNORECASE,
 )
-_SEMESTRE = re.compile(r"\d+º\s*semestre", re.IGNORECASE)
-_SUBTITULO_MAX = 60
+#: Questão no fim do título: ``(Q41)``, ``(Q41).``, ``(QC.01).``, ``Q(54.A3).``,
+#: ``Q(03).``, ``(Q60.A1)``, ``(Q51 - A).``, ``(Q28A)``, ``( Q73 ).(Só para IFES ).``,
+#: ``(Campo 19)`` e ``(Bloco 1)``.
+_QUESTAO = re.compile(
+    r"\(\s*(?P<a>QC\s*\.\s*\d+|Q\s*\d+[A-Za-z]?(?:\s*[-.]\s*[A-Za-z0-9]+)?"
+    r"|Campo\s*\d+|Bloco\s*\d+)\s*\)"
+    r"|\bQ\s*\(\s*(?P<b>\d+(?:\.[A-Za-z0-9]+)?)\s*\)",
+    re.IGNORECASE,
+)
+#: Título de arquivo ou de seção do dicionário (não é bloco de questão).
+_ARQUIVO = re.compile(
+    r"dicion[aá]rio de v[aá]ri|dicion[aá]rio das vari|pasta\s*:|dados da educa|"
+    r"dicion[aá]rio de dados|\barquivo\s*:|[–-] cursos? |[–-] dados sobre|"
+    r"CURSOS (DE GRADUA|SEQ)|^INSTITU[IÍ]|^Gradua[cç][aã]o_|^Forme|^Secomple|"
+    r"^Institu[ií][cç][oõ]es? [–-]|^Instituicao? [–-]|^Dados_Institu",
+    re.IGNORECASE,
+)
+#: Títulos de bloco que o ``Leia-me`` escreve sem o número da questão.
+TITULOS_SEM_QUESTAO = (
+    re.compile(r"SÓ (INSTITU[IÍ][ÇC][OÕ]ES )?(PÚBLICAS|PRIVADAS)\.?$"),
+    re.compile(
+        r"^Número (de )?funcion[aá]rios t[eé]cnico-administrativos, do quadro da IES, "
+        r"por (grau de formação e nível contratado|sexo), \(em 30/04/\d{4}\)$"
+    ),
+)
+_SEMESTRE = re.compile(r"^(?:[\w ]+ - )?\d+º\s*semestre$", re.IGNORECASE)
+_TITULO_LONGO = 70
+_LEAD_LATERAL = 70
+_FRAGMENTO = 25
 
 #: Erros de digitação do ``Leia-me`` que não valem ser repetidos na descrição.
 TEXTOS = (
@@ -87,9 +123,17 @@ TEXTOS = (
     ("Instituíções", "Instituições"),
     ("INSTITUÍÇÕES", "INSTITUIÇÕES"),
 )
+#: Grafias que o ``Leia-me`` troca de uma edição para outra sem mudar o sentido: depois
+#: de normalizadas, os textos são iguais (``semestres`` e ``semestre``, por exemplo).
+EQUIVALENCIAS = (
+    (r"\bsemestres\b", "semestre"),
+    (r"\b1 ?o\b", "1"),
+    (r"\bno 1 e no 2\b", "no 1 e 2"),
+    (r"\bpolo\b", "pólo"),
+)
 
-#: Colunas cujo dicionário repete a descrição de outra coluna: código da fonte ->
-#: (texto que vale no lugar do dicionário, ressalva com a evidência).
+#: Colunas sem entrada no ``Leia-me`` cujo dicionário repetia a descrição de outra:
+#: código da fonte -> (texto que vale no lugar do dicionário, ressalva com a evidência).
 AJUSTES: dict[str, tuple[str, str]] = {
     "QT_INGR_VEST_MASC_DIURNO": (
         "Quantidade de ingressantes no vestibular do sexo masculino do turno diurno.",
@@ -106,6 +150,31 @@ AJUSTES: dict[str, tuple[str, str]] = {
         "cursos semipresenciais.",
     ),
 }
+#: Colunas de 2009 em diante que repetiam a descrição de outra e ganham a tabela do
+#: dicionário em XLSX (``Tabela de IES``, ``Tabela de Local Oferta``...).
+COM_TABELA_DO_DICIONARIO = frozenset(
+    {
+        "QT_ING_NRPFIES",
+        "QT_MAT_NRPFIES",
+        "QT_CONC_NRPFIES",
+        "DS_NUMERO_ENDERECO_IES",
+        "DS_COMPLEMENTO_ENDERECO_IES",
+        "NO_BAIRRO_IES",
+        "NU_CEP_IES",
+        "QT_ING_FIN_NAOREEMB_PROG_IES",
+        "QT_MAT_FIN_NAOREEMB_PROG_IES",
+        "QT_CONC_FIN_NAOREEMB_PROG_IES",
+        "QT_INSC_VAGA_NOVA_EAD",
+        "DS_NUMERO_ENDERECO_LO",
+        "DS_COMPLEMENTO_ENDERECO_LO",
+        "NO_BAIRRO_LO",
+        "NU_CEP_LO",
+    }
+)
+
+
+class ParseError(Exception):
+    """Linha de aparência de título de bloco que nenhum padrão conhecido reconhece."""
 
 
 @dataclass(frozen=True)
@@ -156,53 +225,168 @@ def _corrigir(texto: str) -> str:
     return re.sub(r"\s+", " ", texto).strip()
 
 
-def parse_leiame(texto: str, edicao: int) -> list[Entrada]:
-    """Variáveis do dicionário do ``Leia-me``, com o bloco em que cada uma está."""
-    entradas: list[Entrada] = []
+def _rotulo_da_linha(rotulo: str) -> str:
+    """O rótulo sem as categorias que o PDF escreve na mesma linha (``S Sim``)."""
+    partes = re.split(r"\s{2,}", rotulo.strip())
+    mantidas = [partes[0]]
+    for parte in partes[1:]:
+        if not re.fullmatch(r"[A-Za-z0-9]{1,3}\s+\S.{0,40}", parte):
+            mantidas.append(parte)
+    return _corrigir(" ".join(mantidas))
+
+
+# --- blocos ---------------------------------------------------------------------------
+
+
+def _questao(texto: str) -> tuple[str | None, str]:
+    """``(questão normalizada, texto sem ela)`` pela última questão do título."""
+    achadas = list(_QUESTAO.finditer(texto))
+    if not achadas:
+        return None, texto
+    m = achadas[-1]
+    if m["b"]:  # ``Q(54.A3)``: o número está dentro dos parênteses
+        return "Q" + m["b"].upper(), texto[: m.start()] + " " + texto[m.end() :]
+    bruto = re.sub(r"\s+", "", m["a"])
+    if bruto[:5].lower() == "campo":
+        questao = "Campo " + bruto[5:]
+    elif bruto[:5].lower() == "bloco":
+        questao = "Bloco " + bruto[5:]
+    else:
+        questao = (
+            bruto.upper() if bruto[:2].upper() == "QC" else "Q" + bruto[1:].upper()
+        )
+    sem = texto[: m.start()] + " " + texto[m.end() :]
+    return questao, sem
+
+
+def _limpar_titulo(texto: str) -> str:
+    texto = _corrigir(texto)
+    texto = re.sub(r"\s+([,.;)])", r"\1", texto)
+    return texto.strip(" -–.;,")
+
+
+@dataclass
+class _Bloco:
     questao: str | None = None
-    titulo = ""
+    titulo: str = ""
     subtitulo: str | None = None
-    anteriores: list[str] = []
+
+
+def _lateral(texto: str, recuo: int) -> bool:
+    """Linha das colunas de categoria ou subtítulo centralizado, à direita."""
+    return recuo >= _LEAD_LATERAL and len(texto) < _TITULO_LONGO - 10
+
+
+def _categoria(texto: str) -> bool:
+    return bool(re.fullmatch(r"[A-Za-z0-9]{1,3}\s+\S.{0,40}", texto))
+
+
+def _fechar_intervalo(
+    linhas: list[tuple[str, int]], bloco: _Bloco, edicao: int, tem_cabecalho: bool
+) -> None:
+    """Atualiza o bloco com o texto entre duas variáveis, ou falha se não o entende."""
+    textos: list[str] = []
+    laterais: list[str] = []
+    arquivo = False
+    for texto, recuo in linhas:
+        if _VARIAVEL_COLADA.search(texto) or _CODIGO_SOLTO.match(texto):
+            continue
+        if _ARQUIVO.search(texto):
+            # título de arquivo: o bloco anterior acaba e o que veio antes dele no
+            # intervalo (fragmentos do próprio título do arquivo) não é título de bloco
+            arquivo = True
+            textos = []
+        elif _QUESTAO.search(texto):
+            textos.append(texto)
+        elif (
+            _SEMESTRE.match(texto)
+            or _lateral(texto, recuo)
+            or (_categoria(texto) and recuo >= 20)
+        ):
+            laterais.append(texto)
+        else:
+            textos.append(texto)
+    if arquivo:
+        bloco.questao, bloco.titulo, bloco.subtitulo = None, "", None
+        # quebra do título do arquivo (``em 2000.``): curta e sem questão
+        while textos and len(textos[0]) < _FRAGMENTO and not _QUESTAO.search(textos[0]):
+            textos.pop(0)
+        if not any(_QUESTAO.search(t) for t in textos):
+            textos = []
+    cru = " ".join(textos)
+    if cru.strip():
+        _aplicar_texto(cru, bloco, edicao, tem_cabecalho)
+    for lateral in laterais:
+        if _SEMESTRE.match(lateral) or lateral.isupper():
+            bloco.subtitulo = _corrigir(lateral)
+
+
+def _aplicar_texto(cru: str, bloco: _Bloco, edicao: int, tem_cabecalho: bool) -> None:
+    questao, resto = _questao(cru)
+    titulo = _limpar_titulo(resto)
+    if questao is not None:
+        bloco.questao, bloco.titulo, bloco.subtitulo = questao, titulo, None
+    elif any(p.search(titulo) for p in TITULOS_SEM_QUESTAO):
+        bloco.questao, bloco.titulo, bloco.subtitulo = None, titulo, None
+    elif not tem_cabecalho and len(titulo) <= _TITULO_LONGO:
+        bloco.subtitulo = titulo
+    else:
+        raise ParseError(
+            f"Censo {edicao}: linha que parece título de bloco e não casa com nenhum "
+            f"padrão conhecido: {titulo[:200]!r}"
+        )
+    if re.search(r"Dicion|Microdados do Censo|Variáveis categ|Nome da var", titulo):
+        raise ParseError(f"Censo {edicao}: cabeçalho de página no título: {titulo!r}")
+
+
+def parse_leiame(texto: str, edicao: int) -> list[Entrada]:
+    """Variáveis do dicionário do ``Leia-me``, com o bloco em que cada uma está.
+
+    Raises:
+        ParseError: Há texto de aparência de título que nenhum padrão conhecido
+            reconhece (o bloco seguinte herdaria o título do anterior).
+    """
+    inicio = re.search(r"(?m)^\s*DICION[ÁA]RIO DAS VARI[ÁA]VEIS\s*$", texto)
+    if inicio is None:
+        raise ParseError(f"Censo {edicao}: sem o título DICIONÁRIO DAS VARIÁVEIS")
+    fim = re.search(r"(?m)^\s*QUESTION[ÁA]RIOS?\b", texto[inicio.end() :])
+    if fim is None:
+        raise ParseError(
+            f"Censo {edicao}: sem o título QUESTIONÁRIO(S) depois do dicionário"
+        )
+    texto = texto[inicio.start() : inicio.end() + fim.start()]
+    entradas: list[Entrada] = []
+    bloco = _Bloco()
+    intervalo: list[tuple[str, int]] = []
+    tem_cabecalho = False
     for linha in texto.splitlines():
+        if not linha.strip():
+            continue
         m = _VARIAVEL.match(linha)
-        if m is not None:
-            entradas.append(
-                Entrada(
-                    edicao,
-                    m["cod"].upper(),
-                    _corrigir(m["rotulo"]),
-                    questao,
-                    titulo,
-                    subtitulo,
+        if m is None:
+            if _CABECALHO.search(linha):
+                tem_cabecalho = True
+            else:
+                intervalo.append(
+                    (
+                        re.sub(r"\s+", " ", linha.strip()),
+                        len(linha) - len(linha.lstrip()),
+                    )
                 )
+            continue
+        _fechar_intervalo(intervalo, bloco, edicao, tem_cabecalho)
+        intervalo, tem_cabecalho = [], False
+        entradas.append(
+            Entrada(
+                edicao,
+                m["cod"].upper(),
+                _rotulo_da_linha(m["rotulo"]),
+                bloco.questao,
+                bloco.titulo,
+                bloco.subtitulo,
             )
-            anteriores = []
-            continue
-        corrida = linha.strip()
-        if not corrida:
-            anteriores = []
-            continue
-        fim = _QUESTAO.search(corrida)
-        if fim is not None:
-            partes = [*anteriores, corrida[: fim.start()]]
-            titulo = _corrigir(" ".join(partes)).strip(" -–")
-            questao = re.sub(r"\s+", " ", fim["q"]).upper()
-            if questao.startswith("CAMPO"):
-                questao = "Campo " + questao.split()[-1]
-            subtitulo = None
-            anteriores = []
-            continue
-        anteriores = [*anteriores, corrida][-3:]
-        if titulo and _subtitulo(corrida):
-            subtitulo = _corrigir(corrida)
+        )
     return entradas
-
-
-def _subtitulo(linha: str) -> bool:
-    """A linha, entre as variáveis de um bloco, que muda o contexto (semestre etc.)."""
-    if len(linha) > _SUBTITULO_MAX or _CABECALHO.search(linha):
-        return False
-    return bool(_SEMESTRE.search(linha)) or linha.isupper() or "-" in linha
 
 
 # --- descrição ------------------------------------------------------------------------
@@ -218,26 +402,13 @@ def _com_ano_generico(texto: str, ano: int) -> str:
     return re.sub(rf"(?<!\d){ano - 1}(?!\d)", "AAAA-1", texto)
 
 
-def _chave(texto: str) -> str:
-    return re.sub(r"[\W_]+", " ", _sem_acento(texto)).strip()
-
-
-def _parecidos(a: str, b: str) -> bool:
-    if re.findall(r"\d+", a) != re.findall(r"\d+", b):
-        return False
-    return difflib.SequenceMatcher(None, _chave(a), _chave(b)).ratio() >= PARECIDO
-
-
-def _mesmo_contexto(a: Entrada, b: Entrada) -> bool:
-    """Mesma questão, semestre, rótulo e título, a menos de grafia e do ano."""
-    if a.questao != b.questao:
-        return False
-    if _chave(a.subtitulo or "") != _chave(b.subtitulo or ""):
-        return False
-    return all(
-        _parecidos(_com_ano_generico(x, a.edicao), _com_ano_generico(y, b.edicao))
-        for x, y in ((a.rotulo, b.rotulo), (a.titulo, b.titulo))
-    )
+def _forma(texto: str, ano: int) -> str:
+    """Texto normalizado para comparar: grafia, pontuação e ano da edição iguais."""
+    texto = _sem_acento(_com_ano_generico(texto, ano))
+    texto = re.sub(r"[\W_]+", " ", texto).strip()
+    for padrao, troca in EQUIVALENCIAS:
+        texto = re.sub(padrao, troca, texto)
+    return texto
 
 
 def _rotulo_das_edicoes(anos: list[int]) -> str:
@@ -249,21 +420,40 @@ def _rotulo_das_edicoes(anos: list[int]) -> str:
     return ", ".join(map(str, anos[:-1])) + f" e {anos[-1]}"
 
 
+def _contexto(e: Entrada) -> tuple[str, str, str]:
+    return (
+        _forma(e.rotulo, e.edicao),
+        _forma(e.titulo, e.edicao),
+        _forma(e.subtitulo or "", e.edicao),
+    )
+
+
 def _grupos(entradas: list[Entrada]) -> list[list[Entrada]]:
     """Agrupa as entradas de mesmo contexto, na ordem da primeira edição de cada uma."""
-    grupos: list[list[Entrada]] = []
+    por_contexto: dict[tuple[str, str, str], list[Entrada]] = {}
     for e in sorted(entradas, key=lambda e: e.edicao):
-        for g in grupos:
-            if _mesmo_contexto(g[-1], e):
-                g.append(e)
-                break
-        else:
-            grupos.append([e])
-    return grupos
+        por_contexto.setdefault(_contexto(e), []).append(e)
+    return list(por_contexto.values())
 
 
-def _frase(e: Entrada, generico: bool) -> str:
+def _questoes(grupo: list[Entrada]) -> str | None:
+    """``Q50 (2001 a 2006) ou Q09 (2007 e 2008)``, ou só a questão, se for uma."""
+    por_questao: dict[str, list[int]] = {}
+    for e in grupo:
+        if e.questao:
+            por_questao.setdefault(e.questao, []).append(e.edicao)
+    if not por_questao:
+        return None
+    if len(por_questao) == 1:
+        return next(iter(por_questao))
+    return " ou ".join(
+        f"{q} ({_rotulo_das_edicoes(a)})" for q, a in por_questao.items()
+    )
+
+
+def _frase(grupo: list[Entrada], generico: bool) -> str:
     """``Rótulo. Questão Q05, 1º Semestre: título do bloco.``"""
+    e = grupo[-1]
     rotulo, titulo, subtitulo = e.rotulo, e.titulo, e.subtitulo or ""
     if generico:
         rotulo = _com_ano_generico(rotulo, e.edicao)
@@ -272,11 +462,12 @@ def _frase(e: Entrada, generico: bool) -> str:
     rotulo = rotulo.rstrip(" .;,")
     rotulo = rotulo[:1].upper() + rotulo[1:]
     contexto = []
-    if e.questao:
+    questao = _questoes(grupo)
+    if questao:
         contexto.append(
-            e.questao if e.questao.startswith("Campo") else f"Questão {e.questao}"
+            questao if questao.startswith(("Campo", "Bloco")) else f"Questão {questao}"
         )
-    if subtitulo and _chave(subtitulo) not in _chave(rotulo):
+    if subtitulo and _forma(subtitulo, 0) not in _forma(rotulo, 0):
         contexto.append(subtitulo)
     cabeca = ", ".join(contexto)
     titulo = titulo.rstrip(" .;,")
@@ -287,13 +478,14 @@ def _frase(e: Entrada, generico: bool) -> str:
     return f"{rotulo}."
 
 
-def descricao(entradas: list[Entrada]) -> str:
-    """Descrição da coluna a partir de tudo o que as edições dizem dela."""
+def descricao(entradas: list[Entrada]) -> str | None:
+    """Descrição pelo que as edições dizem da coluna; ``None`` sem contexto seguro."""
+    if any(not e.titulo for e in entradas):
+        return None
     edicoes = sorted({e.edicao for e in entradas})
     generico = len(edicoes) > 1
     grupos = _grupos(entradas)
-    # o texto de um grupo é o da edição mais recente dele
-    textos = [(sorted({e.edicao for e in g}), _frase(g[-1], generico)) for g in grupos]
+    textos = [(sorted({e.edicao for e in g}), _frase(g, generico)) for g in grupos]
     textos.sort(key=lambda t: t[0][0])
     if len(textos) == 1:
         texto = textos[0][1]
@@ -405,21 +597,31 @@ def reescrever(texto: str, novas: dict[str, str]) -> tuple[str, int]:
 
 def descricoes_novas(
     texto: str, por_codigo: dict[str, list[Entrada]], bruto: Path
-) -> dict[str, str]:
-    """``nome`` da coluna -> descrição nova, nas colunas que o dicionário descreve."""
+) -> tuple[dict[str, str], list[str]]:
+    """``(nome -> descrição nova, nomes que ficam como estão sem contexto seguro)``."""
     colunas = tomllib.loads(texto)["coluna"]
-    repetidas = _descricoes_repetidas(colunas)
     novas: dict[str, str] = {}
+    sem_contexto: list[str] = []
     for c in colunas:
         entradas = [
             e for cod in c["nome_na_fonte"] for e in por_codigo.get(cod.upper(), [])
         ]
         codigo = c["nome_na_fonte"][0].upper()
+        if c["descricao"] == SEM_DESCRICAO:
+            continue
         if entradas and _CODIGO_NUMERICO.match(codigo):
-            novas[c["nome"]] = descricao(entradas)
-        elif c["descricao"] in repetidas:
-            novas[c["nome"]] = _ajuste(c, entradas, codigo, bruto)
-    return _distinguir({n: d for n, d in novas.items() if d}, colunas)
+            nova = descricao(entradas)
+            if nova is None:
+                sem_contexto.append(c["nome"])
+            else:
+                novas[c["nome"]] = nova
+        elif codigo in AJUSTES:
+            novas[c["nome"]] = " ".join(AJUSTES[codigo])
+        elif codigo in COM_TABELA_DO_DICIONARIO:
+            nova = descricao_do_xlsx(codigo, bruto)
+            if nova:
+                novas[c["nome"]] = nova
+    return _distinguir(novas, colunas), sem_contexto
 
 
 def _distinguir(
@@ -448,33 +650,18 @@ def _distinguir(
     return saida
 
 
-def _ajuste(
-    c: dict[str, object], entradas: list[Entrada], codigo: str, bruto: Path
-) -> str:
-    if codigo in AJUSTES:
-        texto, ressalva = AJUSTES[codigo]
-        return f"{texto} {ressalva}"
-    if entradas:
-        return descricao(entradas)
-    return descricao_do_xlsx(codigo, bruto) or str(c["descricao"])
-
-
-def _descricoes_repetidas(colunas: list[dict[str, object]]) -> set[str]:
-    contagem: dict[str, int] = defaultdict(int)
-    for c in colunas:
-        contagem[str(c["descricao"])] += 1
-    return {d for d, n in contagem.items() if n > 1 and d != SEM_DESCRICAO}
-
-
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("bruto", type=Path, help="pasta do bruto do censo superior")
     ap.add_argument("--sem-gravar", action="store_true", help="não altera o contrato")
     args = ap.parse_args(argv)
     texto = CONTRATO.read_text(encoding="utf-8")
-    novas = descricoes_novas(texto, ler_entradas(args.bruto), args.bruto)
+    novas, sem_contexto = descricoes_novas(texto, ler_entradas(args.bruto), args.bruto)
     resultado, mudou = reescrever(texto, novas)
-    print(f"{len(novas)} colunas com descrição nova, {mudou} mudaram")
+    print(
+        f"{len(novas)} colunas com descrição nova, {mudou} mudaram; "
+        f"{len(sem_contexto)} ficam com a descrição anterior (sem contexto seguro)"
+    )
     if not args.sem_gravar:
         CONTRATO.write_text(resultado, encoding="utf-8")
     return 0
