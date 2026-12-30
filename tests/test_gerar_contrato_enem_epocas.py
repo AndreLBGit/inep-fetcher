@@ -32,12 +32,12 @@ def _var(enunciado: str, *codigos: tuple[str, str]) -> object:
 
 def test_pergunta_com_codigos() -> None:
     p = _pergunta("1998", {1998: _var("Sexo", ("A", "Feminino"), ("B", "Masculino"))})
-    assert g.descricao(p) == "Sexo. Códigos: A = Feminino; B = Masculino."
+    assert g.descricao(p) == "Sexo. Códigos: A = Feminino; B = Masculino. Edição 1998."
 
 
 def test_enunciado_que_termina_em_interrogacao_nao_ganha_ponto() -> None:
     p = _pergunta("2009", {2009: _var("Qual o seu sexo?", ("A", "Feminino"))})
-    assert g.descricao(p) == "Qual o seu sexo? Códigos: A = Feminino."
+    assert g.descricao(p) == "Qual o seu sexo? Códigos: A = Feminino. Edição 2009."
 
 
 def test_escala_com_codigos_sem_texto_vira_um_conjunto() -> None:
@@ -45,7 +45,7 @@ def test_escala_com_codigos_sem_texto_vira_um_conjunto() -> None:
         "2001",
         {2001: _var("Nota", ("1", "Nota"), ("2", ""), ("3", ""))},
     )
-    assert g.descricao(p) == "Nota. Códigos: 1, 2, 3 = Nota."
+    assert g.descricao(p) == "Nota. Códigos: 1, 2, 3 = Nota. Edição 2001."
 
 
 def test_pergunta_sem_entrada_no_dicionario_diz_que_nao_ha() -> None:
@@ -57,7 +57,7 @@ def test_pergunta_sem_entrada_no_dicionario_diz_que_nao_ha() -> None:
 
 def test_codigo_que_muda_entre_edicoes_da_epoca_traz_uma_variante_por_edicao() -> None:
     p = _pergunta(
-        "2005_2008",
+        "2005",
         {
             2005: _var("Renda", ("A", "Até R$ 300,00")),
             2006: _var("Renda", ("A", "Até R$300,00")),
@@ -65,7 +65,8 @@ def test_codigo_que_muda_entre_edicoes_da_epoca_traz_uma_variante_por_edicao() -
         },
     )
     assert g.descricao(p) == (
-        "Renda. Códigos: A = Até R$300,00 (2005 e 2006) / Até R$ 380,00 (2007)."
+        "Renda. Códigos: A = Até R$300,00 (2005 e 2006) / Até R$ 380,00 (2007). "
+        "Edições 2005 a 2008."
     )
 
 
@@ -102,7 +103,7 @@ def test_reescrever_troca_as_colunas_geradas_e_e_idempotente() -> None:
     assert "contract_version = 5" in um
     assert "ate_2010" not in um
     assert 'nome = "resposta_questao_1998_001"' in um
-    assert 'nome_na_fonte = ["Q1 (1998)"]' in um
+    assert 'nome_na_fonte = ["Q1 (época 1998)"]' in um
     assert 'nome = "resposta_questao_001"' in um and 'nome = "sexo"' in um
     assert g.reescrever_contrato(um, [p]) == um
 
@@ -155,5 +156,64 @@ def test_contrato_gravado_nao_perde_codigo_do_dicionario() -> None:
     ).read_text(encoding="utf-8")
     d = {c["nome"]: c["descricao"] for c in tomllib.loads(texto)["coluna"]}
     assert "E = Como funcionário do governo federal" in d["resposta_questao_2000_019"]
-    for nome in ("resposta_questao_2005_2008_023", "resposta_questao_2005_2008_047"):
+    for nome in ("resposta_questao_2005_023", "resposta_questao_2005_047"):
         assert "G = " in d[nome] and "H = " in d[nome] and "…" not in d[nome]
+
+
+def test_periodo_da_epoca_vai_na_descricao() -> None:
+    p = _pergunta(
+        "2005", {2005: _var("Casa", ("A", "Não")), 2006: _var("Casa", ("A", "Não"))}
+    )
+    assert g.descricao(p).endswith("Edições 2005 a 2008.")
+    p = _pergunta("2009", {2009: _var("Casa", ("A", "Não"))})
+    assert g.descricao(p).endswith("Edição 2009.")
+
+
+def test_codigo_que_desloca_entre_as_edicoes_abre_a_descricao_com_o_alerta() -> None:
+    p = _pergunta(
+        "2005",
+        {
+            2005: _var("Idade em que começou", ("B", "15 anos"), ("C", "16 anos")),
+            2006: _var("Idade em que começou", ("B", "14 anos"), ("C", "15 anos")),
+        },
+    )
+    assert g.codigos_que_deslocam(p) == ["B", "C"]
+    assert g.descricao(p).startswith(
+        "Atenção: o sentido dos códigos B, C difere entre as edições (2005 e 2006); "
+        "leia o de cada edição. Idade em que começou."
+    )
+
+
+def test_valor_em_reais_e_ano_nao_sao_codigo_que_desloca() -> None:
+    p = _pergunta(
+        "2005",
+        {
+            2005: _var(
+                "Renda",
+                ("B", "Até 1 salário mínimo (até R$ 300,00)"),
+                ("C", "Concluirei em 2005"),
+            ),
+            2006: _var(
+                "Renda",
+                ("B", "Até 1 salário mínimo (até R$ 350,00)"),
+                ("C", "Concluirei em 2006"),
+            ),
+        },
+    )
+    assert g.codigos_que_deslocam(p) == []
+    assert not g.descricao(p).startswith("Atenção")
+
+
+def test_codigo_conferido_na_lista_revista_nao_leva_alerta(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    p = _pergunta(
+        "2005",
+        {
+            2005: _var("Casa", ("G", "Em casa (aulas particulares)")),
+            2006: _var("Casa", ("G", "Em casa (aulas )")),
+        },
+    )
+    assert g.codigos_que_deslocam(p) == ["G"]
+    monkeypatch.setitem(g.REVISTOS, ("resposta_questao_2005_001", "G"), "truncado")
+    assert g.codigos_que_deslocam(p) == []

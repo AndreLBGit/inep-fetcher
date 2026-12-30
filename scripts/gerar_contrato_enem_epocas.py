@@ -333,6 +333,56 @@ def _codigos(p: PerguntaDaEpoca) -> list[str]:
     return itens
 
 
+#: Valor em reais e ano: o que muda de edição para edição sem mudar o código.
+_MONETARIO = re.compile(r"R\$\s*[\d.,]+")
+_ANO = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
+
+#: Códigos que a detecção acusa e que foram conferidos: o texto muda de edição para
+#: edição sem mudar o sentido. (coluna, código) -> o que muda. O que a detecção acusa e
+#: não está aqui leva o alerta na descrição.
+REVISTOS: dict[tuple[str, str], str] = {
+    ("resposta_questao_2005_021", "G"): "o texto de 2008 sai truncado (``aulas )``)",
+    (
+        "resposta_questao_2005_074",
+        "I",
+    ): "faixa de anos de conclusão, que varia com a edição",
+}
+
+
+def _sem_valores_da_edicao(texto: str) -> str:
+    return _ANO.sub("", _MONETARIO.sub("", texto))
+
+
+def codigos_que_deslocam(p: PerguntaDaEpoca) -> list[str]:
+    """Códigos de mesma letra cujo texto muda, e não só no valor em reais ou no ano.
+
+    ``B = 15 anos`` numa edição e ``B = 14 anos`` na outra: o enunciado é o mesmo e o
+    código passa a querer dizer outra coisa. Valores em reais (``R$ 937,00``) e anos
+    (``concluirei em 2017``) mudam de edição para edição e não contam.
+    """
+    por_edicao = {
+        ano: _agrupar_codigos(v.codigos) for ano, v in p.variaveis.items() if v
+    }
+    vistos = list(dict.fromkeys(c for codigos in por_edicao.values() for c in codigos))
+    deslocam = []
+    for cod in vistos:
+        textos = {a: c[cod] for a, c in por_edicao.items() if cod in c}
+        if len(textos) < 2 or len(_variantes(textos)) == 1:
+            continue
+        limpos = {a: _sem_valores_da_edicao(t) for a, t in textos.items()}
+        if len(_variantes(limpos)) > 1 and (p.coluna, cod) not in REVISTOS:
+            deslocam.append(cod)
+    return deslocam
+
+
+def _periodo(p: PerguntaDaEpoca) -> str:
+    """``Edições 2005 a 2008.``"""
+    anos = sorted(a for a, e in EPOCAS.items() if e == p.epoca)
+    if len(anos) == 1:
+        return f"Edição {anos[0]}."
+    return f"Edições {_rotulo_das_edicoes(anos)}."
+
+
 def descricao(p: PerguntaDaEpoca) -> str:
     if all(v is None for v in p.variaveis.values()):
         anos = _rotulo_das_edicoes(list(p.variaveis))
@@ -344,12 +394,21 @@ def descricao(p: PerguntaDaEpoca) -> str:
     if itens:
         prefixo = f"{texto} Códigos: "
         texto = f"{prefixo}{'; '.join(itens)}."
-    notas = [
+    notas = [_periodo(p)]
+    notas += [
         NOTAS[(ano, cab)]
         for ano, cab in sorted(p.cabecalhos.items())
         if (ano, cab) in NOTAS
     ]
-    return " ".join([texto, *notas])
+    deslocam = codigos_que_deslocam(p)
+    alerta = ""
+    if deslocam:
+        alerta = (
+            f"Atenção: o sentido dos códigos {', '.join(deslocam)} difere entre as "
+            f"edições ({_rotulo_das_edicoes(list(p.cabecalhos))}); leia o de cada "
+            "edição. "
+        )
+    return alerta + " ".join([texto, *notas])
 
 
 # --- contrato -------------------------------------------------------------------------
@@ -468,6 +527,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     edicoes = ler_edicoes(args.bruto)
     perguntas = perguntas_por_epoca(edicoes)
+    alertas = [(p.coluna, codigos_que_deslocam(p)) for p in perguntas]
+    alertas = [(c, k) for c, k in alertas if k]
+    print(f"{len(alertas)} perguntas com código que desloca entre as edições:")
+    for coluna, codigos in alertas:
+        print(f"  {coluna}: {', '.join(codigos)}")
     if args.comparar:
         comparar(edicoes)
     if args.mapa_renomeacao:

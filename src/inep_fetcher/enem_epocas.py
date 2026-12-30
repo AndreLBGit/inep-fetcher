@@ -4,13 +4,16 @@ O questionário muda de edição para edição e a numeração das perguntas rec
 cabeçalho ``Q10`` é o grau de estudo do pai em 1998, o da mãe em 2001 e 2002, se mora
 com filhos em 1999, 2000, 2003 e 2004 e a importância de um motivo para trabalhar em
 2010. Um contrato que casasse só o cabeçalho juntaria, numa coluna, perguntas
-diferentes. Aqui cada edição
-pertence a uma **época**, o conjunto de edições com o mesmo questionário, e o conversor
-troca o cabeçalho de cada pergunta por um nome que carrega a época
-(``Q1 (1998)``, ``Q6_1 (2001)``, ``Q1 (2005-2008)``) antes de o contrato casá-lo. O
-contrato (``contratos/enem.columns.toml``) declara esse nome em ``nome_na_fonte`` e dá
-à coluna o nome ``resposta_questao_<época>_<NNN>``; nas subperguntas ``Q<N>_<M>`` de
-2001 e 2002, ``resposta_questao_<época>_<NNN>_<SS>``.
+diferentes. Aqui cada edição pertence a uma **época**, o conjunto de edições com o
+mesmo questionário, e o conversor troca o cabeçalho de cada pergunta por um nome que
+carrega a época (``Q1 (época 1998)``, ``Q6_1 (época 2001)``, ``Q1 (época 2005)``)
+antes de o contrato casá-lo.
+
+**A época se chama pelo ano da primeira edição**, sempre: ``2005`` para as edições de
+2005 a 2008. O contrato (``contratos/enem.columns.toml``) declara o nome da fonte em
+``nome_na_fonte`` e dá à coluna o nome ``resposta_questao_<época>_<NNN>``; nas
+subperguntas ``Q<N>_<M>`` de 2001 e 2002, ``resposta_questao_<época>_<NNN>_<SS>``. O
+período real fica na descrição da coluna (``Edições 2005 a 2008.``).
 
 As épocas saem da comparação dos dicionários de cada edição (pergunta, códigos de
 resposta e numeração): ver ``scripts/gerar_contrato_enem_epocas.py``. De 2011 em
@@ -29,12 +32,12 @@ __all__ = [
     "epoca_da_edicao",
     "nome_da_coluna",
     "nome_na_fonte",
-    "rotulo_da_epoca",
     "traduzir_cabecalho",
 ]
 
-#: Época de cada edição (o ano da edição). 2005 a 2008 têm o mesmo questionário; só
-#: mudam os valores em reais, os anos de nascimento e de conclusão das alternativas.
+#: Época de cada edição, pelo ano da primeira edição da época. 2005 a 2008 têm o mesmo
+#: questionário; só mudam os valores em reais, os anos de nascimento e de conclusão das
+#: alternativas.
 EPOCAS: dict[int, str] = {
     1998: "1998",
     1999: "1999",
@@ -43,10 +46,10 @@ EPOCAS: dict[int, str] = {
     2002: "2002",
     2003: "2003",
     2004: "2004",
-    2005: "2005_2008",
-    2006: "2005_2008",
-    2007: "2005_2008",
-    2008: "2005_2008",
+    2005: "2005",
+    2006: "2005",
+    2007: "2005",
+    2008: "2005",
     2009: "2009",
     2010: "2010",
 }
@@ -86,14 +89,9 @@ def epoca_da_edicao(ano: int) -> str | None:
         ) from None
 
 
-def rotulo_da_epoca(epoca: str) -> str:
-    """Época como aparece no nome da fonte: ``2005_2008`` vira ``2005-2008``."""
-    return epoca.replace("_", "-")
-
-
 def nome_na_fonte(cabecalho: str, epoca: str) -> str:
-    """Nome com que o conversor entrega a pergunta ao contrato: ``Q1 (1998)``."""
-    return f"{cabecalho.strip()} ({rotulo_da_epoca(epoca)})"
+    """Nome com que o conversor entrega a pergunta ao contrato: ``Q1 (época 1998)``."""
+    return f"{cabecalho.strip()} (época {epoca})"
 
 
 def nome_da_coluna(epoca: str, numero: int, item: int | None = None) -> str:

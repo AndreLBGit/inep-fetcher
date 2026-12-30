@@ -85,8 +85,8 @@ def test_o_mesmo_qn_cai_em_uma_coluna_por_epoca(tmp_path: Path) -> None:
     esperado = {
         1998: "resposta_questao_1998_010",
         2003: "resposta_questao_2003_010",
-        2005: "resposta_questao_2005_2008_010",
-        2008: "resposta_questao_2005_2008_010",
+        2005: "resposta_questao_2005_010",
+        2008: "resposta_questao_2005_010",
         2009: "resposta_questao_2009_010",
         2010: "resposta_questao_2010_010",
     }
@@ -96,7 +96,7 @@ def test_o_mesmo_qn_cai_em_uma_coluna_por_epoca(tmp_path: Path) -> None:
             nome_da_coluna(EPOCAS[ano], n) for n in (1, 2, 10)
         ]
         assert coluna in dfs[ano].columns
-    # a época 2005_2008 é uma coluna só para duas edições do mesmo questionário
+    # a época 2005 é uma coluna só para duas edições do mesmo questionário
     assert esperado[2005] == esperado[2008]
     # a pergunta 10 de cada época tem enunciado próprio, tirado do dicionário
     campos = {f.name: f for f in contrato("enem").fields}
@@ -106,7 +106,7 @@ def test_o_mesmo_qn_cai_em_uma_coluna_por_epoca(tmp_path: Path) -> None:
     assert len(set(enunciados.values())) == 5
     assert "pai" in enunciados["resposta_questao_1998_010"]
     assert "filho" in enunciados["resposta_questao_2003_010"]
-    assert "esposa" in enunciados["resposta_questao_2005_2008_010"]
+    assert "esposa" in enunciados["resposta_questao_2005_010"]
     assert "esposo" in enunciados["resposta_questao_2009_010"]
     assert "trabalhar" in enunciados["resposta_questao_2010_010"]
 
@@ -218,17 +218,17 @@ def test_edicoes_sem_pergunta_ou_do_questionario_novo_passam_como_vieram() -> No
 def test_traducao_do_cabecalho_leva_a_epoca() -> None:
     assert traduzir_cabecalho(1998, ["TP_SEXO", "Q1", "Q137"]) == [
         "TP_SEXO",
-        "Q1 (1998)",
-        "Q137 (1998)",
+        "Q1 (época 1998)",
+        "Q137 (época 1998)",
     ]
     assert traduzir_cabecalho(2006, ["Q6_1", "q61"]) == [
-        "Q6_1 (2005-2008)",
-        "q61 (2005-2008)",
+        "Q6_1 (época 2005)",
+        "q61 (época 2005)",
     ]
-    assert traduzir_cabecalho(2010, ["Q01"]) == ["Q01 (2010)"]
-    assert nome_na_fonte("Q1", "2005_2008") == "Q1 (2005-2008)"
+    assert traduzir_cabecalho(2010, ["Q01"]) == ["Q01 (época 2010)"]
+    assert nome_na_fonte("Q1", "2005") == "Q1 (época 2005)"
     assert nome_da_coluna("2001", 6, 1) == "resposta_questao_2001_006_01"
-    assert nome_da_coluna("2005_2008", 293) == "resposta_questao_2005_2008_293"
+    assert nome_da_coluna("2005", 293) == "resposta_questao_2005_293"
 
 
 # --- o contrato ---------------------------------------------------------------------
@@ -249,7 +249,7 @@ def test_contrato_tem_as_dez_epocas_e_cada_coluna_aponta_para_a_sua() -> None:
     campos = _campos()
     epocas = sorted(set(EPOCAS.values()))
     assert len(epocas) == 10
-    padrao = re.compile(r"^resposta_questao_(\d{4}(?:_\d{4})?)_(\d{3})(?:_(\d{2}))?$")
+    padrao = re.compile(r"^resposta_questao_(\d{4})_(\d{3})(?:_(\d{2}))?$")
     por_epoca: dict[str, list[str]] = {}
     for nome, campo in campos.items():
         m = padrao.match(nome)
@@ -257,10 +257,9 @@ def test_contrato_tem_as_dez_epocas_e_cada_coluna_aponta_para_a_sua() -> None:
             continue
         epoca = m.group(1)
         por_epoca.setdefault(epoca, []).append(nome)
-        rotulo = epoca.replace("_", "-")
         (fonte,) = campo.nome_na_fonte
-        assert fonte.endswith(f" ({rotulo})"), nome
-        assert re.fullmatch(r"Q\d+(?:_\d+)? \(\d{4}(?:-\d{4})?\)", fonte), nome
+        assert fonte.endswith(f" (época {epoca})"), nome
+        assert re.fullmatch(r"Q\d+(?:_\d+)? \(época \d{4}\)", fonte), nome
         assert campo.description.strip(), nome
     assert sorted(por_epoca) == epocas
     contagens = {e: len(v) for e, v in por_epoca.items()}
@@ -273,7 +272,7 @@ def test_contrato_tem_as_dez_epocas_e_cada_coluna_aponta_para_a_sua() -> None:
         "2002": 219,
         "2003": 188,
         "2004": 205,
-        "2005_2008": 223,
+        "2005": 223,
         "2009": 293,
         "2010": 57,
     }
@@ -283,12 +282,12 @@ def test_contrato_a_descricao_de_cada_epoca_e_a_do_seu_dicionario() -> None:
     campos = _campos()
     q10 = {
         e: campos[f"resposta_questao_{e}_010"].description
-        for e in ("1998", "1999", "2001", "2005_2008", "2009", "2010")
+        for e in ("1998", "1999", "2001", "2005", "2009", "2010")
     }
     assert q10["1998"].startswith("O grau de escolaridade do pai do candidato")
     assert q10["1999"].startswith("Quem mora com você?: filhos")
     assert q10["2001"].startswith("O grau de escolaridade de mãe do candidato")
-    assert q10["2005_2008"].startswith("Mora com esposa / marido / companheiro(a)")
+    assert q10["2005"].startswith("Mora com esposa / marido / companheiro(a)")
     assert q10["2009"].startswith("Mora com esposo(a) / companheiro(a)")
     assert q10["2010"].startswith("Grau de importância")
     assert len(set(q10.values())) == 6
@@ -297,7 +296,7 @@ def test_contrato_a_descricao_de_cada_epoca_e_a_do_seu_dicionario() -> None:
 def test_contrato_valores_que_mudam_entre_as_edicoes_de_uma_epoca_dizem_a_edicao() -> (
     None
 ):
-    renda = _campos()["resposta_questao_2005_2008_023"].description
+    renda = _campos()["resposta_questao_2005_023"].description
     for edicao in ("(2005 e 2006)", "(2007)", "(2008)"):
         assert edicao in renda
     assert "R$ 415,00" in renda and "R$ 300,00" in renda
