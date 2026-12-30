@@ -1,0 +1,106 @@
+"""O gerador das perguntas do Enem por época (``scripts/gerar_contrato_...``).
+
+Só a lógica pura: o dicionário e o bruto de verdade não vão ao repositório.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("fastexcel")
+
+CAMINHO = Path(__file__).parents[1] / "scripts" / "gerar_contrato_enem_epocas.py"
+_spec = importlib.util.spec_from_file_location("gerar_contrato_enem_epocas", CAMINHO)
+assert _spec is not None and _spec.loader is not None
+g = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = g
+_spec.loader.exec_module(g)
+
+
+def _pergunta(epoca: str, variaveis: dict[int, object]) -> object:
+    cabecalhos = {ano: "Q1" for ano in variaveis}
+    return g.PerguntaDaEpoca(epoca, 1, None, cabecalhos, variaveis)
+
+
+def _var(enunciado: str, *codigos: tuple[str, str]) -> object:
+    return g.Variavel("Q1", enunciado, tuple(codigos))
+
+
+def test_pergunta_com_codigos() -> None:
+    p = _pergunta("1998", {1998: _var("Sexo", ("A", "Feminino"), ("B", "Masculino"))})
+    assert g.descricao(p) == "Sexo. Códigos: A = Feminino; B = Masculino."
+
+
+def test_enunciado_que_termina_em_interrogacao_nao_ganha_ponto() -> None:
+    p = _pergunta("2009", {2009: _var("Qual o seu sexo?", ("A", "Feminino"))})
+    assert g.descricao(p) == "Qual o seu sexo? Códigos: A = Feminino."
+
+
+def test_escala_com_codigos_sem_texto_vira_um_conjunto() -> None:
+    p = _pergunta(
+        "2001",
+        {2001: _var("Nota", ("1", "Nota"), ("2", ""), ("3", ""))},
+    )
+    assert g.descricao(p) == "Nota. Códigos: 1, 2, 3 = Nota."
+
+
+def test_pergunta_sem_entrada_no_dicionario_diz_que_nao_ha() -> None:
+    p = _pergunta("2001", {2001: None})
+    assert g.descricao(p) == (
+        "Pergunta sem entrada no dicionário da fonte (edição de 2001)."
+    )
+
+
+def test_codigo_que_muda_entre_edicoes_da_epoca_traz_uma_variante_por_edicao() -> None:
+    p = _pergunta(
+        "2005_2008",
+        {
+            2005: _var("Renda", ("A", "Até R$ 300,00")),
+            2006: _var("Renda", ("A", "Até R$300,00")),
+            2007: _var("Renda", ("A", "Até R$ 380,00")),
+        },
+    )
+    assert g.descricao(p) == (
+        "Renda. Códigos: A = Até R$300,00 (2005 e 2006) / Até R$ 380,00 (2007)."
+    )
+
+
+def test_diferenca_so_de_grafia_nao_cria_variante() -> None:
+    grupos = g._variantes(
+        {2005: "Com que freqüência lê jornais", 2008: "Com que frequência lê jornais"}
+    )
+    assert len(grupos) == 1 and grupos[0][1].endswith("frequência lê jornais")
+    assert len(g._variantes({2005: "Em 1988", 2006: "Em 1989"})) == 2
+
+
+def test_lista_de_codigos_longa_e_cortada_com_reticencias() -> None:
+    codigos = tuple((str(i), "x" * 100) for i in range(40))
+    p = _pergunta("2009", {2009: _var("Longa", *codigos)})
+    texto = g.descricao(p)
+    assert len(texto) <= g.LIMITE_CODIGOS + 5
+    assert g.RETICENCIAS in texto
+
+
+def test_reescrever_troca_as_colunas_geradas_e_e_idempotente() -> None:
+    contrato = (
+        '[dataset]\nid = "enem"\ncontract_version = 4\n\n'
+        '[[coluna]]\nnome = "resposta_questao_001"\nnome_na_fonte = ["Q001"]\n'
+        'tipo = "string"\ndescricao = "2011 em diante."\n\n'
+        '[[coluna]]\nnome = "resposta_questao_ate_2010_001"\nnome_na_fonte = ["Q1"]\n'
+        'tipo = "string"\ndescricao = "velha."\n\n'
+        '[[coluna]]\nnome = "sexo"\nnome_na_fonte = ["TP_SEXO"]\n'
+        'tipo = "string"\ndescricao = "Sexo."\n'
+    )
+    p = _pergunta("1998", {1998: _var("Sexo", ("A", "Feminino"))})
+    p.numero = 1  # type: ignore[attr-defined]
+    um = g.reescrever_contrato(contrato, [p])
+    assert "contract_version = 5" in um
+    assert "ate_2010" not in um
+    assert 'nome = "resposta_questao_1998_001"' in um
+    assert 'nome_na_fonte = ["Q1 (1998)"]' in um
+    assert 'nome = "resposta_questao_001"' in um and 'nome = "sexo"' in um
+    assert g.reescrever_contrato(um, [p]) == um

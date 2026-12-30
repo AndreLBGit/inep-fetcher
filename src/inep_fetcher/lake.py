@@ -75,6 +75,7 @@ except ImportError as exc:
 from inep_fetcher import __version__
 from inep_fetcher._archive import extract_archive, scratch_dir
 from inep_fetcher.csv_clean import clean_csv, detect_separator
+from inep_fetcher.enem_epocas import EdicaoDesconhecida, traduzir_cabecalho
 from inep_fetcher.planilha import data_sheets, read_planilha
 from inep_fetcher.sas_layout import (
     LAYOUT_FIXES,
@@ -1031,6 +1032,38 @@ def _without_bom(src: Path, work: Path) -> Path:
     return out
 
 
+def _cabecalho_do_enem(
+    dataset_id: str,
+    part_vals: dict[str, Any],
+    path: Path,
+    separator: str,
+    encoding: str,
+    skip: int,
+) -> dict[str, Any]:
+    """Opções de leitura que trocam o cabeçalho das perguntas do Enem pela época.
+
+    No Enem de 1998 a 2010 o mesmo ``Qn`` é outra pergunta em cada questionário
+    (:mod:`inep_fetcher.enem_epocas`). O arquivo é lido sem cabeçalho, com os nomes
+    da época (``Q1 (1998)``), pulando a linha de cabeçalho; o contrato casa esses
+    nomes. Sem pergunta para trocar (outros datasets, 2011 em diante, arquivos de
+    itens), devolve ``{}`` e a leitura segue com o cabeçalho do arquivo.
+
+    Raises:
+        LakeError: A edição traz perguntas e não tem época definida.
+    """
+    ano = part_vals.get("ano")
+    if dataset_id != "enem" or ano is None:
+        return {}
+    original = _header_names(path, separator, encoding)
+    try:
+        traduzido = traduzir_cabecalho(int(ano), original)
+    except EdicaoDesconhecida as exc:
+        raise LakeError(str(exc)) from exc
+    if traduzido == original:
+        return {}
+    return {"header": False, "names": tuple(traduzido), "skip": skip + 1}
+
+
 def _write_csv(
     writer: LakeWriter,
     src: Path,
@@ -1097,6 +1130,11 @@ def _write_csv(
                 kwargs["escape"] = '"'
             if skip:
                 kwargs["skip"] = skip
+            kwargs.update(
+                _cabecalho_do_enem(
+                    dataset_id, part_vals, read_from, use_sep, encoding, skip
+                )
+            )
             if file_key_name is not None:
                 kwargs["file_key_name"] = file_key_name
             if origin is not None:
