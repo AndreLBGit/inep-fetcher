@@ -146,7 +146,7 @@ Primeiras linhas do arquivo `ird_brasil_regioes_ufs_2025.parquet` da edição ma
 import duckdb
 
 duckdb.sql("""
-    SELECT "Ano", "unidade_geografica", "localizacao", "Baixa regularidade (0-|2)"
+    SELECT ano_indicador, unidade_geografica, localizacao, percentual_docentes_baixa_regularidade
     FROM read_parquet('lake/inep/regularidade-corpo-docente/ano=2025/regularidade-corpo-docente-ird-2025-brasil-regioes-ufs__ird_brasil_regioes_ufs_2025.parquet')
     LIMIT 10
 """).show()

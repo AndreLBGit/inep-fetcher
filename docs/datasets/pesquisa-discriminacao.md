@@ -808,14 +808,14 @@ Valores ausentes ficam vazios. Em perguntas de marcação (como `Alun - Mora com
 
 ## Exemplos
 
-Percentual de respondentes com religião, por público e ponderado pelo peso do respondente (`v0008`: 1 = sim, 2 = não). A amostra do lake só traz diretores e professores; no lake completo aparecem os cinco públicos:
+Percentual de respondentes com religião, por público e ponderado pelo peso do respondente (`v0008`: 1 = sim, 2 = não):
 
 ```python
 import duckdb
 
 duckdb.sql("""
     SELECT codigo_publico, count(*) AS respondentes,
-           round(100 * sum(peso) FILTER (WHERE v0008 = 1) / sum(peso) FILTER (WHERE v0008 IS NOT NULL), 1) AS pct_com_religiao
+           round(100 * sum(peso_amostral) FILTER (WHERE v0008 = 1) / sum(peso_amostral) FILTER (WHERE v0008 IS NOT NULL), 1) AS pct_com_religiao
     FROM read_parquet('lake/inep/pesquisa-discriminacao/ano=2008/*.parquet')
     GROUP BY codigo_publico
     ORDER BY codigo_publico

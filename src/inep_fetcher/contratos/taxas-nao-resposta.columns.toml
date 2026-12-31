@@ -169,7 +169,7 @@ descricao = "Taxa de não resposta na etapa «Ensino Médio», recorte «4ª sé
 
 [[coluna]]
 nome = "taxa_nao_resposta_medio_nao_seriado"
-nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - Total Médio Não-Seriado", "Ensino Médio - Não-Seriado"]
+nome_na_fonte = ["Taxa de Não-Resposta - Ensino Médio - Total Médio Não-Seriado", "Taxa de Não-Resposta - Ensino Médio - Médio Não-Seriado", "Ensino Médio - Não-Seriado"]
 tipo = "float64"
 separador_decimal = "."
 unidade = "%"

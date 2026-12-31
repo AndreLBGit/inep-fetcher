@@ -4692,7 +4692,7 @@ Edição de 2003: média da proficiência de Matemática da 4ª série por UF, s
 import duckdb
 
 duckdb.sql("""
-    SELECT codigo_uf, count(*) AS alunos, round(avg(proficiencia_escala_250_50), 1) AS media_proficiencia
+    SELECT uf_codigo_ou_nome AS codigo_uf, count(*) AS alunos, round(avg(proficiencia_escala_250_50), 1) AS media_proficiencia
     FROM read_parquet('lake/inep/saeb/ano=2003/*matematica_04serie.parquet')
     GROUP BY ALL
     ORDER BY codigo_uf

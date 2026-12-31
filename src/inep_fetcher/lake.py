@@ -28,6 +28,7 @@ import codecs
 import csv
 import datetime as dt
 import hashlib
+import json
 import logging
 import os
 import re
@@ -75,6 +76,12 @@ except ImportError as exc:
 from inep_fetcher import __version__
 from inep_fetcher._archive import extract_archive, scratch_dir
 from inep_fetcher.csv_clean import clean_csv, detect_separator
+from inep_fetcher.enem_epocas import (
+    EdicaoDesconhecida,
+    PerguntaProvisoria,
+    perguntas_provisorias,
+    traduzir_cabecalho,
+)
 from inep_fetcher.planilha import data_sheets, read_planilha
 from inep_fetcher.sas_layout import (
     LAYOUT_FIXES,
@@ -1031,6 +1038,81 @@ def _without_bom(src: Path, work: Path) -> Path:
     return out
 
 
+def _contrato_com_provisorias(
+    dataset_id: str, provisorias: list[PerguntaProvisoria]
+) -> DataContract:
+    """O contrato empacotado com as perguntas provisórias de uma edição nova.
+
+    As colunas são geradas na hora, só para este arquivo: o contrato empacotado só
+    declara o que o dicionário já confirmou, e ``colunas_extras`` vale para o dataset
+    inteiro (afrouxá-lo deixaria passar qualquer coluna não declarada).
+    """
+    texto = _contract_resource(dataset_id).read_text(encoding="utf-8").rstrip("\n")
+    blocos = "".join(
+        "\n\n[[coluna]]\n"
+        f"nome = {json.dumps(p.coluna)}\n"
+        f"nome_na_fonte = [{json.dumps(p.nome_na_fonte, ensure_ascii=False)}]\n"
+        'tipo = "string"\n'
+        f"descricao = {json.dumps(p.descricao, ensure_ascii=False)}"
+        for p in provisorias
+    )
+    return DataContract.from_toml(texto + blocos + "\n")
+
+
+def _cabecalho_do_enem(
+    dataset_id: str,
+    part_vals: dict[str, Any],
+    path: Path,
+    separator: str,
+    encoding: str,
+    skip: int,
+    arquivo: str,
+) -> dict[str, Any]:
+    """Opções de leitura que trocam o cabeçalho das perguntas do Enem pela época.
+
+    O mesmo ``Qn`` é outra pergunta em cada questionário
+    (:mod:`inep_fetcher.enem_epocas`). O arquivo é lido sem cabeçalho, com os nomes
+    da época (``Q1 (época 1998)``), pulando a linha de cabeçalho; o contrato casa esses
+    nomes. Sem pergunta para trocar (outros datasets, arquivos de itens), devolve ``{}``
+    e a leitura segue com o cabeçalho do arquivo. Numa edição acima da última conhecida
+    as perguntas saem como texto com o ano no nome, e o contrato desta leitura ganha
+    essas colunas (``contract``); o log avisa.
+
+    Raises:
+        LakeError: A edição traz perguntas e não tem época definida.
+    """
+    ano = part_vals.get("ano")
+    if dataset_id != "enem" or ano is None:
+        return {}
+    original = _header_names(path, separator, encoding)
+    try:
+        traduzido = traduzir_cabecalho(int(ano), original, arquivo)
+        provisorias = perguntas_provisorias(int(ano), original, arquivo)
+    except EdicaoDesconhecida as exc:
+        raise LakeError(str(exc)) from exc
+    if traduzido == original:
+        return {}
+    opcoes: dict[str, Any] = {
+        "header": False,
+        "names": tuple(traduzido),
+        "skip": skip + 1,
+    }
+    if provisorias:
+        logger.warning(
+            "Enem %s, %s: edição acima da última que as épocas conhecem; as %d "
+            "perguntas saem como texto em %s (sem época, sem se misturar com nenhuma "
+            "outra). Mesmo que os cabeçalhos sejam os da época aberta, o questionário "
+            "não está conferido com o dicionário: declare a época (docs/datasets/"
+            "enem.md, seção Edição nova) para trocar os nomes.",
+            ano,
+            arquivo,
+            len(provisorias),
+            provisorias[0].coluna.rsplit("_", 1)[0] + "_NNN",
+        )
+        opcoes["contract"] = _contrato_com_provisorias(dataset_id, provisorias)
+    return opcoes
+
+
 def _write_csv(
     writer: LakeWriter,
     src: Path,
@@ -1097,6 +1179,11 @@ def _write_csv(
                 kwargs["escape"] = '"'
             if skip:
                 kwargs["skip"] = skip
+            kwargs.update(
+                _cabecalho_do_enem(
+                    dataset_id, part_vals, read_from, use_sep, encoding, skip, src.name
+                )
+            )
             if file_key_name is not None:
                 kwargs["file_key_name"] = file_key_name
             if origin is not None:
@@ -1428,6 +1515,49 @@ def _partition_values(path: Path, dataset_id: str) -> dict[str, Any] | None:
     return None if year is None else {"ano": year}
 
 
+# Cabeçalhos que abas de tipos diferentes do mesmo dataset escrevem igual com outro
+# significado. O contrato casa o cabeçalho, não a aba; por isso o cabeçalho da aba é
+# trocado aqui, antes do casamento. Por dataset, uma lista de regras: o padrão do
+# nome da aba e, por nome normalizado de coluna, o cabeçalho que a substitui.
+#
+# ``qualidade-educacao-superior``, nas tabelas do IGC:
+# - as abas de programas da Capes trazem ``Nota Mestrado`` e ``Nota Doutorado`` (a
+#   nota Capes do programa, de 1 a 7), e a tabela do CPC de 2011 traz os mesmos dois
+#   cabeçalhos para as notas padronizadas dos docentes mestres e doutores do curso;
+# - nas abas de cursos (ou unidades) com CPC, ``Ano`` (``nu_ano`` em 2016) é o ano do
+#   CPC de cada curso (a tabela de 2010 traz 2008, 2009 e 2010), o mesmo conceito de
+#   ``Ano da Edição`` das tabelas de 2018 a 2023; nas demais abas ``Ano`` é o ano da
+#   tabela, e ``ano_indicador`` fica só com ele.
+_CABECALHOS_POR_ABA: dict[str, tuple[tuple[re.Pattern[str], dict[str, str]], ...]] = {
+    "qualidade-educacao-superior": (
+        (
+            re.compile(r"capes", re.IGNORECASE),
+            {
+                "nota_mestrado": "Nota Capes Mestrado",
+                "nota_doutorado": "Nota Capes Doutorado",
+            },
+        ),
+        (
+            re.compile(r"^\s*(cursos|unidades) com cpc", re.IGNORECASE),
+            {"ano": "Ano da Edição", "nu_ano": "Ano da Edição"},
+        ),
+    ),
+}
+
+
+def _cabecalhos_da_aba(df: pl.DataFrame, dataset_id: str, sheet: str) -> pl.DataFrame:
+    """Renomeia os cabeçalhos ambíguos da aba (:data:`_CABECALHOS_POR_ABA`)."""
+    for padrao, trocas in _CABECALHOS_POR_ABA.get(dataset_id, ()):
+        if not padrao.search(sheet):
+            continue
+        novos = {
+            c: trocas[_column_name(c)] for c in df.columns if _column_name(c) in trocas
+        }
+        if novos:
+            df = df.rename(novos)
+    return df
+
+
 def _workbook_sheets(workbook: Path, prefix: str = "") -> list[tuple[str, int]]:
     """Abas de dado de uma planilha: ``(membro do Parquet, posição da aba)``.
 
@@ -1482,11 +1612,16 @@ def _write_workbook(
         ]
     solo = outputs is None and len(sheets) == 1
     keys: list[str] = []
+    names = dict(data_sheets(workbook)) if dataset_id in _CABECALHOS_POR_ABA else {}
     for label, index in sheets:
         keys.append(file_key(origin) if solo else _member_key(origin, label))
         kwargs = {"sheet_id": index + 1} if index else {}
         written = writer.write_polars(
-            read_planilha(workbook, dataset_id, **kwargs),
+            _cabecalhos_da_aba(
+                read_planilha(workbook, dataset_id, **kwargs),
+                dataset_id,
+                names.get(index, ""),
+            ),
             origin,
             partitions=part_vals,
             file_key_name=None if solo else _member_key(origin, label),

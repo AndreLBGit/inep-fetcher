@@ -22,13 +22,13 @@ descricao = "Código da IES (e-Mec)."
 
 [[coluna]]
 nome = "codigo_categoria_administrativa"
-nome_na_fonte = ["CO_CATEGAD"]
+nome_na_fonte = ["CO_CATEGAD", "CO_CATAD"]
 tipo = "string"
-descricao = "Código da categoria administrativa da IES. Códigos: 1. Pública Federal; 2. Pública Estadual; 3. Pública Municipal; 4. Privada com fins lucrativos; 5. Privada sem fins lucrativos; 7. Especial; 8. Comunitária/Confessional."
+descricao = "Código da categoria administrativa da IES. De 2017 em diante: 1. Pública Federal; 2. Pública Estadual; 3. Pública Municipal; 4. Privada com fins lucrativos; 5. Privada sem fins lucrativos; 7. Especial; 8. Comunitária/Confessional. Em 2014 a 2016 (cabeçalho CO_CATAD em 2014, CO_CATEGAD em 2015 e 2016) o dicionário da fonte usa outro esquema, de 13 códigos por edição: 93 = Pessoa Jurídica de Direito Público - Federal; 115 = Pessoa Jurídica de Direito Público - Estadual (definido nos dicionários de 2015 e 2016 e presente nos dados de 2015 e 2016); 116 = Pessoa Jurídica de Direito Público - Municipal; 118 = Pessoa Jurídica de Direito Privado - Com fins lucrativos - Sociedade Civil; 121 = Pessoa Jurídica de Direito Privado - Sem fins lucrativos - Fundação; 10001 = Pessoa Jurídica de Direito Público - Estadual; 10002 = Pessoa Jurídica de Direito Público - Federal; 10003 = Pessoa Jurídica de Direito Público - Municipal; 10004 = Pessoa Jurídica de Direito Privado - Com fins lucrativos - Associação de Utilidade Pública; 10005 = Privada com fins lucrativos; 10006 = Pessoa Jurídica de Direito Privado - Com fins lucrativos - Sociedade Mercantil ou Comercial; 10007 = Pessoa Jurídica de Direito Privado - Sem fins lucrativos - Associação de Utilidade Pública; 10008 = Privada sem fins lucrativos; 10009 = Pessoa Jurídica de Direito Privado - Sem fins lucrativos - Sociedade (10004 só aparece nos dados de 2014). A coluna guarda o código de cada edição."
 
 [[coluna]]
 nome = "codigo_organizacao_academica"
-nome_na_fonte = ["CO_ORGACAD"]
+nome_na_fonte = ["CO_ORGACAD", "CO_ORGAC"]
 tipo = "string"
 descricao = "Código da organização acadêmica da IES. Códigos: 10019 = Centro Federal de Educação Tecnológica; 10020 = Centro Universitário; 10022 = Faculdade; 10026 = Instituto Federal de Educação, Ciência e Tecnologia; 10028 = Universidade."
 
@@ -53,7 +53,7 @@ descricao = "Modalidade de Ensino. Códigos: 0 = EaD; 1 = Presencial."
 
 [[coluna]]
 nome = "codigo_municipio_ibge"
-nome_na_fonte = ["CO_MUNIC_CURSO"]
+nome_na_fonte = ["CO_MUNIC_CURSO", "CO_MUNIC"]
 tipo = "string"
 chave_cruzamento = true
 descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso."
@@ -62,7 +62,7 @@ descricao = "Código IBGE (7 dígitos) do município de funcionamento do curso."
 nome = "codigo_tipo_inscricao"
 nome_na_fonte = ["TP_INSCRICAO"]
 tipo = "string"
-descricao = "Tipo de inscrição. Códigos: 1 = Concluinte."
+descricao = "Tipo de inscrição. De 2017 em diante: 1 = Concluinte. Em 2014 a 2016 o dicionário da fonte chama a coluna de indicador de concluinte ou ingressante (0 = Concluinte, 1 = Ingressante) e todos os registros trazem 0; a coluna guarda o código de cada edição, então 0 em 2014 a 2016 e 1 em 2017 em diante querem dizer concluinte."
 
 [[coluna]]
 nome = "inscricao_regular"
@@ -80,7 +80,7 @@ descricao = "Tipo da origem da inscrição. Códigos: 0 = Tradicional; 2 = Admin
 
 [[coluna]]
 nome = "ano_inicio_graduacao"
-nome_na_fonte = ["ANO_IN_GRAD", "ANO_INICIO_GRAD"]
+nome_na_fonte = ["ANO_IN_GRAD", "ANO_INICIO_GRAD", "NU_ANO_INICIO_GRADUACAO"]
 tipo = "int32"
 descricao = "Ano de início da graduação."
 
@@ -94,44 +94,62 @@ descricao = "Tipo de presença. Códigos: 555 = Presente com resultado válido."
 nome = "nota_bruta_geral"
 nome_na_fonte = ["NT_GER"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 unidade = "pontos (0 a 100)"
 descricao = "Nota bruta da prova do Enade: média ponderada da formação geral (25%) e do componente específico (75%), de 0 a 100."
 
 [[coluna]]
 nome = "ano_enem"
-nome_na_fonte = ["ANO_ENEM"]
+nome_na_fonte = ["ANO_ENEM", "ID_ENEM"]
 tipo = "int32"
 descricao = "Identificação do ano de Enem selecionado."
 
 [[coluna]]
 nome = "nota_enem_ciencias_natureza"
-nome_na_fonte = ["ENEM_NT_CN"]
+nome_na_fonte = ["ENEM_NT_CN", "VL_NOTA_ENEM_CN", "VL_NT_ENEM_CN"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 unidade = "pontos na escala do Enem"
 descricao = "Nota da prova de Ciências da Natureza."
 
 [[coluna]]
 nome = "nota_enem_ciencias_humanas"
-nome_na_fonte = ["ENEM_NT_CH"]
+nome_na_fonte = ["ENEM_NT_CH", "VL_NOTA_ENEM_CH", "VL_NT_ENEM_CH"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 unidade = "pontos na escala do Enem"
 descricao = "Nota da prova de Ciências Humanas."
 
 [[coluna]]
 nome = "nota_enem_linguagens_codigos"
-nome_na_fonte = ["ENEM_NT_LC"]
+nome_na_fonte = ["ENEM_NT_LC", "VL_NOTA_ENEM_LC", "VL_NT_ENEM_LC"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 unidade = "pontos na escala do Enem"
 descricao = "Nota da prova de Linguagens e Códigos."
 
 [[coluna]]
 nome = "nota_enem_matematica"
-nome_na_fonte = ["ENEM_NT_MT"]
+nome_na_fonte = ["ENEM_NT_MT", "VL_NOTA_ENEM_MT", "VL_NT_ENEM_MT"]
 tipo = "float64"
-separador_decimal = "."
+separador_decimal = "ambos"
 unidade = "pontos na escala do Enem"
 descricao = "Nota da prova de Matemática."
+
+[[coluna]]
+nome = "codigo_uf_curso"
+nome_na_fonte = ["CO_UF_CURSO"]
+tipo = "string"
+descricao = "Código da UF de funcionamento do curso, no esquema de 2 dígitos do IBGE (11 = Rondônia, 28 = Sergipe, e assim por diante). Só a edição de 2014 traz a coluna."
+
+[[coluna]]
+nome = "codigo_regiao_curso"
+nome_na_fonte = ["CO_REGIAO_CURSO"]
+tipo = "string"
+descricao = "Código da região de funcionamento do curso. Códigos: 1 = Norte; 2 = Nordeste; 3 = Sudeste; 4 = Sul; 5 = Centro-Oeste. Só a edição de 2014 traz a coluna."
+
+[[coluna]]
+nome = "numero_linha_fonte"
+nome_na_fonte = ["column00"]
+tipo = "int32"
+descricao = "Número de ordem da linha (1 a N) na primeira coluna do arquivo de 2019, a única sem nome no cabeçalho. Verificado nos 291.326 registros: é sequencial de 1 a N, sem repetição e na ordem do arquivo; provavelmente é o rótulo de linha deixado pela exportação, mas a fonte não documenta a coluna (o dicionário de 2019 não a lista)."
